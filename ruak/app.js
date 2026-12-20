@@ -103,7 +103,7 @@
   const WORN = [
     { name: "Lucy", handle: "@lucyvoll", color: "bubblegum", img: "worn-lucy", href: "product.html?ref=lucy", cta: "Lucy's pick" },
     { name: "Jake's Garage", handle: "@jakesgarage__", color: "true-black", img: "worn-jake", href: "product.html?ref=jake", cta: "Jake's pick" },
-    { name: "Skate day", handle: "@joshnachoz2", color: "burnt-olive", img: "worn-skate", href: "product.html?ref=josh", cta: "His pick" }
+    { name: "@joshnachoz2", handle: "", color: "burnt-olive", img: "worn-skate", href: "product.html?ref=josh", cta: "Shop Burnt Olive" }
   ];
 
   /* ---------- Promo presets ---------- */
@@ -140,7 +140,7 @@
     },
     threshold: {
       label: "Free shipping on $80+",
-      bar: () => `<span>Free domestic shipping on $80+. That's two caps.</span>`,
+      bar: () => `<span>Free domestic shipping on 2+ caps.</span>`,
       note: "Free domestic shipping on 2+ caps",
       meter: true,
       ship: (sub) => sub >= FREE_SHIP_AT ? { cost: 0, label: "Free" } : { cost: null, label: `From $${SHIP_FROM.toFixed(2)}` }
@@ -166,9 +166,9 @@
     };
   }
   const PAIR_LEDE = {
-    threshold: "One for the wave, one for the wordmark. Two caps ship free.",
-    launch24: "One for the wave, one for the wordmark. Both ship free today.",
-    sale: "One for the wave, one for the wordmark. 10% off both this weekend."
+    threshold: "Two caps ship free.",
+    launch24: "Shipping is free today, one cap or two.",
+    sale: "10% off both this weekend."
   };
 
   /* ---------- State ---------- */
@@ -230,7 +230,7 @@
       if (p.discount) priceEl.innerHTML = `${unit} <s class="was">${money(CAP_PRICE)}</s>`;
       else priceEl.textContent = unit;
       $("stickyPrice").textContent = unit;
-      document.querySelector("#pairTitle + .lede").textContent = PAIR_LEDE[preset] || "One for the wave, one for the wordmark.";
+      document.querySelector("#pairTitle + .lede").textContent = PAIR_LEDE[preset] || "Two caps ship free.";
     }
     document.querySelectorAll("[data-price]").forEach(el => { el.textContent = unit; });
     document.querySelectorAll('#dockOptions input').forEach(i => { i.checked = i.value === preset; });
@@ -456,7 +456,7 @@
   const renderWorn = () => {
     if (!$("worn")) return;
     $("worn").innerHTML = WORN.filter(w => !(creator && w.href && w.href.includes(`ref=${params.get("ref")}`))).map(w =>
-      `<a class="worn-card" href="${w.href || "#"}" data-color="${w.color}"><img src="img/${w.img}-sm.webp" width="700" height="933" loading="lazy" alt="${w.name} wearing the ${COLORS[w.color].name} Skull Cap"><span class="worn-meta"><span><b>${w.name}</b><small>${w.handle} · ${COLORS[w.color].name}</small></span><span class="tagline">${w.cta}</span></span></a>`).join("");
+      `<a class="worn-card" href="${w.href || "#"}" data-color="${w.color}"><img src="img/${w.img}-sm.webp" width="700" height="933" loading="lazy" alt="${w.name} wearing the ${COLORS[w.color].name} Skull Cap"><span class="worn-meta"><span><b>${w.name}</b><small>${w.handle ? `${w.handle} · ` : ""}${COLORS[w.color].name}</small></span><span class="tagline">${w.cta}</span></span></a>`).join("");
     $("worn").addEventListener("click", (e) => {
       const a = e.target.closest(".worn-card");
       if (!a || a.getAttribute("href") !== "#") return;
@@ -580,7 +580,7 @@
 
     const body = $("drawerBody");
     if (!n) {
-      body.innerHTML = `<div class="empty"><p>Your bag is empty.</p><span>Start with the color you can't stop looking at.</span></div>`;
+      body.innerHTML = `<div class="empty"><p>Your bag is empty.</p><span>Start with True Black, our best seller.</span></div>`;
     } else {
       body.innerHTML = cart.map(l => `
         <div class="line">
