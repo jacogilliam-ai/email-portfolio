@@ -691,3 +691,9 @@ p, .lede { text-wrap: pretty; }
   .shop-grid.all .shop-body h3 { font-size: 12px; letter-spacing: .08em; }
   .shop-grid.all .shop-body .btn { font-size: 12px; letter-spacing: .1em; }
 }
+
+/* Reversible: two photos, right side out vs inside out. Capped at 360px each since the flats are 280px sources */
+.ways.two { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: end; }
+.ways.two figcaption { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.ways-band .lede:last-child { margin-bottom: 0; }
+@media (max-width: 860px) { .ways.two { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; } }

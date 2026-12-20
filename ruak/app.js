@@ -60,8 +60,7 @@
       flats: ["img/hc-f1.webp", "img/hc-f2.webp", "img/hc-f3.webp", "img/hc-f4.webp"]
     }
   };
-  const ORDER = ["bubblegum", "true-black", "burnt-olive", "sky-blue", "hot-chocolate"];
-  const WAYS = ["Wave", "Wordmark", "Wave, reversed", "Clean, reversed"];
+  const ORDER = ["true-black", "bubblegum", "burnt-olive", "sky-blue", "hot-chocolate"]; // best seller leads
   const EXTRAS = {
     perf: { name: "Ruak Performance Cap", short: "Performance Cap", price: 50, img: "img/perfcap-sm.webp", group: "hats" },
     ruakcap: { name: "Ruak Cap", short: "Ruak Cap", price: 42, img: "img/ruakcap-sm.webp", group: "hats", soldOut: true }
@@ -177,7 +176,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
   };
-  let color = COLORS[params.get("color")] ? params.get("color") : (creator ? creator.color : "bubblegum");
+  let color = COLORS[params.get("color")] ? params.get("color") : (creator ? creator.color : "true-black");
   let preset = PRESETS[params.get("promo")] ? params.get("promo") : (creator ? "creator" : store.get("ruak-promo", "threshold"));
   if (!PRESETS[preset]) preset = "threshold";
   let cart = store.get("ruak-cart", []);
@@ -448,8 +447,9 @@
   const renderWays = () => {
     const c = COLORS[color];
     const grid = $("waysGrid");
-    grid.innerHTML = `<ul class="ways">${c.flats.map((src, i) =>
-      `<li><figure><img src="${src}" width="280" height="280" loading="lazy" alt="${c.name} Skull Cap, ${WAYS[i].toLowerCase()}"><figcaption><span>0${i + 1}</span>${WAYS[i]}</figcaption></figure></li>`).join("")}</ul>`;
+    // Same side of the cap, right side out and inside out, so the color swap is the only difference
+    grid.innerHTML = `<ul class="ways two">${[[0, "Right side out"], [2, "Inside out"]].map(([i, label]) =>
+      `<li><figure><img src="${c.flats[i]}" width="280" height="280" loading="lazy" alt="${c.name} Skull Cap, ${label.toLowerCase()}"><figcaption>${label}</figcaption></figure></li>`).join("")}</ul>`;
   };
 
   /* ---------- Worn by + pair ---------- */
