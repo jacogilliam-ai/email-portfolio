@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skull Cap, Bubblegum | Ruak (concept)</title>
+<meta name="description" content="Concept product page for Ruak. Not the live store.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=25">
+</head>
+<body>
+
+<div class="promo" id="promo" role="region" aria-label="Announcement"></div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="shop.html" aria-current="page">Shop</a>
+        <a href="#">Storytelling</a>
+        <a href="#">Events</a>
+        <a href="#">Ruak Fund</a>
+        <a class="nav-social" href="#">Instagram</a>
+        <a class="nav-social" href="#">YouTube</a>
+      </nav>
+    </div>
+    <a href="index.html" class="logo" aria-label="Ruak home">
+      <img src="img/logo.png" width="60" height="27" alt="">
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn bag-btn" id="bagBtn" aria-label="Open bag, 0 items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="bag-count" id="bagCount" data-n="0">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="pdp" aria-label="Product">
+    <div class="gallery-wrap">
+      <div class="gallery" id="gallery" aria-label="Product images" tabindex="0"></div>
+      <button class="g-nav g-prev" id="gPrev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button class="g-nav g-next" id="gNext" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+      <span class="g-progress" aria-hidden="true"><i id="gBar"></i></span>
+      <span class="creator-chip" id="creatorChip" hidden></span>
+    </div>
+    <div class="g-spacer" id="gSpacer" aria-hidden="true"></div>
+
+    <div class="buy" id="buy">
+      <div class="creator-card" id="creatorCard" hidden></div>
+      <p class="crumbs"><a href="shop.html">Shop all</a> / <a href="shop.html#skull-caps">Skull Caps</a></p>
+      <p class="eyebrow">Winter '26 · Midday Break</p>
+      <h1 class="title">Skull Cap <span class="title-color" id="colorTitle">Bubblegum</span></h1>
+      <div class="price-row">
+        <span class="price">$40</span>
+        <span class="price-note" id="priceNote">Free domestic shipping on 2+ caps</span>
+      </div>
+      <p class="hook">100% merino wool. Reversible. Four ways to wear one cap.</p>
+
+      <div class="opt-label">
+        <span>Color: <b id="colorName">Bubblegum</b></span>
+        <span class="stock" id="stockNote"></span>
+      </div>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Color"></div>
+
+      <button class="btn" id="addBtn" type="button">Add to bag<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>
+      <button class="btn shop" id="shopPayBtn" type="button" aria-label="Buy with Shop Pay"><b>shop</b><span>Pay</span></button>
+      <p class="pay-note">Or pay in 2 interest-free installments at checkout.</p>
+
+      <ul class="assure">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Ships via USPS Ground Advantage. Checkout stays on this site.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 3 5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 2-6 5-9Z"/></svg><span>100% merino wool. Warm, breathable, soft on skin.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span>Small-batch drop. Restocks aren't promised.</span></li>
+      </ul>
+
+      <div class="fund reveal">
+        <b>$1 goes to the Ruak Fund</b>
+        Every item helps creatives access the resources they need to care for their well-being and keep creating.
+      </div>
+
+      <div class="acc reveal">
+        <details open>
+          <summary>Details</summary>
+          <div class="acc-body">
+            <p>100% merino wool. Reversible knit with the wave on one side and the Ruak wordmark on the other.</p>
+            <p>Flip it inside out for a lighter colorway. Four looks from one cap.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Fit</summary>
+          <div class="acc-body"><p>One size. Wear it slouched or cuffed. Close-fitting skull cap shape, inspired by the DC beanies we grew up on.</p></div>
+        </details>
+        <details>
+          <summary>Care</summary>
+          <div class="acc-body"><p>Hand wash cold. Lay flat to dry. Merino airs out between wears, so it rarely needs washing.</p></div>
+        </details>
+        <details>
+          <summary>Shipping</summary>
+          <div class="acc-body"><p>Domestic orders ship USPS Ground Advantage. Rates and any active offers show in your bag before checkout.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal section" id="ways" aria-labelledby="waysTitle">
+    <div class="section-head">
+      <h2 id="waysTitle">One cap. Four ways.</h2>
+      <p class="lede" id="waysLede">Wave or wordmark. Then turn it inside out for the reversed colorway. Pick the look for the day.</p>
+    </div>
+    <div id="waysGrid"></div>
+  </section>
+
+  <section class="reveal section" aria-labelledby="storyTitle">
+    <div class="story">
+      <div class="story-media">
+        <video id="storyVideo" muted loop playsinline preload="none" poster="video/story.webp" aria-label="Lucy walking across a crosswalk in the Bubblegum Skull Cap">
+          <source src="video/story.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow" id="storyTitle">Winter '26 · Midday Break</p>
+        <blockquote>The days are shorter, and more often than not, it's already dark when we clock out.</blockquote>
+        <p>Let this be a little encouragement to step away in the middle of your day, get some sunshine, turn on some music and give yourself a moment to reset.</p>
+        <a class="btn ghost" href="#">Watch the campaign</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal section" aria-labelledby="wornTitle">
+    <div class="section-head">
+      <h2 id="wornTitle">Worn by the crew</h2>
+      <p class="lede">The people in our stories, in their own colors. Tap one to see their pick.</p>
+    </div>
+    <div class="worn" id="worn"></div>
+  </section>
+
+  <section class="reveal section" aria-labelledby="pairTitle">
+    <div class="section-head">
+      <h2 id="pairTitle">Most people get two</h2>
+      <p class="lede">One for the wave, one for the wordmark. Two caps ship free.</p>
+    </div>
+    <div class="pair" id="pair"></div>
+  </section>
+
+  <section class="reveal waitlist" aria-labelledby="wlTitle">
+    <div>
+      <h2 id="wlTitle">First word on the next drop.</h2>
+      <p>New colors, restocks, and events. One email when something's coming, nothing more.</p>
+    </div>
+    <form id="wlForm" novalidate>
+      <label class="sr-only" for="wlEmail">Email address</label>
+      <div class="field-row">
+        <input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254" required aria-describedby="wlMsg">
+        <button class="btn" type="submit">Get first access</button>
+      </div>
+      <p class="form-msg" id="wlMsg" role="status" aria-live="polite"></p>
+      <p class="fine">Unsubscribe anytime.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Ruak · Nashville, Tennessee</span>
+  <nav aria-label="Footer">
+    <a href="#">Shipping</a><a href="#">Returns</a><a href="#">Ruak Fund</a><a href="#">Contact</a><a href="#">Instagram</a><a href="#">YouTube</a>
+  </nav>
+  <span>Concept by Jacob Gilliam. Not the live Ruak store. Photography by Collin Pruitt.</span>
+</footer>
+
+<div class="sticky-buy" id="stickyBuy" role="region" aria-label="Quick buy">
+  <div class="sb-row">
+    <div class="meta"><b id="stickyName">Skull Cap · Bubblegum</b><span id="stickyPrice">$40</span></div>
+    <div class="sb-pick">
+      <button class="sb-color" id="sbColorBtn" type="button" aria-expanded="false" aria-controls="sbSwatches" aria-label="Change color">
+        <span class="sb-chip" id="sbChip"></span><span>+4</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="sb-swatches" id="sbSwatches" role="group" aria-label="Colors" hidden></div>
+    </div>
+  </div>
+  <button class="btn" id="stickyAdd" type="button">Add to bag
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+  </button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your bag <span id="drawerCount"></span></h2>
+    <button class="icon-btn" id="closeDrawer" aria-label="Close bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ship-meter" id="shipMeter" aria-live="polite">
+    <span id="shipText"></span>
+    <div class="meter" aria-hidden="true"><i id="shipBar"></i></div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dock" id="dock">
+  <button class="dock-toggle" id="dockToggle" aria-expanded="false" aria-controls="dockPanel">Demo</button>
+  <div class="dock-panel" id="dockPanel" hidden>
+    <div id="dockCreators"></div>
+    <h4>Promo bar presets</h4>
+    <p>Demo control for the pitch. Shows how one bar runs any campaign, and the bag updates to match.</p>
+    <div id="dockOptions"></div>
+    <hr>
+    <p>Concept by Jacob Gilliam. Not affiliated with or published by Ruak.</p>
+  </div>
+</div>
+
+<script src="app.js?v=21"></script>
+</body>
+</html>

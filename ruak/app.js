@@ -1,0 +1,776 @@
+(() => {
+  "use strict";
+
+  const CAP_PRICE = 40;
+  const FREE_SHIP_AT = 80;
+  const SHIP_FROM = 9.63;
+
+  const COLORS = {
+    bubblegum: {
+      name: "Bubblegum", hex: "#e98bb8", stock: "low", thumb: "img/bg-f1.webp",
+      gallery: [
+        { img: "bg-1", alt: "Lucy smiling in the Bubblegum Skull Cap, wave side out" },
+        { video: "bg-clip", alt: "Lucy blowing a bubble in the Bubblegum Skull Cap", tag: "Wave side" },
+        { img: "bg-2", alt: "Close-up of the Bubblegum Skull Cap with a bubble of gum" },
+        { img: "bg-3", alt: "Lucy pulling on headphones over the Bubblegum Skull Cap" },
+        { img: "bg-4", alt: "Lucy crossing the street in the Bubblegum Skull Cap" },
+        { img: "bg-5", alt: "Bubblegum Skull Cap worn wordmark side out", tag: "Wordmark side" }
+      ],
+      flats: ["img/bg-f1.webp", "img/bg-f2.webp", "img/bg-f3.webp", "img/bg-f4.webp"]
+    },
+    "true-black": {
+      name: "True Black", hex: "#161616", stock: "ok", thumb: "img/tb-f1.webp", badge: "Best seller",
+      gallery: [
+        { img: "tb-1", alt: "Jake in his garage wearing the True Black Skull Cap, wordmark side out" },
+        { video: "tb-clip", alt: "Jake in the True Black Skull Cap in his garage", tag: "Wordmark side" },
+        { img: "tb-2", alt: "Jake sitting on a motorcycle in the True Black Skull Cap" },
+        { img: "tb-3", alt: "Jake on a motorcycle inside the garage" },
+        { img: "tb-4", alt: "Jake leaning over the handlebars" },
+        { img: "tb-5", alt: "Jake in a truck doorway wearing the True Black Skull Cap" }
+      ],
+      flats: ["img/tb-f1.webp", "img/tb-f2.webp", "img/tb-f3.webp", "img/tb-f4.webp"]
+    },
+    "burnt-olive": {
+      name: "Burnt Olive", hex: "#5a5d2e", stock: "ok", thumb: "img/bo-f1.webp", badge: "New",
+      gallery: [
+        { img: "bo-1", alt: "Close-up of the Burnt Olive Skull Cap, wordmark side out", tag: "Wordmark side" },
+        { video: "bo-clip", alt: "Skater in the Burnt Olive Skull Cap" },
+        { img: "bo-2", alt: "Burnt Olive Skull Cap worn wave side out by a truck", tag: "Wave side" },
+        { img: "bo-3", alt: "Skater holding his board in the Burnt Olive Skull Cap" },
+        { img: "bo-5", alt: "Skater sitting on a stone wall in the Burnt Olive Skull Cap" }
+      ],
+      flats: ["img/bo-f1.webp", "img/bo-f2.webp", "img/bo-f3.webp", "img/bo-f4.webp"]
+    },
+    "sky-blue": {
+      name: "Sky Blue", hex: "#86a9d6", stock: "ok", thumb: "img/sb-f1.webp",
+      gallery: [
+        { img: "sb-1", alt: "Sky Blue Skull Cap worn wave side out", tag: "Wave side" },
+        { img: "sb-2", alt: "Sky Blue Skull Cap worn inside out, cream with a blue wordmark", tag: "Reversed" },
+        { img: "sb-3", alt: "Woman sitting in front of a stone wall wearing the Sky Blue Skull Cap" },
+        { img: "wall", alt: "Skull Caps hung on a wall showing every color, both sides" }
+      ],
+      flats: ["img/sb-f1.webp", "img/sb-f2.webp", "img/sb-f3.webp", "img/sb-f4.webp"]
+    },
+    "hot-chocolate": {
+      name: "Hot Chocolate", hex: "#6e4a3a", stock: "ok", thumb: "img/hc-f1.webp",
+      gallery: [
+        { img: "hc-1", alt: "Woman playing guitar by a window in the Hot Chocolate Skull Cap" },
+        { img: "wall", alt: "Skull Caps hung on a wall showing every color, both sides" }
+      ],
+      flats: ["img/hc-f1.webp", "img/hc-f2.webp", "img/hc-f3.webp", "img/hc-f4.webp"]
+    }
+  };
+  const ORDER = ["bubblegum", "true-black", "burnt-olive", "sky-blue", "hot-chocolate"];
+  const WAYS = ["Wave", "Wordmark", "Wave, reversed", "Clean, reversed"];
+  const EXTRAS = {
+    perf: { name: "Ruak Performance Cap", short: "Performance Cap", price: 50, img: "img/perfcap-sm.webp", group: "hats" },
+    ruakcap: { name: "Ruak Cap", short: "Ruak Cap", price: 42, img: "img/ruakcap-sm.webp", group: "hats", soldOut: true }
+  };
+
+  /* ---------- Creators ----------
+     One template, one entry per creator. A link like ruakco.com/lucy lands here with ?ref=lucy.
+     tier 1 = we have their own shoot, tier 3 = no usable photos, so Ruak's photos carry it. */
+  const CREATORS = {
+    lucy: {
+      name: "Lucy", handle: "@lucyvoll", tier: 1, color: "bubblegum", avatar: "img/av-lucy.webp", code: "LUCY",
+      gallery: [
+        { img: "bg-4", alt: "Lucy crossing the street in the Bubblegum Skull Cap" },
+        { img: "lucy-2", alt: "Lucy leaning on a wall in the Bubblegum Skull Cap" },
+        { img: "bg-2", alt: "Lucy blowing a bubble in the Bubblegum Skull Cap" },
+        { img: "bg-3", alt: "Lucy pulling on headphones over the Bubblegum Skull Cap" },
+        { img: "bg-1", alt: "Lucy smiling in the Bubblegum Skull Cap" },
+        { img: "worn-lucy", alt: "Lucy standing on the street in the Bubblegum Skull Cap" }
+      ],
+      quote: "Modeled by our competitive bubble blowing queen.",
+      cite: "Ruak, on Lucy's post"
+    },
+    jake: {
+      name: "Jake's Garage", pick: "Garage certified", handle: "@jakesgarage__", tier: 1, color: "true-black", avatar: "img/av-jake.webp", code: "JAKE",
+      gallery: null, // his garage shoot is already the True Black gallery
+      quote: "Our best seller, the True Black Skull Cap, is now officially garage certified.",
+      cite: "Ruak, on Jake's post"
+    },
+    josh: {
+      // Minimal setup: just a handle, a photo and a color. No custom gallery or quote needed.
+      name: "@joshnachoz2", handle: "@joshnachoz2", tier: 3, color: "burnt-olive", avatar: "img/av-josh.webp", code: "JOSH",
+      gallery: null,
+      quote: null
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  const creator = CREATORS[params.get("ref")] || null;
+
+  const WORN = [
+    { name: "Lucy", handle: "@lucyvoll", color: "bubblegum", img: "worn-lucy", href: "product.html?ref=lucy", cta: "Lucy's pick" },
+    { name: "Jake's Garage", handle: "@jakesgarage__", color: "true-black", img: "worn-jake", href: "product.html?ref=jake", cta: "Jake's pick" },
+    { name: "Skate day", handle: "@joshnachoz2", color: "burnt-olive", img: "worn-skate", href: "product.html?ref=josh", cta: "His pick" }
+  ];
+
+  /* ---------- Promo presets ---------- */
+  const nextFridayNoonCT = () => {
+    const now = new Date();
+    const t = new Date(now);
+    t.setUTCHours(18, 0, 0, 0); // 12:00 CST
+    const add = (5 - t.getUTCDay() + 7) % 7;
+    t.setUTCDate(t.getUTCDate() + add);
+    if (t <= now) t.setUTCDate(t.getUTCDate() + 7);
+    return t;
+  };
+  const launchEnds = (() => {
+    let start = null;
+    try { start = Number(sessionStorage.getItem("ruak-launch-start")); } catch (e) { /* storage blocked */ }
+    if (!start) {
+      start = Date.now() - (5 * 60 + 12) * 60 * 1000;
+      try { sessionStorage.setItem("ruak-launch-start", String(start)); } catch (e) { /* storage blocked */ }
+    }
+    return new Date(start + 24 * 3600 * 1000);
+  })();
+
+  const PRESETS = {
+    off: { label: "Off", bar: null },
+    drop: {
+      label: "Drop countdown",
+      bar: () => `<span class="pill">Next drop</span><span>New colors land Friday, noon CST</span><span class="clock" data-until="${nextFridayNoonCT().toISOString()}"></span><a href="#wlForm">Get first access</a>`
+    },
+    launch24: {
+      label: "Launch day: free shipping 24h",
+      bar: () => `<span>Winter '26 is live. Free domestic shipping for the first 24 hours.</span><span class="clock" data-until="${launchEnds.toISOString()}"></span>`,
+      note: "Free domestic shipping, launch window",
+      ship: () => ({ cost: 0, label: "Free" })
+    },
+    threshold: {
+      label: "Free shipping on $80+",
+      bar: () => `<span>Free domestic shipping on $80+. That's two caps.</span>`,
+      note: "Free domestic shipping on 2+ caps",
+      meter: true,
+      ship: (sub) => sub >= FREE_SHIP_AT ? { cost: 0, label: "Free" } : { cost: null, label: `From $${SHIP_FROM.toFixed(2)}` }
+    },
+    event: {
+      label: "Event: run club",
+      bar: () => `<span class="pill">Event</span><span>Ruak Run Club. Saturday, 8am, Nashville.</span><a href="#">RSVP</a>`
+    },
+    sale: {
+      label: "10% off weekend",
+      bar: () => `<span>10% off everything this weekend. Applied in your bag.</span>`,
+      note: "10% off applied in your bag",
+      discount: 0.10
+    }
+  };
+  if (creator) {
+    PRESETS.creator = {
+      label: `${creator.name}'s offer`,
+      bar: () => `${avatarHtml(creator, "promo-av")}<span><b>${esc(creator.name)}</b> sent you free domestic shipping.</span>`,
+      note: `Free domestic shipping, from ${creator.name}`,
+      ship: () => ({ cost: 0, label: "Free" }),
+      code: creator.code
+    };
+  }
+  const PAIR_LEDE = {
+    threshold: "One for the wave, one for the wordmark. Two caps ship free.",
+    launch24: "One for the wave, one for the wordmark. Both ship free today.",
+    sale: "One for the wave, one for the wordmark. 10% off both this weekend."
+  };
+
+  /* ---------- State ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
+  };
+  let color = COLORS[params.get("color")] ? params.get("color") : (creator ? creator.color : "bubblegum");
+  let preset = PRESETS[params.get("promo")] ? params.get("promo") : (creator ? "creator" : store.get("ruak-promo", "threshold"));
+  if (!PRESETS[preset]) preset = "threshold";
+  let cart = store.get("ruak-cart", []);
+  if (!Array.isArray(cart)) cart = [];
+  cart = cart.filter(l => l && typeof l.qty === "number" && l.qty > 0 && (COLORS[l.id] || (EXTRAS[l.id] && !EXTRAS[l.id].soldOut)));
+
+  const $ = (id) => document.getElementById(id);
+  const validEmail = (v) => /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i.test(v);
+  const IS_PDP = !!document.getElementById("gallery");
+  const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const pickLabel = (cr) => cr.pick || (cr.tier === 1 ? `${cr.name}'s pick` : `Picked by ${cr.handle}`);
+  const avatarHtml = (cr, cls = "av") => cr.avatar
+    ? `<img class="${cls}" src="${cr.avatar}" alt="" width="60" height="60">`
+    : `<span class="${cls} initial" aria-hidden="true">${esc(cr.handle.replace("@", "").charAt(0).toUpperCase())}</span>`;
+  const money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  const toast = (msg) => {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  };
+
+  /* ---------- Promo bar ---------- */
+  let clockTimer;
+  const tick = () => {
+    document.querySelectorAll(".promo .clock").forEach(el => {
+      const ms = new Date(el.dataset.until) - Date.now();
+      if (ms <= 0) { el.textContent = "Live now"; return; }
+      const s = Math.floor(ms / 1000);
+      const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      el.textContent = (d ? d + "d " : "") + `${pad(h)}:${pad(m)}:${pad(sec)}`;
+    });
+  };
+  const renderPromo = () => {
+    const p = PRESETS[preset];
+    const bar = $("promo");
+    clearInterval(clockTimer);
+    if (!p.bar) { bar.hidden = true; bar.innerHTML = ""; }
+    else { bar.hidden = false; bar.innerHTML = p.bar(); tick(); clockTimer = setInterval(tick, 1000); }
+
+    const unit = p.discount ? money(CAP_PRICE * (1 - p.discount)) : money(CAP_PRICE);
+    if (IS_PDP) {
+      $("priceNote").textContent = p.note || "Shipping and any offers show in your bag";
+      const priceEl = document.querySelector(".price");
+      if (p.discount) priceEl.innerHTML = `${unit} <s class="was">${money(CAP_PRICE)}</s>`;
+      else priceEl.textContent = unit;
+      $("stickyPrice").textContent = unit;
+      document.querySelector("#pairTitle + .lede").textContent = PAIR_LEDE[preset] || "One for the wave, one for the wordmark.";
+    }
+    document.querySelectorAll("[data-price]").forEach(el => { el.textContent = unit; });
+    document.querySelectorAll('#dockOptions input').forEach(i => { i.checked = i.value === preset; });
+    renderCart();
+  };
+
+  const buildDock = () => {
+    const wrap = $("dockOptions");
+    wrap.innerHTML = Object.entries(PRESETS).map(([k, p]) =>
+      `<label><input type="radio" name="preset" value="${k}"> ${p.label}</label>`).join("");
+    wrap.addEventListener("change", (e) => {
+      preset = e.target.value;
+      store.set("ruak-promo", preset);
+      renderPromo();
+    });
+    $("dockToggle").addEventListener("click", () => {
+      const panel = $("dockPanel");
+      panel.hidden = !panel.hidden;
+      $("dockToggle").setAttribute("aria-expanded", String(!panel.hidden));
+    });
+  };
+
+  /* ---------- Gallery ---------- */
+  let videoObserver;
+  const renderGallery = () => {
+    const c = COLORS[color];
+    const g = $("gallery");
+    const slides = (creator && creator.gallery && color === creator.color) ? creator.gallery : c.gallery;
+    g.innerHTML = slides.map((s, i) => {
+      const tag = s.tag ? `<span class="slide-tag">${s.tag}</span>` : "";
+      if (s.video) {
+        return `<div class="slide"><video muted loop playsinline preload="none" poster="video/${s.video}.webp" aria-label="${s.alt}"><source src="video/${s.video}.mp4" type="video/mp4"></video>${tag}</div>`;
+      }
+      const eager = i === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+      return `<div class="slide"><img src="img/${s.img}.webp" srcset="img/${s.img}-sm.webp 700w, img/${s.img}.webp 1400w" sizes="(max-width: 960px) 100vw, 640px" width="1400" height="1866" alt="${s.alt}" ${eager} decoding="async">${tag}</div>`;
+    }).join("");
+    g.scrollLeft = 0;
+    updateCount();
+    watchVideos(g);
+  };
+  const updateCount = () => {
+    const g = $("gallery");
+    const max = g.scrollWidth - g.clientWidth;
+    const frac = max > 0 ? g.scrollLeft / max : 0;
+    const n = g.children.length || 1;
+    const bar = $("gBar");
+    bar.style.width = (100 / n) + "%";
+    bar.style.transform = `translateX(${frac * (n - 1) * 100}%)`;
+    $("gPrev").disabled = g.scrollLeft <= 4;
+    $("gNext").disabled = g.scrollLeft >= max - 4;
+  };
+  const stepGallery = (dir) => {
+    const g = $("gallery");
+    const w = g.children[0] ? g.children[0].getBoundingClientRect().width + 6 : g.clientWidth;
+    g.scrollBy({ left: dir * w, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  const watchVideos = (root) => {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      root.querySelectorAll("video").forEach(v => { v.controls = true; });
+      return;
+    }
+    if (!videoObserver) {
+      videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          const v = e.target;
+          if (e.isIntersecting) { v.play().catch(() => { v.controls = true; }); }
+          else { v.pause(); }
+        });
+      }, { threshold: 0.4 });
+    }
+    root.querySelectorAll("video").forEach(v => videoObserver.observe(v));
+  };
+
+  /* ---------- Swatches + buy box ---------- */
+  const renderSwatches = () => {
+    $("swatches").innerHTML = ORDER.map(k => {
+      const c = COLORS[k];
+      return `<button class="swatch" type="button" role="radio" aria-checked="${k === color}" data-color="${k}" tabindex="${k === color ? 0 : -1}"><span class="swatch-chip" data-hex="${c.hex}"></span>${c.name}</button>`;
+    }).join("");
+    $("swatches").querySelectorAll(".swatch-chip").forEach(el => { el.style.background = el.dataset.hex; });
+  };
+  const isPhone = () => matchMedia("(max-width: 960px)").matches;
+  // Phone: the photo strip pins under the header and page scroll walks it through every image
+  // before the info sheet slides up. Spacer height sets how much scroll each image gets.
+  const PER_IMAGE = 0.45; // fraction of the screen height scrolled per image
+  const pinGallery = () => {
+    const spacer = $("gSpacer");
+    if (!isPhone()) { spacer.style.height = ""; return; }
+    document.documentElement.style.setProperty("--bar-h", ($("stickyBuy").offsetHeight || 132) + "px");
+    const n = $("gallery").children.length;
+    spacer.style.height = Math.round(Math.max(0, n - 1) * innerHeight * PER_IMAGE) + "px";
+    driveGallery();
+  };
+  const driveGallery = () => {
+    if (!isPhone()) return;
+    const g = $("gallery"), spacer = $("gSpacer");
+    const span = spacer.offsetHeight;
+    if (!span) return;
+    const start = document.querySelector(".pdp").getBoundingClientRect().top + scrollY - $("header").offsetHeight;
+    const steps = g.children.length - 1;
+    const p = Math.min(1, Math.max(0, (scrollY - start) / span)) * steps;
+    // Each photo rests full-frame for the first 40% of its stretch, then eases to the next.
+    const i = Math.min(Math.floor(p), steps - 1);
+    const t = Math.min(1, Math.max(0, (p - i - 0.4) / 0.6));
+    const eased = t * t * (3 - 2 * t);
+    g.scrollLeft = (steps > 0 ? (i + eased) / steps : 0) * (g.scrollWidth - g.clientWidth);
+  };
+  const revealGallery = () => {
+    const top = document.querySelector(".pdp").getBoundingClientRect().top + scrollY - $("header").offsetHeight;
+    const gTop = $("gallery").getBoundingClientRect().top;
+    if (gTop < $("header").offsetHeight - 4 || gTop > innerHeight * 0.6) {
+      scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  };
+  const setColor = (k, opts = {}) => {
+    if (!COLORS[k]) return;
+    color = k;
+    const c = COLORS[k];
+    $("colorTitle").textContent = c.name;
+    $("colorName").textContent = c.name;
+    const isPick = creator && color === creator.color;
+    document.title = isPick ? `${pickLabel(creator)}: Skull Cap, ${c.name} | Ruak (concept)` : `Skull Cap, ${c.name} | Ruak (concept)`;
+    const chip = $("creatorChip");
+    chip.hidden = !isPick;
+    if (isPick) {
+      const line = creator.quote ? `“${esc(creator.quote)}”` : `${esc(creator.handle)} sent you free domestic shipping.`;
+      chip.innerHTML = `${avatarHtml(creator)}<span class="chip-text"><b>${esc(pickLabel(creator))}</b><small>${line}</small></span>`;
+    }
+    const stock = $("stockNote");
+    stock.textContent = c.stock === "low" ? "Only a few left" : (c.badge || "In stock");
+    stock.className = "stock " + (c.stock === "low" ? "low" : "ok");
+    $("stickyName").textContent = isPick ? `${pickLabel(creator)} · ${c.name}` : `Skull Cap · ${c.name}`;
+    $("sbChip").style.background = c.hex;
+    renderQuickSwatches();
+    renderSwatches();
+    renderGallery();
+    renderWays();
+    renderPair();
+    const url = new URL(location.href);
+    url.searchParams.set("color", k);
+    history.replaceState(null, "", url);
+    if (opts.focus) document.querySelector(`.swatch[data-color="${k}"]`).focus();
+    requestAnimationFrame(pinGallery);
+    if (opts.reveal) revealGallery();
+  };
+  const bindSwatches = () => {
+    const sw = $("swatches");
+    sw.addEventListener("click", (e) => {
+      const b = e.target.closest(".swatch");
+      if (b) setColor(b.dataset.color, { reveal: true });
+    });
+    sw.addEventListener("keydown", (e) => {
+      const i = ORDER.indexOf(color);
+      let n = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = ORDER[(i + 1) % ORDER.length];
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = ORDER[(i - 1 + ORDER.length) % ORDER.length];
+      if (n) { e.preventDefault(); setColor(n, { focus: true }); }
+    });
+  };
+
+  /* ---------- Quick buy bar ---------- */
+  const renderQuickSwatches = () => {
+    const box = $("sbSwatches");
+    box.innerHTML = ORDER.map(k => `<button type="button" data-qcolor="${k}" aria-pressed="${k === color}"><i data-hex="${COLORS[k].hex}"></i>${COLORS[k].name}</button>`).join("");
+    box.querySelectorAll("i").forEach(el => { el.style.background = el.dataset.hex; });
+  };
+  const bindQuickBuy = () => {
+    const btn = $("sbColorBtn"), box = $("sbSwatches");
+    const close = () => { box.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      box.hidden = !box.hidden;
+      btn.setAttribute("aria-expanded", String(!box.hidden));
+      if (!box.hidden) box.querySelector('[aria-pressed="true"]').focus();
+    });
+    document.addEventListener("click", (e) => { if (!box.hidden && !e.target.closest(".sb-pick")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) { close(); btn.focus(); } });
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-qcolor]");
+      if (!b) return;
+      box.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      setColor(b.dataset.qcolor, { reveal: true });
+    });
+  };
+
+  /* ---------- Creator card ---------- */
+  const renderCreatorCard = () => {
+    const card = $("creatorCard");
+    if (!creator) { card.hidden = true; return; }
+    card.hidden = false;
+    const title = esc(pickLabel(creator));
+    const quote = creator.quote
+      ? `<blockquote>“${esc(creator.quote)}”<cite>${esc(creator.cite)}</cite></blockquote>`
+      : `<blockquote>${esc(creator.handle)}'s color is already selected, and the free shipping is on them.</blockquote>`;
+    card.innerHTML = `${avatarHtml(creator)}<div><h2>${title}</h2><p class="who"><a href="#">${esc(creator.handle)}</a> · ${esc(COLORS[creator.color].name)}</p>${quote}</div>`;
+  };
+
+  const buildCreatorDock = () => {
+    const box = $("dockCreators");
+    const cur = creator ? params.get("ref") : null;
+    const links = [["", "No creator (normal page)"], ["lucy", "Lucy: her post's photos + caption"], ["jake", "Jake's Garage: his shoot + caption"], ["josh", "@joshnachoz2: minimal, handle + color only"]];
+    box.innerHTML = `<h4>Creator links</h4><p>Same page, one entry per creator. The link credits the sale to them.</p><div class="creators">${links.map(([k, label]) =>
+      `<a href="product.html${k ? `?ref=${k}` : ""}" ${(cur || "") === k ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</div><hr>`;
+  };
+
+  /* ---------- Four ways ---------- */
+  const renderWays = () => {
+    const c = COLORS[color];
+    const grid = $("waysGrid");
+    grid.innerHTML = `<ul class="ways">${c.flats.map((src, i) =>
+      `<li><figure><img src="${src}" width="280" height="280" loading="lazy" alt="${c.name} Skull Cap, ${WAYS[i].toLowerCase()}"><figcaption><span>0${i + 1}</span>${WAYS[i]}</figcaption></figure></li>`).join("")}</ul>`;
+  };
+
+  /* ---------- Worn by + pair ---------- */
+  const renderWorn = () => {
+    if (!$("worn")) return;
+    $("worn").innerHTML = WORN.filter(w => !(creator && w.href && w.href.includes(`ref=${params.get("ref")}`))).map(w =>
+      `<a class="worn-card" href="${w.href || "#"}" data-color="${w.color}"><img src="img/${w.img}-sm.webp" width="700" height="933" loading="lazy" alt="${w.name} wearing the ${COLORS[w.color].name} Skull Cap"><span class="worn-meta"><span><b>${w.name}</b><small>${w.handle} · ${COLORS[w.color].name}</small></span><span class="tagline">${w.cta}</span></span></a>`).join("");
+    $("worn").addEventListener("click", (e) => {
+      const a = e.target.closest(".worn-card");
+      if (!a || a.getAttribute("href") !== "#") return;
+      e.preventDefault();
+      setColor(a.dataset.color);
+      scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  };
+  const renderPair = () => {
+    const others = ORDER.filter(k => k !== color).slice(0, 3);
+    $("pair").innerHTML = others.map(k => {
+      const c = COLORS[k];
+      return `<div class="pair-card"><img src="img/${c.gallery[0].img}-sm.webp" loading="lazy" width="700" height="875" alt="${c.name} Skull Cap"><div class="pair-body"><h3>Skull Cap · ${c.name}</h3><p>${money(CAP_PRICE)}</p><button class="btn ghost" type="button" data-add="${k}">Add</button></div></div>`;
+    }).join("") + `<div class="pair-card"><img src="${EXTRAS.perf.img}" loading="lazy" width="700" height="933" alt="Ruak Performance Cap"><div class="pair-body"><h3>${EXTRAS.perf.name}</h3><p>${money(EXTRAS.perf.price)}</p><button class="btn ghost" type="button" data-add="perf">Add</button></div></div>`;
+  };
+
+  /* ---------- Homepage shop grid ---------- */
+  const renderShopGrid = () => {
+    const grid = $("shopGrid");
+    if (!grid) return;
+    const capCards = ORDER.map(k => {
+      const c = COLORS[k];
+      const tag = c.stock === "low" ? "Only a few left" : (c.badge || "");
+      return `<article class="shop-card" data-group="skull">
+        <a class="shop-media" href="product.html?color=${k}">
+          <img class="on-model" src="img/${c.gallery[0].img}-sm.webp" width="700" height="933" loading="lazy" alt="${c.name} Skull Cap, worn">
+          <img class="flat" src="${c.thumb}" width="280" height="280" loading="lazy" alt="">
+          ${tag ? `<span class="shop-tag">${tag}</span>` : ""}
+        </a>
+        <div class="shop-body">
+          <a href="product.html?color=${k}"><h3><i data-hex="${c.hex}"></i>${grid.dataset.scope === "all" ? `Skull Cap · ${c.name}` : c.name}</h3></a>
+          <p data-price>${money(CAP_PRICE)}</p>
+          <button class="btn ghost" type="button" data-add="${k}">Add to bag</button>
+        </div>
+      </article>`;
+    });
+    const extraCards = grid.dataset.scope === "all" ? Object.entries(EXTRAS).map(([id, x]) => `<article class="shop-card" data-group="${x.group}">
+        <div class="shop-media">
+          <img class="on-model" src="${x.img}" width="700" height="933" loading="lazy" alt="${esc(x.name)}">
+          ${x.soldOut ? `<span class="shop-tag">Sold out</span>` : ""}
+        </div>
+        <div class="shop-body">
+          <h3>${esc(x.name)}</h3>
+          <p>${money(x.price)}</p>
+          ${x.soldOut
+            ? `<form class="notify" novalidate><button class="btn ghost notify-open" type="button">Notify me when it's back</button><div class="notify-row" hidden><label class="sr-only" for="n-${id}">Email for restock alert</label><input id="n-${id}" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254"><button class="btn" type="submit">Notify me</button></div><p class="form-msg" role="status" aria-live="polite"></p></form>`
+            : `<button class="btn ghost" type="button" data-add="${id}">Add to bag</button>`}
+        </div>
+      </article>`) : [];
+    grid.innerHTML = capCards.concat(extraCards).join("");
+    grid.querySelectorAll("i[data-hex]").forEach(el => { el.style.background = el.dataset.hex; });
+
+    grid.querySelectorAll(".notify").forEach(f => {
+      const row = f.querySelector(".notify-row"), input = f.querySelector("input"), msg = f.querySelector(".form-msg");
+      f.querySelector(".notify-open").addEventListener("click", (e) => { e.currentTarget.hidden = true; row.hidden = false; input.focus(); });
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!validEmail(v)) { input.setAttribute("aria-invalid", "true"); msg.className = "form-msg err"; msg.textContent = "Check the email for a typo, like a missing dot or @."; input.focus(); return; }
+        row.hidden = true;
+        msg.className = "form-msg ok";
+        msg.textContent = "Done. You'll get one email when it's back.";
+      });
+    });
+
+    const chips = document.querySelectorAll(".chip");
+    const applyFilter = (f) => {
+      chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === f)));
+      grid.querySelectorAll(".shop-card").forEach(card => { card.hidden = f !== "all" && card.dataset.group !== f; });
+    };
+    chips.forEach(c => c.addEventListener("click", () => applyFilter(c.dataset.filter)));
+    if (location.hash === "#skull-caps") applyFilter("skull");
+  };
+
+  /* ---------- Cart ---------- */
+  const priceOf = (id) => EXTRAS[id] ? EXTRAS[id].price : CAP_PRICE;
+  const nameOf = (id) => EXTRAS[id] ? EXTRAS[id].name : `Skull Cap · ${COLORS[id].name}`;
+  const imgOf = (id) => EXTRAS[id] ? EXTRAS[id].img : COLORS[id].thumb;
+  const save = () => store.set("ruak-cart", cart);
+  const count = () => cart.reduce((n, l) => n + l.qty, 0);
+  const subtotal = () => cart.reduce((s, l) => s + priceOf(l.id) * l.qty, 0);
+
+  const add = (id, btn) => {
+    if (btn) { btn.setAttribute("aria-busy", "true"); }
+    const l = cart.find(x => x.id === id);
+    if (l) l.qty = Math.min(l.qty + 1, 10); else cart.push({ id, qty: 1 });
+    save();
+    setTimeout(() => {
+      if (btn) btn.removeAttribute("aria-busy");
+      renderCart();
+      openDrawer();
+    }, 220);
+  };
+
+  const renderCart = () => {
+    const n = count();
+    $("bagCount").textContent = n;
+    $("bagCount").dataset.n = n;
+    $("bagBtn").setAttribute("aria-label", `Open bag, ${n} item${n === 1 ? "" : "s"}`);
+    $("drawerCount").textContent = n ? `(${n})` : "";
+
+    const p = PRESETS[preset];
+    const sub = subtotal();
+
+    // Free shipping meter (threshold preset) or banner (launch preset)
+    const meter = $("shipMeter");
+    if (p.meter && n) {
+      const left = FREE_SHIP_AT - sub;
+      meter.hidden = false;
+      meter.classList.toggle("done", left <= 0);
+      $("shipText").innerHTML = left <= 0 ? "You've unlocked <b>free domestic shipping</b>." : `You're <b>${money(left)}</b> from free shipping. One more cap does it.`;
+      $("shipBar").style.width = Math.min(100, sub / FREE_SHIP_AT * 100) + "%";
+    } else if (preset === "launch24" && n) {
+      meter.hidden = false;
+      meter.classList.add("done");
+      $("shipText").innerHTML = "Launch window: <b>free domestic shipping</b> on this order.";
+      $("shipBar").style.width = "100%";
+    } else {
+      meter.hidden = true;
+    }
+
+    const body = $("drawerBody");
+    if (!n) {
+      body.innerHTML = `<div class="empty"><p>Your bag is empty.</p><span>Start with the color you can't stop looking at.</span></div>`;
+    } else {
+      body.innerHTML = cart.map(l => `
+        <div class="line">
+          <img src="${imgOf(l.id)}" alt="" width="76" height="76">
+          <div>
+            <h3>${nameOf(l.id)}</h3>
+            <div class="sub">${EXTRAS[l.id] ? "One size" : "Reversible · one size"}</div>
+            <div class="qty" role="group" aria-label="Quantity for ${nameOf(l.id)}">
+              <button type="button" data-dec="${l.id}" aria-label="Decrease">−</button>
+              <output aria-live="polite">${l.qty}</output>
+              <button type="button" data-inc="${l.id}" aria-label="Increase">+</button>
+            </div>
+          </div>
+          <div class="amt">${money(priceOf(l.id) * l.qty)}<br><button class="remove" type="button" data-rm="${l.id}">Remove</button></div>
+        </div>`).join("");
+    }
+
+    // Upsell: colors not in the bag, then the performance cap
+    const inBag = new Set(cart.map(l => l.id));
+    const ups = ORDER.filter(k => !inBag.has(k) && k !== color).slice(0, 2);
+    if (!inBag.has("perf")) ups.push("perf");
+    const upTitle = p.meter && sub < FREE_SHIP_AT && n ? "Add one to ship free" : "Pairs well";
+    const upCopy = n ? "Most people pick a second color for the other side of the week." : "Our most-worn pieces.";
+    body.insertAdjacentHTML("beforeend", `
+      <div class="upsell">
+        <h3>${upTitle}</h3><p>${upCopy}</p>
+        <div class="upsell-row">${ups.slice(0, 3).map(id => `
+          <button class="up-item" type="button" data-add="${id}">
+            <img src="${imgOf(id)}" alt="" loading="lazy" width="140" height="140">
+            <span><b>${EXTRAS[id] ? EXTRAS[id].short : COLORS[id].name}</b><em>${money(priceOf(id))} · Add</em></span>
+          </button>`).join("")}
+        </div>
+      </div>`);
+
+    // Totals
+    const foot = $("drawerFoot");
+    if (!n) { foot.innerHTML = ""; return; }
+    const disc = p.discount ? Math.round(sub * p.discount * 100) / 100 : 0;
+    const ship = p.ship ? p.ship(sub) : { cost: null, label: "Calculated at checkout" };
+    const total = sub - disc + (ship.cost || 0);
+    foot.innerHTML = `
+      <div class="sum-row"><span>Subtotal</span><span>${money(sub)}</span></div>
+      ${disc ? `<div class="sum-row"><span>Weekend 10% off</span><span class="disc">−${money(disc)}</span></div>` : ""}
+      ${p.code ? `<div class="sum-row"><span>Code ${esc(p.code)}</span><span class="disc">Applied</span></div>` : ""}
+      <div class="sum-row"><span>Shipping</span><span class="${ship.cost === 0 ? "free" : ""}">${ship.label}</span></div>
+      <div class="sum-row total"><span>${ship.cost === null ? "Estimated total" : "Total"}</span><span>${money(total)}</span></div>
+      <button class="btn" type="button" data-checkout>Secure checkout <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm2 0h6V7a3 3 0 0 0-6 0Z"/></svg></button>
+      <button class="btn shop" type="button" data-checkout aria-label="Checkout with Shop Pay"><b>shop</b><span>Pay</span></button>
+      <p class="fund-mini">$${count()} of this order goes to the Ruak Fund.</p>`;
+  };
+
+  /* ---------- Drawer ---------- */
+  let lastFocus = null;
+  const openDrawer = () => {
+    lastFocus = document.activeElement;
+    $("drawer").classList.add("show");
+    $("drawer").setAttribute("aria-hidden", "false");
+    $("scrim").classList.add("show");
+    document.body.style.overflow = "hidden";
+    $("closeDrawer").focus();
+  };
+  const closeDrawer = () => {
+    $("drawer").classList.remove("show");
+    $("drawer").setAttribute("aria-hidden", "true");
+    $("scrim").classList.remove("show");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  };
+  const bindCart = () => {
+    $("bagBtn").addEventListener("click", openDrawer);
+    $("closeDrawer").addEventListener("click", closeDrawer);
+    $("scrim").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (!$("drawer").classList.contains("show")) return;
+      if (e.key === "Escape") closeDrawer();
+      if (e.key === "Tab") {
+        const f = [...$("drawer").querySelectorAll("button, a[href], input")].filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    if (IS_PDP) {
+      $("addBtn").addEventListener("click", (e) => add(color, e.currentTarget));
+      $("stickyAdd").addEventListener("click", (e) => add(color, e.currentTarget));
+      $("shopPayBtn").addEventListener("click", () => toast("Concept: Shop Pay opens Shopify's express checkout in this same tab."));
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-add]");
+      if (a) { add(a.dataset.add, a.classList.contains("btn") ? a : null); return; }
+      const inc = e.target.closest("[data-inc]");
+      const dec = e.target.closest("[data-dec]");
+      const rm = e.target.closest("[data-rm]");
+      if (inc || dec || rm) {
+        const id = (inc || dec || rm).dataset.inc || (inc || dec || rm).dataset.dec || (inc || dec || rm).dataset.rm;
+        const l = cart.find(x => x.id === id);
+        if (!l) return;
+        if (inc) l.qty = Math.min(l.qty + 1, 10);
+        if (dec) l.qty -= 1;
+        if (rm || l.qty <= 0) cart = cart.filter(x => x.id !== id);
+        save();
+        renderCart();
+        return;
+      }
+      if (e.target.closest("[data-checkout]")) {
+        toast("Concept: checkout opens Shopify in this same tab, with Shop Pay and installments.");
+      }
+    });
+  };
+
+  /* ---------- Waitlist ---------- */
+  const bindWaitlist = () => {
+    const form = $("wlForm"), input = $("wlEmail"), msg = $("wlMsg");
+    const valid = validEmail;
+    input.addEventListener("input", () => { input.removeAttribute("aria-invalid"); msg.textContent = ""; msg.className = "form-msg"; });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = input.value.trim().replace(/\s+/g, "");
+      if (!v) { input.setAttribute("aria-invalid", "true"); msg.className = "form-msg err"; msg.textContent = "Add your email so we can tell you when the next drop opens."; input.focus(); return; }
+      if (!valid(v)) { input.setAttribute("aria-invalid", "true"); msg.className = "form-msg err"; msg.textContent = "That email looks off. Check for a typo, like a missing dot or @."; input.focus(); return; }
+      const btn = form.querySelector("button");
+      btn.setAttribute("aria-busy", "true");
+      btn.textContent = "Adding…";
+      setTimeout(() => {
+        btn.removeAttribute("aria-busy");
+        btn.textContent = "You're on the list";
+        btn.disabled = true;
+        input.disabled = true;
+        msg.className = "form-msg ok";
+        msg.textContent = "You're in. First access lands in your inbox before the next drop goes public.";
+      }, 500);
+    });
+  };
+
+  /* ---------- Misc ---------- */
+  const bindChrome = () => {
+    const header = $("header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 4);
+    addEventListener("scroll", onScroll, { passive: true });
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { if (IS_PDP) driveGallery(); ticking = false; });
+    }, { passive: true });
+    onScroll();
+
+    $("menuBtn").addEventListener("click", () => {
+      const nav = $("nav");
+      const open = nav.classList.toggle("open");
+      $("menuBtn").setAttribute("aria-expanded", String(open));
+    });
+
+    if (IS_PDP) {
+    $("gallery").addEventListener("scroll", () => requestAnimationFrame(updateCount), { passive: true });
+    $("gPrev").addEventListener("click", () => stepGallery(-1));
+    $("gNext").addEventListener("click", () => stepGallery(1));
+    $("gallery").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); stepGallery(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); stepGallery(-1); }
+    });
+    addEventListener("resize", () => { updateCount(); pinGallery(); }, { passive: true });
+    }
+
+    if ("IntersectionObserver" in window) {
+      // Desktop: bar slides up once the main button leaves the screen. Mobile: always on (CSS).
+      if (IS_PDP) {
+        const sticky = $("stickyBuy");
+        new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting)).observe($("addBtn"));
+      }
+      document.querySelectorAll(".story, .hero").forEach(watchVideos);
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+    }
+  };
+
+  document.documentElement.classList.replace("no-js", "js");
+  if (params.get("demo") === "0") $("dock").hidden = true;
+  buildCreatorDock();
+  buildDock();
+  bindCart();
+  bindWaitlist();
+  bindChrome();
+  renderWorn();
+  renderShopGrid();
+  if (IS_PDP) {
+    renderCreatorCard();
+    bindSwatches();
+    bindQuickBuy();
+    setColor(color);
+  }
+  renderPromo();
+})();

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ruak (concept)</title>
+<meta name="description" content="Concept homepage for Ruak. Not the live store.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=25">
+</head>
+<body>
+
+<div class="promo" id="promo" role="region" aria-label="Announcement"></div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="shop.html">Shop</a>
+        <a href="#">Storytelling</a>
+        <a href="#">Events</a>
+        <a href="#">Ruak Fund</a>
+        <a class="nav-social" href="#">Instagram</a>
+        <a class="nav-social" href="#">YouTube</a>
+      </nav>
+    </div>
+    <a href="index.html" class="logo" aria-label="Ruak home">
+      <img src="img/logo.png" width="60" height="27" alt="">
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn bag-btn" id="bagBtn" aria-label="Open bag, 0 items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="bag-count" id="bagCount" data-n="0">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="home">
+  <section class="hero" aria-labelledby="heroTitle">
+    <a class="hero-img" href="product.html?color=bubblegum" tabindex="-1" aria-hidden="true">
+      <img src="img/bg-1.webp" srcset="img/bg-1-sm.webp 700w, img/bg-1.webp 1400w" sizes="(max-width: 760px) 100vw, 50vw" width="1400" height="1866" alt="" fetchpriority="high">
+    </a>
+    <a class="hero-img hero-img-b" href="product.html?color=true-black" tabindex="-1" aria-hidden="true">
+      <img src="img/tb-1.webp" srcset="img/tb-1-sm.webp 700w, img/tb-1.webp 1400w" sizes="50vw" width="1400" height="1868" alt="" loading="lazy">
+    </a>
+    <div class="hero-copy">
+      <p class="eyebrow">100% Merino · Reversible</p>
+      <h1 id="heroTitle">Winter '26 Skull Caps</h1>
+      <nav class="hero-links" aria-label="Shop the collection">
+        <a href="shop.html">Shop all</a>
+        <a href="product.html?color=bubblegum">New colors</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section reveal" id="shop" aria-labelledby="shopTitle">
+    <div class="section-head">
+      <h2 id="shopTitle">Five colors. One cap.</h2>
+      <p class="lede">Two new for winter, Bubblegum and Burnt Olive, plus a small restock of the OGs. <a class="text-link" href="shop.html">Shop all</a></p>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="waysHomeTitle">
+    <div class="ways-band">
+      <div>
+        <p class="eyebrow">Reversible merino</p>
+        <h2 id="waysHomeTitle">Wave or wordmark. Then flip it.</h2>
+        <p class="lede">Every Skull Cap has a wave side and a wordmark side, and turns inside out for a lighter colorway. Four looks from one cap.</p>
+        <a class="btn ghost" href="product.html#ways">See all four</a>
+      </div>
+      <ul class="ways ways-mini">
+        <li><figure><img src="img/tb-f1.webp" width="280" height="280" loading="lazy" alt="True Black Skull Cap, wave"><figcaption><span>01</span>Wave</figcaption></figure></li>
+        <li><figure><img src="img/tb-f2.webp" width="280" height="280" loading="lazy" alt="True Black Skull Cap, wordmark"><figcaption><span>02</span>Wordmark</figcaption></figure></li>
+        <li><figure><img src="img/tb-f3.webp" width="280" height="280" loading="lazy" alt="True Black Skull Cap, wave reversed"><figcaption><span>03</span>Wave, reversed</figcaption></figure></li>
+        <li><figure><img src="img/tb-f4.webp" width="280" height="280" loading="lazy" alt="True Black Skull Cap, clean reversed"><figcaption><span>04</span>Clean, reversed</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section reveal" id="story" aria-labelledby="storyTitle">
+    <div class="story">
+      <div class="story-media">
+        <video muted loop playsinline preload="none" poster="video/story.webp" aria-label="Lucy walking across a crosswalk in the Bubblegum Skull Cap">
+          <source src="video/story.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow" id="storyTitle">Ruak · Nashville</p>
+        <blockquote>Creativity flows from a well-lived life.</blockquote>
+        <p>Our winter campaign highlights the midday break. The days are shorter, and more often than not, it's already dark when we clock out. Let this be a little encouragement to step away in the middle of your day, get some sunshine, turn on some music and give yourself a moment to reset.</p>
+        <a class="btn ghost" href="#">Watch the stories</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="wornTitle">
+    <div class="section-head">
+      <h2 id="wornTitle">Worn by the crew</h2>
+      <p class="lede">The people in our stories, in their own colors. Tap one to shop their pick.</p>
+    </div>
+    <div class="worn" id="worn"></div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="communityTitle">
+    <div class="split">
+      <figure class="split-media"><img src="img/community.webp" srcset="img/community-sm.webp 700w, img/community.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="1334" loading="lazy" alt="The Ruak crew running laps on a track"></figure>
+      <div class="split-copy">
+        <p class="eyebrow">Community</p>
+        <h2 id="communityTitle">Run club, sauna nights, storytelling.</h2>
+        <p class="lede">Ruak started as people showing up for each other. The next event is in the works. Get on the list and you'll hear first.</p>
+        <a class="btn" href="#wlForm">Get first word</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="fundTitle">
+    <div class="split reverse">
+      <figure class="split-media"><img src="img/fund.webp" srcset="img/fund-sm.webp 700w, img/fund.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="1334" loading="lazy" alt="A Ruak filmmaker behind the camera"></figure>
+      <div class="split-copy">
+        <p class="eyebrow">The Ruak Fund</p>
+        <h2 id="fundTitle">$1 from every item goes to creatives.</h2>
+        <p class="lede">Too many creatives burn out. The Ruak Fund helps them access the resources they need to care for their well-being and keep creating.</p>
+        <a class="btn ghost" href="#">How the Fund works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="waitlist reveal" aria-labelledby="wlTitle">
+    <div>
+      <h2 id="wlTitle">First word on the next drop.</h2>
+      <p>New colors, restocks, and events. One email when something's coming, nothing more.</p>
+    </div>
+    <form id="wlForm" novalidate>
+      <label class="sr-only" for="wlEmail">Email address</label>
+      <div class="field-row">
+        <input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254" required aria-describedby="wlMsg">
+        <button class="btn" type="submit">Get first access</button>
+      </div>
+      <p class="form-msg" id="wlMsg" role="status" aria-live="polite"></p>
+      <p class="fine">Unsubscribe anytime.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Ruak · Nashville, Tennessee</span>
+  <nav aria-label="Footer">
+    <a href="#">Shipping</a><a href="#">Returns</a><a href="#">Ruak Fund</a><a href="#">Contact</a><a href="#">Instagram</a><a href="#">YouTube</a>
+  </nav>
+  <span>Concept by Jacob Gilliam. Not the live Ruak store. Photography by Collin Pruitt.</span>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your bag <span id="drawerCount"></span></h2>
+    <button class="icon-btn" id="closeDrawer" aria-label="Close bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ship-meter" id="shipMeter" aria-live="polite">
+    <span id="shipText"></span>
+    <div class="meter" aria-hidden="true"><i id="shipBar"></i></div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dock" id="dock">
+  <button class="dock-toggle" id="dockToggle" aria-expanded="false" aria-controls="dockPanel">Demo</button>
+  <div class="dock-panel" id="dockPanel" hidden>
+    <div id="dockCreators"></div>
+    <h4>Promo bar presets</h4>
+    <p>Demo control for the pitch. Shows how one bar runs any campaign, and the bag updates to match.</p>
+    <div id="dockOptions"></div>
+    <hr>
+    <p>Concept by Jacob Gilliam. Not affiliated with or published by Ruak.</p>
+  </div>
+</div>
+
+<script src="app.js?v=21"></script>
+</body>
+</html>
