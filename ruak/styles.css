@@ -663,3 +663,27 @@ h1, h2, .hp-title, .hero-copy h1 { text-wrap: balance; }
 p, .lede { text-wrap: pretty; }
 .shop-body { padding: 12px 0 4px; }
 .btn { min-width: 0; text-align: center; }
+
+/* Homepage shop head: title and lede stacked left, one "Shop all" link right, COS style */
+.home #shop { padding-top: clamp(48px, 6vw, 80px); }
+.shop-head .lede { margin-top: 10px; }
+.more-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.more-link::after { content: "\203A"; font-size: 20px; letter-spacing: 0; transition: transform .2s; }
+.more-link:hover, .more-link:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+.more-link:hover::after { transform: translateX(3px); }
+/* Hats have no product link, so give their title the same 44px row the linked cap titles get */
+.shop-body > h3 { min-height: 44px; }
+
+/* Columns are hard fractions so no image or long label can widen them (Safari sizes 1fr tracks by content) */
+.shop-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.shop-grid.all { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.shop-card, .shop-media, .shop-body { min-width: 0; }
+.shop-media img { max-width: 100%; }
+.shop-body .btn { padding-inline: 8px; overflow-wrap: anywhere; }
+@media (max-width: 960px) {
+  .shop-grid.all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .shop-grid.all .shop-body h3 { font-size: 12px; letter-spacing: .08em; }
+  .shop-grid.all .shop-body .btn { font-size: 12px; letter-spacing: .1em; }
+}

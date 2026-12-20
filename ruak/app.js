@@ -496,7 +496,7 @@
           <h3>${esc(x.name)}</h3>
           <p>${money(x.price)}</p>
           ${x.soldOut
-            ? `<form class="notify" novalidate><button class="btn ghost notify-open" type="button">Notify me when it's back</button><div class="notify-row" hidden><label class="sr-only" for="n-${id}">Email for restock alert</label><input id="n-${id}" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254"><button class="btn" type="submit">Notify me</button></div><p class="form-msg" role="status" aria-live="polite"></p></form>`
+            ? `<form class="notify" novalidate><button class="btn ghost notify-open" type="button">Notify me</button><div class="notify-row" hidden><label class="sr-only" for="n-${id}">Email for restock alert</label><input id="n-${id}" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254"><button class="btn" type="submit">Notify me</button></div><p class="form-msg" role="status" aria-live="polite"></p></form>`
             : `<button class="btn ghost" type="button" data-add="${id}">Add to bag</button>`}
         </div>
       </article>`) : [];
