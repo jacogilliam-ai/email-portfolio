@@ -63,7 +63,7 @@
   const ORDER = ["true-black", "bubblegum", "burnt-olive", "sky-blue", "hot-chocolate"]; // best seller leads
   const EXTRAS = {
     perf: { name: "Ruak Performance Cap", short: "Performance Cap", price: 50, img: "img/perfcap-sm.webp", group: "hats" },
-    tee: { name: "Heavyweight Tee · Crew Black", short: "Heavyweight Tee", price: 50, img: "img/tee-sm.webp", group: "tees", sub: "Heavyweight cotton" },
+    tee: { name: "Heavyweight Tee · Crew Black", short: "Heavyweight Tee", price: 50, img: "img/tee-sm.webp", group: "tees", sizes: ["S", "M", "L", "XL", "XXL"] },
     ruakcap: { name: "Ruak Cap", short: "Ruak Cap", price: 42, img: "img/ruakcap-sm.webp", group: "hats", soldOut: true }
   };
 
@@ -182,7 +182,15 @@
   if (!PRESETS[preset]) preset = "threshold";
   let cart = store.get("ruak-cart", []);
   if (!Array.isArray(cart)) cart = [];
-  cart = cart.filter(l => l && typeof l.qty === "number" && l.qty > 0 && (COLORS[l.id] || (EXTRAS[l.id] && !EXTRAS[l.id].soldOut)));
+  const baseOf = (id) => String(id).split(":")[0];
+  const sizeOf = (id) => String(id).split(":")[1] || "";
+  const validLine = (id) => {
+    if (COLORS[id]) return true;
+    const x = EXTRAS[baseOf(id)];
+    if (!x || x.soldOut) return false;
+    return x.sizes ? x.sizes.includes(sizeOf(id)) : !sizeOf(id);
+  };
+  cart = cart.filter(l => l && typeof l.qty === "number" && l.qty > 0 && validLine(l.id));
 
   const $ = (id) => document.getElementById(id);
   const validEmail = (v) => /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i.test(v);
@@ -497,6 +505,47 @@
     });
   };
 
+  /* ---------- Storytelling ---------- */
+  const STORIES = [
+    { id: "pHNe7cf2XXU", series: "spotlight", label: "Creator Spotlight", name: "Joseph Martin", feature: true },
+    { id: "PsBqmwWiyyU", series: "spotlight", label: "Dan Alber", name: "Did You Keep Your Promise?" },
+    { id: "n6M-l6C6FUc", series: "spotlight", label: "Creator Spotlight", name: "Cedrick Jones" },
+    { id: "-fHeChxgthE", series: "spotlight", label: "Creator Spotlight", name: "Michael Lavecchia" },
+    { id: "HQFU8RVBQ_k", series: "burnout", label: "Creative Burnout 001", name: "Harrison Shook" },
+    { id: "8jDI61DAHLc", series: "burnout", label: "Creative Burnout 002", name: "Chirag Challa" },
+    { id: "_MebPiyJFDw", series: "crew", label: "Crew Blacks Collection", name: "Trail" },
+    { id: "aHpBiQVX_RY", series: "crew", label: "Crew Blacks Collection", name: "Track" }
+  ];
+  const storyCard = (v, big) => `<figure class="story-card${big ? " big" : ""}">
+      <button class="story-play" type="button" data-yt="${v.id}" aria-label="Play ${esc(v.label)}: ${esc(v.name)}">
+        <img src="img/yt-${v.id}${big ? "" : "-sm"}.webp" width="${big ? 1280 : 640}" height="${big ? 720 : 360}" ${big ? "" : 'loading="lazy" '}alt="">
+        <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      </button>
+      <figcaption><span>${esc(v.label)}</span><b>${esc(v.name)}</b></figcaption>
+    </figure>`;
+  const renderStories = () => {
+    const feat = $("storyFeature");
+    if (!feat) return;
+    const f = STORIES.find(v => v.feature);
+    feat.innerHTML = storyCard(f, true);
+    document.querySelectorAll(".story-grid").forEach(ul => {
+      ul.innerHTML = STORIES.filter(v => v.series === ul.dataset.series && !v.feature).map(v => `<li>${storyCard(v, false)}</li>`).join("");
+    });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".story-play");
+      if (!b) return;
+      const id = b.dataset.yt;
+      if (!/^[\w-]{11}$/.test(id)) return;
+      const fr = document.createElement("iframe");
+      fr.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+      fr.title = b.getAttribute("aria-label").replace(/^Play /, "");
+      fr.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      fr.allowFullscreen = true;
+      fr.className = "story-frame";
+      b.replaceWith(fr);
+    });
+  };
+
   /* ---------- Homepage shop grid ---------- */
   const renderShopGrid = () => {
     const grid = $("shopGrid");
@@ -527,7 +576,9 @@
           <p>${money(x.price)}</p>
           ${x.soldOut
             ? `<form class="notify" novalidate><button class="btn ghost notify-open" type="button">Notify me</button><div class="notify-row" hidden><label class="sr-only" for="n-${id}">Email for restock alert</label><input id="n-${id}" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254"><button class="btn" type="submit">Notify me</button></div><p class="form-msg" role="status" aria-live="polite"></p></form>`
-            : `<button class="btn ghost" type="button" data-add="${id}">Add to bag</button>`}
+            : x.sizes
+              ? `<div class="size-pick"><label class="sr-only" for="sz-${id}">Size</label><select id="sz-${id}" class="size-select" data-size-for="${id}"><option value="">Choose size</option>${x.sizes.map(z => `<option value="${z}">${z}</option>`).join("")}</select><button class="btn ghost" type="button" data-add="${id}" data-needs-size>Add to bag</button><p class="form-msg size-msg" role="status" aria-live="polite"></p></div>`
+              : `<button class="btn ghost" type="button" data-add="${id}">Add to bag</button>`}
         </div>
       </article>`) : [];
     grid.innerHTML = capCards.concat(extraCards).join("");
@@ -556,9 +607,10 @@
   };
 
   /* ---------- Cart ---------- */
-  const priceOf = (id) => EXTRAS[id] ? EXTRAS[id].price : CAP_PRICE;
-  const nameOf = (id) => EXTRAS[id] ? EXTRAS[id].name : `Skull Cap · ${COLORS[id].name}`;
-  const imgOf = (id) => EXTRAS[id] ? EXTRAS[id].img : COLORS[id].thumb;
+  const priceOf = (id) => EXTRAS[baseOf(id)] ? EXTRAS[baseOf(id)].price : CAP_PRICE;
+  const nameOf = (id) => EXTRAS[baseOf(id)] ? EXTRAS[baseOf(id)].name : `Skull Cap · ${COLORS[id].name}`;
+  const imgOf = (id) => EXTRAS[baseOf(id)] ? EXTRAS[baseOf(id)].img : COLORS[id].thumb;
+  const subOf = (id) => sizeOf(id) ? `Size ${sizeOf(id)}` : EXTRAS[id] ? "One size" : "Reversible · one size";
   const save = () => store.set("ruak-cart", cart);
   const count = () => cart.reduce((n, l) => n + l.qty, 0);
   const subtotal = () => cart.reduce((s, l) => s + priceOf(l.id) * l.qty, 0);
@@ -611,7 +663,7 @@
           <img src="${imgOf(l.id)}" alt="" width="76" height="76">
           <div>
             <h3>${nameOf(l.id)}</h3>
-            <div class="sub">${EXTRAS[l.id] ? (EXTRAS[l.id].sub || "One size") : "Reversible · one size"}</div>
+            <div class="sub">${subOf(l.id)}</div>
             <div class="qty" role="group" aria-label="Quantity for ${nameOf(l.id)}">
               <button type="button" data-dec="${l.id}" aria-label="Decrease">−</button>
               <output aria-live="polite">${l.qty}</output>
@@ -694,6 +746,17 @@
     }
     document.addEventListener("click", (e) => {
       const a = e.target.closest("[data-add]");
+      if (a && a.hasAttribute("data-needs-size")) {
+        const pick = a.closest(".size-pick"), sel = pick.querySelector("select");
+        if (!sel.value) {
+          sel.setAttribute("aria-invalid", "true");
+          pick.querySelector(".size-msg").textContent = "Pick a size, then add to bag.";
+          sel.focus();
+          return;
+        }
+        add(`${a.dataset.add}:${sel.value}`, a);
+        return;
+      }
       if (a) { add(a.dataset.add, a.classList.contains("btn") ? a : null); return; }
       const inc = e.target.closest("[data-inc]");
       const dec = e.target.closest("[data-dec]");
@@ -796,6 +859,13 @@
   renderWorn();
   renderShopGrid();
   bindSwipeDots();
+  renderStories();
+  document.addEventListener("change", (e) => {
+    const sel = e.target.closest(".size-select");
+    if (!sel) return;
+    sel.removeAttribute("aria-invalid");
+    sel.closest(".size-pick").querySelector(".size-msg").textContent = "";
+  });
   if (IS_PDP) {
     renderCreatorCard();
     bindSwatches();
