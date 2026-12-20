@@ -520,7 +520,10 @@ a { color: inherit; }
   /* photo pins under the header; the info sheet scrolls up over it */
   /* photo pins; vertical scroll drives it sideways through every image, then the sheet covers it */
   .gallery-wrap { position: sticky; top: var(--header-h); z-index: 0; }
-  .gallery { height: calc(100svh - var(--header-h) - var(--bar-h, 132px)); min-height: 340px; gap: 0; scroll-snap-type: none; }
+  /* Sized to the tall viewport (Safari toolbar collapsed) so no gap opens under it while scrolling.
+     Only the page scroll moves it: no hand swiping that the scroll would then snap back. */
+  .gallery { height: calc(100vh - var(--header-h) - var(--bar-h, 132px)); height: calc(100lvh - var(--header-h) - var(--bar-h, 132px)); min-height: 340px; gap: 0; scroll-snap-type: none; overflow: hidden; touch-action: pan-y; }
+  .g-progress i { transition: none; }
   .gallery .slide { width: 100vw; height: 100%; aspect-ratio: auto; }
   .g-nav { display: none; }
   .g-spacer { display: block; }

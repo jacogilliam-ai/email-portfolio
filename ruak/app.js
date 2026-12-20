@@ -316,13 +316,19 @@
   const isPhone = () => matchMedia("(max-width: 960px)").matches;
   // Phone: the photo strip pins under the header and page scroll walks it through every image
   // before the info sheet slides up. Spacer height sets how much scroll each image gets.
-  const PER_IMAGE = 0.45; // fraction of the screen height scrolled per image
+  const PER_IMAGE = 0.55; // fraction of the screen height scrolled per image
+  // iOS Safari fires resize as its toolbar collapses mid-scroll. Recomputing the spacer then
+  // changes the page height under the finger and the photos jump, so only width changes count.
+  let pinnedW = 0, pinnedH = 0;
   const pinGallery = () => {
     const spacer = $("gSpacer");
-    if (!isPhone()) { spacer.style.height = ""; return; }
+    if (!isPhone()) { spacer.style.height = ""; pinnedW = 0; return; }
+    if (innerWidth === pinnedW) { driveGallery(); return; }
+    pinnedW = innerWidth;
+    pinnedH = Math.max(innerHeight, document.documentElement.clientHeight);
     document.documentElement.style.setProperty("--bar-h", ($("stickyBuy").offsetHeight || 132) + "px");
     const n = $("gallery").children.length;
-    spacer.style.height = Math.round(Math.max(0, n - 1) * innerHeight * PER_IMAGE) + "px";
+    spacer.style.height = Math.round(Math.max(0, n - 1) * pinnedH * PER_IMAGE) + "px";
     driveGallery();
   };
   const driveGallery = () => {
@@ -333,9 +339,9 @@
     const start = document.querySelector(".pdp").getBoundingClientRect().top + scrollY - $("header").offsetHeight;
     const steps = g.children.length - 1;
     const p = Math.min(1, Math.max(0, (scrollY - start) / span)) * steps;
-    // Each photo rests full-frame for the first 40% of its stretch, then eases to the next.
+    // Each photo rests full-frame for the first 30% of its stretch, then eases to the next.
     const i = Math.min(Math.floor(p), steps - 1);
-    const t = Math.min(1, Math.max(0, (p - i - 0.4) / 0.6));
+    const t = Math.min(1, Math.max(0, (p - i - 0.3) / 0.7));
     const eased = t * t * (3 - 2 * t);
     g.scrollLeft = (steps > 0 ? (i + eased) / steps : 0) * (g.scrollWidth - g.clientWidth);
   };
@@ -374,7 +380,7 @@
     url.searchParams.set("color", k);
     history.replaceState(null, "", url);
     if (opts.focus) document.querySelector(`.swatch[data-color="${k}"]`).focus();
-    requestAnimationFrame(pinGallery);
+    requestAnimationFrame(() => { pinnedW = 0; pinGallery(); });
     if (opts.reveal) revealGallery();
   };
   const bindSwatches = () => {
