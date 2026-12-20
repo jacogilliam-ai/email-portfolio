@@ -356,6 +356,7 @@ a { color: inherit; }
   transition: transform .3s cubic-bezier(.2,.7,.2,1);
 }
 .sticky-buy.show { transform: none; }
+.btn.shop em { font-style: normal; font-weight: 500; font-size: 16px; letter-spacing: 0; margin-right: -4px; }
 .sb-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
 .sticky-buy .meta { min-width: 0; font-family: var(--ui); font-size: 15px; line-height: 1.35; }
 .sticky-buy .meta b { display: block; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -379,7 +380,7 @@ a { color: inherit; }
 .sticky-buy .btn { width: 320px; min-height: 52px; justify-content: space-between; padding: 0 20px; }
 .sticky-buy .btn svg { width: 20px; height: 20px; }
 @media (max-width: 960px) {
-  .sticky-buy { grid-template-columns: 1fr; gap: 8px; transform: none; }
+  .sticky-buy { grid-template-columns: 1fr; gap: 8px; }
   .sticky-buy .btn { width: 100%; }
   body { padding-bottom: 132px; }
 }
@@ -529,7 +530,7 @@ a { color: inherit; }
     box-shadow: 0 -10px 30px rgba(0,0,0,.08);
     padding: 26px var(--gutter) 12px;
   }
-  .buy .crumbs, .buy .title, .buy .price-row, .buy #addBtn, .buy #shopPayBtn, .buy .pay-note { display: none; }
+  .buy .crumbs { display: none; }
   .buy .eyebrow { margin-bottom: 4px; }
   .hook { margin-top: 0; }
 }

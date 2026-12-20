@@ -741,7 +741,7 @@
     }
 
     if ("IntersectionObserver" in window) {
-      // Desktop: bar slides up once the main button leaves the screen. Mobile: always on (CSS).
+      // Bar slides up once the main Add to bag button leaves the screen, and hides while it is visible.
       if (IS_PDP) {
         const sticky = $("stickyBuy");
         new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting)).observe($("addBtn"));
