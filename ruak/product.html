@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=38">
 </head>
 <body>
 
@@ -24,12 +24,25 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
       </button>
       <nav class="nav" id="nav" aria-label="Main">
-        <a href="shop.html" aria-current="page">Shop</a>
-        <a href="stories.html">Storytelling</a>
-        <a href="#">Events</a>
-        <a href="#">Ruak Fund</a>
-        <a class="nav-social" href="#">Instagram</a>
-        <a class="nav-social" href="#">YouTube</a>
+        <div class="nav-group">
+          <a class="nav-main" href="shop.html">Shop</a>
+          <ul class="nav-sub">
+            <li><a href="shop.html#skull-caps">Skull Caps</a></li>
+            <li><a href="shop.html#hats">Hats</a></li>
+            <li><a href="shop.html#tees">Tees</a></li>
+          </ul>
+        </div>
+        <a class="nav-main" href="stories.html">Storytelling</a>
+        <a class="nav-main" href="index.html#events">Events</a>
+        <a class="nav-main" href="index.html#fund">Ruak Fund</a>
+        <a class="nav-promo" href="product.html?color=true-black">
+          <img src="img/tb-1-sm.webp" width="700" height="933" loading="lazy" alt="">
+          <span><small>Best seller</small>True Black Skull Cap</span>
+        </a>
+        <div class="nav-social">
+          <a href="https://www.instagram.com/ruakco/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/@ruakco" target="_blank" rel="noopener">YouTube</a>
+        </div>
       </nav>
     </div>
     <a href="index.html" class="logo" aria-label="Ruak home">
@@ -170,7 +183,7 @@
 <footer class="footer">
   <span>Ruak · Nashville, Tennessee</span>
   <nav aria-label="Footer">
-    <a href="#">Shipping</a><a href="#">Returns</a><a href="#">Ruak Fund</a><a href="#">Contact</a><a href="#">Instagram</a><a href="#">YouTube</a>
+    <a href="help.html#shipping">Shipping</a><a href="help.html#returns">Returns</a><a href="help.html#fund">Ruak Fund</a><a href="help.html#contact">Contact</a><a href="https://www.instagram.com/ruakco/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@ruakco" target="_blank" rel="noopener">YouTube</a>
   </nav>
   <span>Concept by Jacob Gilliam. Not the live Ruak store. Photography by Collin Pruitt.</span>
 </footer>
@@ -219,6 +232,6 @@
   </div>
 </div>
 
-<script src="app.js?v=29"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>

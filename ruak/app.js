@@ -577,7 +577,7 @@
           ${x.soldOut
             ? `<form class="notify" novalidate><button class="btn ghost notify-open" type="button">Notify me</button><div class="notify-row" hidden><label class="sr-only" for="n-${id}">Email for restock alert</label><input id="n-${id}" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254"><button class="btn" type="submit">Notify me</button></div><p class="form-msg" role="status" aria-live="polite"></p></form>`
             : x.sizes
-              ? `<div class="size-pick"><label class="sr-only" for="sz-${id}">Size</label><select id="sz-${id}" class="size-select" data-size-for="${id}"><option value="">Choose size</option>${x.sizes.map(z => `<option value="${z}">${z}</option>`).join("")}</select><button class="btn ghost" type="button" data-add="${id}" data-needs-size>Add to bag</button><p class="form-msg size-msg" role="status" aria-live="polite"></p></div>`
+              ? `<label class="sr-only" for="sz-${id}">Choose a size to add the ${esc(x.short)} to your bag</label><select id="sz-${id}" class="btn ghost size-add" data-size-add="${id}"><option value="" selected disabled>Add to bag</option>${x.sizes.map(z => `<option value="${z}">Size ${z}</option>`).join("")}</select>`
               : `<button class="btn ghost" type="button" data-add="${id}">Add to bag</button>`}
         </div>
       </article>`) : [];
@@ -603,7 +603,10 @@
       grid.querySelectorAll(".shop-card").forEach(card => { card.hidden = f !== "all" && card.dataset.group !== f; });
     };
     chips.forEach(c => c.addEventListener("click", () => applyFilter(c.dataset.filter)));
-    if (location.hash === "#skull-caps") applyFilter("skull");
+    const HASH_FILTER = { "#skull-caps": "skull", "#hats": "hats", "#tees": "tees" };
+    const fromHash = () => { if (HASH_FILTER[location.hash]) applyFilter(HASH_FILTER[location.hash]); };
+    fromHash();
+    addEventListener("hashchange", fromHash);
   };
 
   /* ---------- Cart ---------- */
@@ -746,17 +749,6 @@
     }
     document.addEventListener("click", (e) => {
       const a = e.target.closest("[data-add]");
-      if (a && a.hasAttribute("data-needs-size")) {
-        const pick = a.closest(".size-pick"), sel = pick.querySelector("select");
-        if (!sel.value) {
-          sel.setAttribute("aria-invalid", "true");
-          pick.querySelector(".size-msg").textContent = "Pick a size, then add to bag.";
-          sel.focus();
-          return;
-        }
-        add(`${a.dataset.add}:${sel.value}`, a);
-        return;
-      }
       if (a) { add(a.dataset.add, a.classList.contains("btn") ? a : null); return; }
       const inc = e.target.closest("[data-inc]");
       const dec = e.target.closest("[data-dec]");
@@ -815,11 +807,25 @@
     }, { passive: true });
     onScroll();
 
-    $("menuBtn").addEventListener("click", () => {
-      const nav = $("nav");
-      const open = nav.classList.toggle("open");
-      $("menuBtn").setAttribute("aria-expanded", String(open));
-    });
+    const nav = $("nav"), menuBtn = $("menuBtn"), menuPath = menuBtn.querySelector("path");
+    const setMenu = (open) => {
+      if (open) {
+        // The header's backdrop blur makes it the containing block for the fixed menu,
+        // so position from the header's own box and size to the visible viewport.
+        const hb = $("header").getBoundingClientRect();
+        nav.style.top = hb.height + "px";
+        nav.style.height = Math.max(0, innerHeight - hb.bottom) + "px";
+      }
+      nav.classList.toggle("open", open);
+      document.documentElement.classList.toggle("menu-open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+      menuPath.setAttribute("d", open ? "M6 6l12 12M18 6 6 18" : "M3 7h18M3 12h18M3 17h18");
+    };
+    menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+    matchMedia("(min-width: 861px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
 
     if (IS_PDP) {
     $("gallery").addEventListener("scroll", () => requestAnimationFrame(updateCount), { passive: true });
@@ -861,10 +867,10 @@
   bindSwipeDots();
   renderStories();
   document.addEventListener("change", (e) => {
-    const sel = e.target.closest(".size-select");
-    if (!sel) return;
-    sel.removeAttribute("aria-invalid");
-    sel.closest(".size-pick").querySelector(".size-msg").textContent = "";
+    const sel = e.target.closest("[data-size-add]");
+    if (!sel || !sel.value) return;
+    add(`${sel.dataset.sizeAdd}:${sel.value}`, null);
+    sel.value = "";
   });
   if (IS_PDP) {
     renderCreatorCard();
