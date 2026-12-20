@@ -473,6 +473,29 @@
     }).join("") + `<div class="pair-card"><img src="${EXTRAS.perf.img}" loading="lazy" width="700" height="933" alt="Ruak Performance Cap"><div class="pair-body"><h3>${EXTRAS.perf.name}</h3><p>${money(EXTRAS.perf.price)}</p><button class="btn ghost" type="button" data-add="perf">Add</button></div></div>`;
   };
 
+  /* ---------- Swipe dots under phone scroll rows ---------- */
+  const bindSwipeDots = () => {
+    document.querySelectorAll(".shop-grid:not(.all), .worn").forEach(row => {
+      const n = row.children.length;
+      if (n < 2) return;
+      const dots = document.createElement("div");
+      dots.className = "swipe-dots";
+      dots.setAttribute("aria-hidden", "true");
+      dots.innerHTML = "<i></i>".repeat(n);
+      row.after(dots);
+      const marks = [...dots.children];
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const max = row.scrollWidth - row.clientWidth;
+        const i = max > 0 ? Math.round((row.scrollLeft / max) * (n - 1)) : 0;
+        marks.forEach((m, j) => m.classList.toggle("on", j === i));
+      };
+      row.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    });
+  };
+
   /* ---------- Homepage shop grid ---------- */
   const renderShopGrid = () => {
     const grid = $("shopGrid");
@@ -772,6 +795,7 @@
   bindChrome();
   renderWorn();
   renderShopGrid();
+  bindSwipeDots();
   if (IS_PDP) {
     renderCreatorCard();
     bindSwatches();

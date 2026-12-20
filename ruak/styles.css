@@ -697,3 +697,12 @@ p, .lede { text-wrap: pretty; }
 .ways.two figcaption { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
 .ways-band .lede:last-child { margin-bottom: 0; }
 @media (max-width: 860px) { .ways.two { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; } }
+
+/* Swipe dots: only where the row actually scrolls sideways */
+.swipe-dots { display: none; }
+@media (max-width: 960px) {
+  .swipe-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+  .swipe-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--ink); opacity: .2; transition: width .25s ease, opacity .25s ease; }
+  .swipe-dots i.on { width: 20px; opacity: .85; }
+}
+@media (min-width: 761px) { .worn + .swipe-dots { display: none; } }
