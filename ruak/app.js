@@ -63,6 +63,7 @@
   const ORDER = ["true-black", "bubblegum", "burnt-olive", "sky-blue", "hot-chocolate"]; // best seller leads
   const EXTRAS = {
     perf: { name: "Ruak Performance Cap", short: "Performance Cap", price: 50, img: "img/perfcap-sm.webp", group: "hats" },
+    tee: { name: "Heavyweight Tee · Crew Black", short: "Heavyweight Tee", price: 50, img: "img/tee-sm.webp", group: "tees", sub: "Heavyweight cotton" },
     ruakcap: { name: "Ruak Cap", short: "Ruak Cap", price: 42, img: "img/ruakcap-sm.webp", group: "hats", soldOut: true }
   };
 
@@ -610,7 +611,7 @@
           <img src="${imgOf(l.id)}" alt="" width="76" height="76">
           <div>
             <h3>${nameOf(l.id)}</h3>
-            <div class="sub">${EXTRAS[l.id] ? "One size" : "Reversible · one size"}</div>
+            <div class="sub">${EXTRAS[l.id] ? (EXTRAS[l.id].sub || "One size") : "Reversible · one size"}</div>
             <div class="qty" role="group" aria-label="Quantity for ${nameOf(l.id)}">
               <button type="button" data-dec="${l.id}" aria-label="Decrease">−</button>
               <output aria-live="polite">${l.qty}</output>
@@ -626,10 +627,9 @@
     const ups = ORDER.filter(k => !inBag.has(k) && k !== color).slice(0, 2);
     if (!inBag.has("perf")) ups.push("perf");
     const upTitle = p.meter && sub < FREE_SHIP_AT && n ? "Add one to ship free" : "Pairs well";
-    const upCopy = n ? "Most people pick a second color for the other side of the week." : "Our most-worn pieces.";
     body.insertAdjacentHTML("beforeend", `
       <div class="upsell">
-        <h3>${upTitle}</h3><p>${upCopy}</p>
+        <h3>${upTitle}</h3>
         <div class="upsell-row">${ups.slice(0, 3).map(id => `
           <button class="up-item" type="button" data-add="${id}">
             <img src="${imgOf(id)}" alt="" loading="lazy" width="140" height="140">
