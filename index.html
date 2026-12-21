@@ -1,170 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jacob Gilliam, email &amp; lifecycle marketing</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jacob Gilliam · Websites and email marketing</title>
+<meta name="description" content="I build websites for online brands, plus the signup forms and automatic emails and texts that bring customers back. Klaviyo certified, based in Cincinnati.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Email and lifecycle marketer in Cincinnati. Klaviyo certified in Practitioner, Strategist and Deliverability.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jacob Gilliam, email &amp; lifecycle marketing">
-<meta property="og:description" content="Email and lifecycle marketer in Cincinnati. Klaviyo certified in Practitioner, Strategist and Deliverability.">
-<meta property="og:image" content="https://jacobgilliam.co/share.jpg">
+<meta property="og:title" content="Jacob Gilliam · Websites and email marketing">
+<meta property="og:description" content="I help online brands turn visitors into repeat customers.">
+<meta property="og:image" content="https://jacobgilliam.co/share.jpg?v=1a9bd1c9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://jacobgilliam.co/">
 <meta name="twitter:card" content="summary_large_image">
-
-<style>
- :root{--bg:#FAFAF8;--ink:#141312;--mut:#6F6960;--line:#DFDCD5;--panel:#F1EFEA}
- *{box-sizing:border-box}
- body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.68 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
- .w{max-width:1100px;margin:0 auto;padding-left:34px;padding-right:34px}
- a{color:inherit;text-decoration:none}
- img{display:block;width:100%}
-
- /* masthead */
- header{padding-top:56px;padding-bottom:0}
- .bar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;
-      font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
- .bar a{border-bottom:1px solid transparent}
- .bar a:hover{border-bottom-color:var(--mut)}
- .statement{font:400 clamp(34px,5.6vw,68px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.032em;
-            margin:clamp(72px,11vw,132px) 0 0;max-width:16ch}
- .statement em{font-style:normal;color:var(--mut)}
- .under{margin-top:38px;max-width:56ch;font-size:18px;color:var(--mut)}
- .creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
- .creds span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
-             border:1px solid var(--line);padding:8px 13px}
-
- /* work */
- .sect{padding-top:clamp(96px,13vw,150px)}
- .lbl{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);
-      border-top:1px solid var(--line);padding-top:20px;margin-bottom:6px}
-
- .proj{display:grid;grid-template-columns:56px 1fr 300px;gap:0 40px;align-items:start;
-       padding:44px 0;border-bottom:1px solid var(--line)}
- .proj:hover .ttl{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
- .proj:hover .shot img{transform:scale(1.03)}
- .no{font-size:11px;letter-spacing:.2em;color:var(--mut);padding-top:9px}
- .ttl{font:400 clamp(30px,4.4vw,46px)/1.06 Georgia,serif;letter-spacing:-.028em;margin:0}
- .role{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-top:14px}
- .desc{margin:16px 0 0;max-width:46ch;color:var(--ink)}
- .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
- .tags b{font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);
-         background:var(--panel);padding:6px 11px}
- .go{display:inline-block;margin-top:24px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
-     border-bottom:1px solid var(--ink);padding-bottom:3px}
- .shot{overflow:hidden;background:var(--panel)}
- .shot img{aspect-ratio:4/3;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
- .shot.tall img{aspect-ratio:3/4;object-position:center 30%}
- .shot.ui img{aspect-ratio:4/3;object-position:center top}
-
- /* capability */
- .cap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);
-      border:1px solid var(--line);margin-top:34px}
- .cap div{background:var(--bg);padding:28px 26px}
- .cap h4{margin:0 0 10px;font:400 19px/1.2 Georgia,serif}
- .cap p{margin:0;font-size:14.5px;line-height:1.62;color:var(--mut)}
-
- /* contact */
- .contact{font:400 clamp(28px,4.6vw,50px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:34px 0 0}
- .contact a{border-bottom:1px solid var(--line)}
- .contact a:hover{border-bottom-color:var(--ink)}
- footer{padding-top:96px;padding-bottom:110px;margin-top:clamp(96px,13vw,150px);
-        border-top:1px solid var(--line);font-size:13px;color:var(--mut);letter-spacing:.04em;
-        display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-
- @media(max-width:820px){
-   .proj{grid-template-columns:40px 1fr;gap:0 22px}
-   .shot{grid-column:2;margin-top:26px}
-   .shot img,.shot.tall img{aspect-ratio:16/9;object-position:center 40%}
- }
- @media(max-width:560px){
-   .w{padding-left:22px;padding-right:22px}
-   header{padding-top:40px}
-   .proj{grid-template-columns:1fr;gap:0}
-   .no{padding-top:0;margin-bottom:12px}
-   .shot{grid-column:1}
- }
-</style>
+<link rel="stylesheet" href="home.css?v=7">
+<script src="home.js?v=6" defer></script>
 </head>
 <body>
-
-<header class="w">
-  <div class="bar">
-    <span>Jacob Gilliam</span>
-    <span><a href="#work">Work</a> &nbsp;·&nbsp; <a href="#contact">Contact</a> &nbsp;·&nbsp; <a href="jacob-gilliam-resume.pdf">Résumé</a></span>
+<a class="skip" href="#work">Skip to the work</a>
+<nav class="nav" aria-label="Main">
+  <a class="name" href="#top">Jacob Gilliam</a>
+  <span class="links"><a href="#work">Work</a><a href="#services">What I do</a><a href="jacob-gilliam-resume.pdf">Résumé</a></span>
+  <a class="nav-cta" href="mailto:jacogilliam@gmail.com">Email me</a>
+</nav>
+<main id="top">
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <p class="eyebrow">Websites and email marketing · Cincinnati, OH</p>
+    <h1>I help online brands turn visitors <span>into repeat customers.</span></h1>
+    <p class="sub">I build the website people shop on, the signup forms that collect their email and phone number, and the automatic emails and texts that bring them back to buy again.</p>
+    <div class="actions"><a class="btn" href="#work">See my work</a><a class="glass" href="mailto:jacogilliam@gmail.com">Email me</a></div>
+    
+    <ul class="creds" aria-label="Certifications"><li>Klaviyo Practitioner</li><li>Klaviyo Strategist</li><li>Klaviyo Deliverability</li></ul>
   </div>
-
-  <h1 class="statement">I build email programs, <em>and the plumbing underneath them.</em></h1>
-
-  <p class="under">Lifecycle and retention marketer in Cincinnati. Flows, campaigns, segmentation, conversion copy, and the authenticated sending domains that make any of it arrive.</p>
-
-  <div class="creds">
-    <span>Klaviyo Practitioner</span><span>Klaviyo Strategist</span><span>Klaviyo Deliverability</span>
-  </div>
+  <div class="showcase" data-tilt="strong"><img src="work/showcase-public.jpg" srcset="work/showcase-public-sm.jpg 1200w, work/showcase-public.jpg 2400w" sizes="(max-width: 1240px) 100vw, 1200px" width="2400" height="1500" alt="Phones showing the websites and emails from my projects: Aurean, myReturners" fetchpriority="high"></div>
 </header>
-
-<section class="w sect" id="work">
-  <div class="lbl">Selected work</div>
-
-  <a class="proj" href="aurean/">
-    <div class="no">01</div>
-    <div>
-      <h2 class="ttl">Aurean</h2>
-      <div class="role">Founder · DTC jewelry · 2026</div>
-      <p class="desc">Built a pre-launch list from zero to 375 with no ad spend, then ran seventeen campaigns at a 45% average open rate and architected ten Klaviyo flows.</p>
-      <div class="tags"><b>Klaviyo</b><b>Shopify</b><b>Flow architecture</b><b>Deliverability</b></div>
-      <span class="go">Read the case study</span>
+<section class="work" id="work" aria-label="Selected work">
+  <div class="w">
+    <p class="label"><span>Selected work</span><span>02 projects</span></p>
+  <article class="proj" id="aurean">
+    <a class="visual" data-tilt href="aurean/" tabindex="-1" aria-hidden="true"><img src="work/aurean.jpg" srcset="work/aurean-sm.jpg 1200w, work/aurean.jpg 2400w" sizes="(max-width: 1240px) 100vw, 1200px" width="2400" height="1500" alt="" loading="lazy" decoding="async"></a>
+    <div class="info">
+      <div class="head">
+        <span class="no">01</span>
+        <div><h3><a href="aurean/">Aurean</a></h3><p class="role">Founder · Jewelry brand · 2026</p></div>
+      </div>
+      <div class="body">
+        <dl class="what"><dt>The brand</dt><dd>My own jewelry brand: a sterling silver cover that makes an Oura Ring look like jewelry.</dd><dt>What I built</dt><dd>The product, the online store, and every email, from the first signup to launch day.</dd></dl>
+        <ul class="facts"><li><b>375</b><span>email subscribers, with no money spent on ads</span></li><li><b>45.4%</b><span>of people opened each email on average, across 17 sends</span></li><li><b>10</b><span>automatic email sequences planned and built</span></li></ul>
+        <div class="plinks"><a class="btn" href="aurean/">Read the case study</a></div>
+      </div>
     </div>
-    <div class="shot"><img src="thumbs/aurean.jpg" alt="Aurean Flow Cloak in silver and gold"></div>
-  </a>
-
-  <a class="proj" href="https://myreturners.com">
-    <div class="no">02</div>
-    <div>
-      <h2 class="ttl">myReturners</h2>
-      <div class="role">Co-founder · Retention platform · Built and deployed</div>
-      <p class="desc">A multi-tenant lifecycle system built to run email for independent coffee shops out of one codebase. Ten automated flows built from fourteen modular components, per-shop brand tokens, and a separate authenticated sending domain for every shop.</p>
-      <div class="tags"><b>Multi-tenant</b><b>SPF · DKIM · DMARC</b><b>Loyalty</b><b>Design system</b></div>
-      <span class="go">Visit the product</span>
+  </article>
+  <article class="proj" id="returners">
+    <a class="visual" data-tilt href="https://myreturners.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/returners.jpg" srcset="work/returners-sm.jpg 1200w, work/returners.jpg 2400w" sizes="(max-width: 1240px) 100vw, 1200px" width="2400" height="1500" alt="" loading="lazy" decoding="async"></a>
+    <div class="info">
+      <div class="head">
+        <span class="no">02</span>
+        <div><h3><a href="https://myreturners.com" target="_blank" rel="noopener">myReturners</a></h3><p class="role">Co-founder · Loyalty for coffee shops · Live</p></div>
+      </div>
+      <div class="body">
+        <dl class="what"><dt>The brand</dt><dd>A company I co-founded that runs loyalty programs for local coffee shops, so their regulars keep coming back.</dd><dt>What I built</dt><dd>The digital stamp card customers keep on their phone, the automatic emails and push notifications each shop sends in its own name, and the website.</dd></dl>
+        <ul class="facts"><li><b>Stamp card</b><span>on the customer&#x27;s phone, with no app to download</span></li><li><b>Automatic</b><span>emails and push notifications: welcome, reward ready, come back soon</span></li><li><b>Regulars</b><span>the whole system is built to bring repeat customers back</span></li></ul>
+        <div class="plinks"><a class="btn" href="https://myreturners.com" target="_blank" rel="noopener">Visit myReturners</a></div>
+      </div>
     </div>
-    <div class="shot ui"><img src="thumbs/returners.jpg" alt="A myReturners campaign, ready for a shop owner to approve"></div>
-  </a>
-
-  <a class="proj" href="payload/">
-    <div class="no">03</div>
-    <div>
-      <h2 class="ttl">Payload</h2>
-      <div class="role">Concept &middot; Embedded payments &middot; 2026</div>
-      <p class="desc">Their site had no demo page and no way to subscribe to the articles they publish twice a month, so a reader who was not ready had nowhere to go. I built both missing pages, ten emails across two funnels, and the rules that decide when not to send any of them.</p>
-      <div class="tags"><b>Lifecycle architecture</b><b>Email HTML</b><b>Suppression</b><b>Consent</b></div>
-      <span class="go">Read the case study</span>
-    </div>
-    <div class="shot ui"><img src="thumbs/payload.jpg" alt="The Payload demo page: headline, credentials and a four step form"></div>
-  </a>
-
-</section>
-
-<section class="w sect">
-  <div class="lbl">What I actually do</div>
-  <div class="cap">
-    <div><h4>Lifecycle</h4><p>Welcome, abandonment, post-purchase, win-back. Built as architecture with exit conditions and gates, not as a stack of sends.</p></div>
-    <div><h4>Campaigns</h4><p>Subject lines, preview text, body, CTAs, and the tests that decide which version survives.</p></div>
-    <div><h4>Deliverability</h4><p>Sending domains, SPF, DKIM and DMARC verified in DNS. Consent capture, suppression, frequency caps, complaint alerting.</p></div>
-    <div><h4>The system itself</h4><p>I write the templates. Modular components, brand tokens, dark mode, and email HTML that survives Outlook.</p></div>
+  </article>
   </div>
 </section>
-
-<section class="w sect" id="contact">
-  <div class="lbl">Contact</div>
-  <p class="contact"><a href="mailto:jacogilliam@gmail.com">jacogilliam@gmail.com</a></p>
-  <p class="under" style="margin-top:26px">Open to lifecycle, retention and CRM roles. Remote, or Cincinnati.</p>
+<section class="also" id="video" aria-labelledby="alsoTitle">
+  <div class="w">
+    <p class="eyebrow">Also</p>
+    <h2 id="alsoTitle">I also shoot and edit video.</h2>
+    <p class="lede">A passion project for the Hyde Park Blast, a bike race here in Cincinnati. Nobody hired me. I saw the event coming up, made the flyer and a promo reel before race day, then filmed the race itself.</p>
+    <div class="also-grid">
+      <figure class="film">
+        <button class="film-play" type="button" data-yt="ZtlF9h4cM3c" aria-label="Play the Hyde Park Blast race film, 58 seconds">
+          <video class="loop" muted loop playsinline autoplay preload="none" poster="work/hpb-poster.jpg" aria-hidden="true"><source src="work/hpb-loop.mp4" type="video/mp4"></video>
+          <span class="film-cta"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>Watch the race film <em>0:58</em></span>
+        </button>
+      </figure>
+      <a class="tile" href="work/hpb-flyer.jpg" target="_blank" rel="noopener"><img src="work/hpb-flyer.jpg" width="900" height="1165" alt="The Hyde Park Blast 2025 flyer I designed" loading="lazy"><span>The flyer</span></a>
+      <a class="tile" href="https://www.instagram.com/p/DLbarJsvrlp/" target="_blank" rel="noopener"><img src="work/hpb-promo.jpg" width="540" height="960" alt="Cover of the promo reel on Instagram" loading="lazy"><span>Promo reel &rsaquo;</span></a>
+    </div>
+    <ul class="proof">
+      <li><b>Fleet Feet Cincinnati</b> and <b>the Hyde Park Blast</b> co-posted the promo reel.</li>
+      <li><b>The Hyde Park Blast</b> co-posted the race film, and riders from the race commented on it.</li>
+    </ul>
+  </div>
 </section>
-
-<footer class="w">
-  <span>Jacob Gilliam · Cincinnati, OH</span>
-  <span><a href="https://linkedin.com/in/jacogilliam">LinkedIn</a> &nbsp;·&nbsp; <a href="jacob-gilliam-resume.pdf">Résumé</a></span>
-</footer>
+<section class="light" id="services">
+  <div class="w">
+    <h2>What I do</h2>
+    <p class="lede">One person for the website and the marketing that brings people back to it, so you're not juggling a web designer and an email agency.</p>
+    <ul class="services"><li><span class="no">01</span><h3>Websites</h3><p>Online stores on Shopify or built from scratch, with product pages that make it easy to buy.</p></li><li><span class="no">02</span><h3>Email and text marketing</h3><p>Welcome emails, abandoned cart reminders, back-in-stock alerts and sales announcements. Written, designed and set up for you.</p></li><li><span class="no">03</span><h3>Signup forms and popups</h3><p>The forms that turn a visitor into a subscriber, collecting their email first and then their phone number.</p></li><li><span class="no">04</span><h3>Email setup</h3><p>The technical setup that keeps your emails out of spam folders and in the inbox.</p></li></ul>
+    <div class="hiring">
+      <div><h3>Hiring for email or lifecycle?</h3><p>I'm also open to full-time lifecycle, retention and CRM roles. Remote or Cincinnati.</p></div>
+      <div class="row"><a class="btn-ink" href="jacob-gilliam-resume.pdf">Résumé</a><a class="ghost-ink" href="https://linkedin.com/in/jacogilliam" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="w">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk about your brand.</h2>
+    <a class="mail" href="mailto:jacogilliam@gmail.com">jacogilliam@gmail.com</a>
+    <p class="note">Or find me on <a href="https://linkedin.com/in/jacogilliam" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </div>
+</section>
+</main>
+<footer class="w foot"><span>Jacob Gilliam · Cincinnati, OH</span><span><a href="https://linkedin.com/in/jacogilliam" target="_blank" rel="noopener">LinkedIn</a><a href="jacob-gilliam-resume.pdf">Résumé</a></span></footer>
 </body>
 </html>
