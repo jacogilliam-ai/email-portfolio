@@ -228,26 +228,32 @@ section[id] { scroll-margin-top: 88px; }
 .hero-in, .showcase { position: relative; z-index: 1; }
 .work, .also { background: var(--ink); }
 
-/* Hero runs on real footage (Jacob's race film), dimmed for the type. No decorative gradients anywhere. */
-.hero-media { position: absolute; inset: 0 0 auto 0; height: 100vh; height: 100svh; overflow: hidden; z-index: 0; }
-.hero-media video { width: 100%; height: 100%; object-fit: cover; }
-.hero-media::after { content: ""; position: absolute; inset: 0; background: rgba(9, 15, 13, .66); }
-.hero-media::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; z-index: 1; background: linear-gradient(to bottom, rgba(12,20,17,0), var(--ink)); }
-.credit { position: absolute; z-index: 2; right: 24px; top: calc(100svh - 52px); margin: 0; font-size: 12px; letter-spacing: .08em; color: rgba(233,238,233,.6); }
-.credit a { text-decoration: none; border-bottom: 1px solid rgba(233,238,233,.3); }
-.credit a:hover { color: #fff; border-color: #fff; }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.contact .hello { margin: 20px 0 0; max-width: 40ch; font-size: 18px; color: #cfdcd3; }
-.portrait { width: 100%; max-width: 420px; justify-self: end; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
-@media (max-width: 760px) {
-  .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .portrait { justify-self: start; max-width: 280px; order: -1; }
-  .credit { left: 16px; right: auto; top: auto; bottom: auto; }
-}
 /* Phones: show every project image whole (no side cropping) and skip the tilt. */
 @media (max-width: 700px) {
   .showcase img, .visual img { aspect-ratio: auto; height: auto; object-fit: contain; }
   .showcase, .visual { transform: none !important; }
-  .showcase { width: calc(100% - 32px); margin-top: 0; }
-  .credit { position: static; margin: -8px 16px 18px; }
+}
+
+/* Hero: left-aligned like the rest of the page, white type, a real photo instead of a background. */
+.hero { padding: 0; background: var(--ink); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; min-height: 100vh; min-height: 100svh; padding: 130px 0 72px; }
+.hero-copy { text-align: left; }
+.hero h1 { margin: 0; max-width: 17ch; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.04; font-weight: 600; letter-spacing: -.035em; color: #f6faf6; }
+.hero .sub { margin: 24px 0 0; max-width: 52ch; }
+.hero .actions { justify-content: flex-start; }
+.hero .creds { justify-content: flex-start; }
+.hero .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; text-transform: none; letter-spacing: .02em; font-size: 15px; color: #cfdcd3; }
+.mini { display: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.portrait { width: 100%; max-width: 460px; justify-self: end; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; }
+.contact .hello { margin: 18px 0 0; max-width: 46ch; font-size: 18px; color: #cfdcd3; }
+.contact .hiring { margin-top: 64px; background: rgba(255,255,255,.05); border: 1px solid var(--glass-line); }
+.contact .hiring h3 { color: #fff; }
+.contact .hiring p { color: #b8c9be; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 112px 0 56px; }
+  .hero .portrait { display: none; }
+  .mini { display: block; }
+}
+@media (max-width: 640px) {
+  .hero .actions a { flex: 1 1 100%; }
 }
