@@ -179,3 +179,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 section[id] { scroll-margin-top: 88px; }
+
+.player .now { min-width: 64px; font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap; }
+.player .next { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--glass-line); background: rgba(255,255,255,.08); color: #fff; font: 600 13px/1 var(--font); cursor: pointer; white-space: nowrap; }
+.player .next:hover { background: var(--paper); color: var(--ink); }
+.player .next[hidden] { display: none; }
+@media (max-width: 640px) { .player .pill { gap: 10px; } .player .time { min-width: 32px; } }

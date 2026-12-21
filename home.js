@@ -51,56 +51,113 @@
     requestAnimationFrame(() => { go(Math.min(1, cards.length - 1)); update(); });
   }
 
-  /* Voice tour: plays on tap, moves the page to each project as it's mentioned. */
+  /* Voice tour: one clip per section. After one tap, each section's clip plays when the reader
+     scrolls into it, so the voice never gets ahead of where they are. */
   const player = document.getElementById("player");
   if (player) {
+    const clips = JSON.parse(player.dataset.clips || "[]").map(([id, section, label, src]) => ({ id, section, label, src, played: false }));
     const audio = new Audio();
-    audio.preload = "metadata";
-    audio.src = player.dataset.src;
-    const cues = JSON.parse(player.dataset.cues || "[]");
+    audio.preload = "auto";
     const bars = [...player.querySelectorAll(".wave i")];
     const time = player.querySelector(".time");
+    const now = player.querySelector(".now");
     const playBtn = player.querySelector(".play");
+    const nextBtn = player.querySelector(".next");
     const listen = document.querySelector("[data-listen]");
     const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-    let lastCue = -1, userScrolledAt = 0;
-    audio.addEventListener("loadedmetadata", () => {
-      player.hidden = false;
-      if (listen) listen.hidden = false;
-      time.textContent = fmt(audio.duration);
-    });
-    audio.addEventListener("error", () => { player.hidden = true; if (listen) listen.hidden = true; });
-    const toggle = () => {
-      if (audio.paused) { audio.play(); } else { audio.pause(); }
+    let on = false, current = null, fade = null;
+
+    // The section the reader is in: the last one whose top has passed 45% of the screen.
+    const sectionNow = () => {
+      let pick = clips[0];
+      for (const c of clips) {
+        const el = document.getElementById(c.section);
+        if (el && el.getBoundingClientRect().top < innerHeight * 0.45) pick = c;
+      }
+      return pick;
     };
-    audio.addEventListener("play", () => { player.classList.add("playing", "started"); playBtn.setAttribute("aria-label", "Pause the tour"); });
-    audio.addEventListener("pause", () => { player.classList.remove("playing"); playBtn.setAttribute("aria-label", "Play the tour"); });
-    audio.addEventListener("ended", () => { lastCue = -1; time.textContent = fmt(audio.duration); bars.forEach(b => b.classList.remove("done")); });
-    // A manual scroll pauses the auto-scrolling for a few seconds, so the tour never fights the reader.
-    ["wheel", "touchmove", "keydown"].forEach(ev => addEventListener(ev, () => { userScrolledAt = Date.now(); }, { passive: true }));
+    const setUI = () => {
+      player.classList.toggle("playing", !audio.paused);
+      playBtn.setAttribute("aria-label", audio.paused ? "Play the tour" : "Pause the tour");
+      if (current) now.textContent = current.label;
+      const i = current ? clips.indexOf(current) : -1;
+      nextBtn.hidden = !on || i >= clips.length - 1;
+    };
+    const start = (clip) => {
+      clearInterval(fade);
+      current = clip;
+      clip.played = true;
+      audio.src = clip.src;
+      audio.volume = 1;
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+      setUI();
+    };
+    const fadeTo = (clip) => {
+      if (audio.paused) { start(clip); return; }
+      clearInterval(fade);
+      fade = setInterval(() => {
+        audio.volume = Math.max(0, audio.volume - 0.15);
+        if (audio.volume <= 0.01) { clearInterval(fade); start(clip); }
+      }, 40);
+    };
+    // Clips load once the tour exists; show the controls only if the first one loads.
+    const probe = new Audio();
+    probe.preload = "metadata";
+    probe.src = clips.length ? clips[0].src : "";
+    probe.addEventListener("loadedmetadata", () => { player.hidden = false; if (listen) listen.hidden = false; time.textContent = ""; });
+
     audio.addEventListener("timeupdate", () => {
-      const t = audio.currentTime, d = audio.duration || 1;
+      const d = audio.duration || 1, t = audio.currentTime;
       time.textContent = fmt(Math.max(0, d - t));
       const done = Math.round((t / d) * bars.length);
       bars.forEach((b, i) => b.classList.toggle("done", i < done));
-      let i = -1;
-      cues.forEach(([, at], n) => { if (t >= at) i = n; });
-      if (i !== lastCue) {
-        lastCue = i;
-        const id = cues[i] && cues[i][0];
-        if (id && id !== "top" && Date.now() - userScrolledAt > 4000) {
-          const el = document.getElementById(id);
-          if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-        }
-      }
     });
-    playBtn.addEventListener("click", toggle);
-    // The hero already has a "Tap to listen" button, so the floating player waits until the hero is behind you.
+    audio.addEventListener("play", setUI);
+    audio.addEventListener("pause", setUI);
+    audio.addEventListener("ended", () => { bars.forEach(b => b.classList.add("done")); time.textContent = "0:00"; setUI(); });
+
+    const turnOn = () => {
+      on = true;
+      player.classList.add("started");
+      const here = sectionNow();
+      start(here);
+      showPlayer();
+    };
+    playBtn.addEventListener("click", () => {
+      if (!on) { turnOn(); return; }
+      if (audio.paused) {
+        const here = sectionNow();
+        if (here !== current || audio.ended) start(here); else audio.play();
+      } else { audio.pause(); }
+    });
+    nextBtn.addEventListener("click", () => {
+      const i = clips.indexOf(current);
+      const next = clips[i + 1];
+      if (!next) return;
+      const el = document.getElementById(next.section);
+      if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      fadeTo(next);
+    });
+    if (listen) listen.addEventListener("click", turnOn);
+
+    // Scrolling into a new section plays its clip once; scrolling back up never replays on its own.
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        showPlayer();
+        if (!on || (audio.paused && !audio.ended && current && current.played && audio.currentTime > 0 && audio.currentTime < audio.duration)) return;
+        const here = sectionNow();
+        if (here !== current && !here.played && clips.indexOf(here) > clips.indexOf(current)) fadeTo(here);
+      });
+    }, { passive: true });
+
+    // The hero already has "Tap to listen", so the floating player waits until that button is gone.
     const anchor = listen || document.querySelector(".hero-in");
-    const showPlayer = () => player.classList.toggle("show", !audio.paused || (anchor && anchor.getBoundingClientRect().bottom < 0));
-    addEventListener("scroll", showPlayer, { passive: true });
-    audio.addEventListener("play", showPlayer);
-    audio.addEventListener("pause", showPlayer);
-    if (listen) listen.addEventListener("click", () => { if (audio.paused) audio.play(); });
+    function showPlayer() { player.classList.toggle("show", on || (anchor && anchor.getBoundingClientRect().bottom < 0)); }
+    showPlayer();
   }
 })();
