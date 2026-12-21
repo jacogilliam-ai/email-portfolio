@@ -64,9 +64,12 @@
   .frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
   .frames figure { margin: 0; }
   .frames figcaption { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-  iframe { display: block; border: 0; background: var(--ink); height: 900px; }
+  iframe { display: block; border: 0; background: var(--ink); }
+  .desk iframe { height: min(880px, calc(100vh - 140px)); }
+  .bezel iframe { height: min(800px, calc(100vh - 140px)); }
   .desk iframe { width: 632px; border: 1px solid var(--line); }
   .bezel { width: 406px; padding: 8px; border-radius: 36px; background: #2c2b28; }
+  .frames figcaption span { margin-left: 8px; text-transform: none; letter-spacing: 0; color: #6d6b64; }
   .bezel iframe { width: 390px; border-radius: 28px; }
   .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
   @media (max-width: 1420px) { .desk { display: none; } }
@@ -78,7 +81,7 @@
     .nav-item.on { border-color: var(--paper); }
   }
   @media (max-width: 900px) { .frames, .phone { width: 100%; } }
-  @media (max-width: 440px) { main { padding-left: 10px; padding-right: 10px; } .bezel { width: 100%; padding: 4px; border-radius: 26px; } .bezel iframe { width: 100%; border-radius: 22px; } }
+  @media (max-width: 440px) { main { padding-left: 10px; padding-right: 10px; } .bezel { width: 100%; padding: 4px; border-radius: 26px; } .bezel iframe { width: 100%; height: 72vh; border-radius: 22px; } }
 </style>
 </head>
 <body>
@@ -122,8 +125,8 @@
     <div class="actions"><a class="open" href="winter-drop.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#crew-blacks">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="winter-drop.html" title="Winter &#x27;26 Skull Caps are live, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="winter-drop.html" title="Winter &#x27;26 Skull Caps are live, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="winter-drop.html" title="Winter &#x27;26 Skull Caps are live, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="winter-drop.html" title="Winter &#x27;26 Skull Caps are live, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><span></span><a class="step" href="#crew-blacks">Next email &rsaquo;</a></div>
 </section>
@@ -136,8 +139,8 @@
     <div class="actions"><a class="open" href="crew-blacks.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#welcome-1">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="crew-blacks.html" title="Made for the crew, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="crew-blacks.html" title="Made for the crew, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="crew-blacks.html" title="Made for the crew, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="crew-blacks.html" title="Made for the crew, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#winter-drop">&lsaquo; Previous</a><a class="step" href="#welcome-1">Next email &rsaquo;</a></div>
 </section>
@@ -150,8 +153,8 @@
     <div class="actions"><a class="open" href="welcome-1.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#welcome-2">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-1.html" title="You&#x27;re in. Free shipping&#x27;s on us., desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="welcome-1.html" title="You&#x27;re in. Free shipping&#x27;s on us., phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="welcome-1.html" title="You&#x27;re in. Free shipping&#x27;s on us., desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="welcome-1.html" title="You&#x27;re in. Free shipping&#x27;s on us., phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#crew-blacks">&lsaquo; Previous</a><a class="step" href="#welcome-2">Next email &rsaquo;</a></div>
 </section>
@@ -164,8 +167,8 @@
     <div class="actions"><a class="open" href="welcome-2.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#welcome-3">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-2.html" title="A note from Tristan, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="welcome-2.html" title="A note from Tristan, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="welcome-2.html" title="A note from Tristan, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="welcome-2.html" title="A note from Tristan, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#welcome-1">&lsaquo; Previous</a><a class="step" href="#welcome-3">Next email &rsaquo;</a></div>
 </section>
@@ -178,8 +181,8 @@
     <div class="actions"><a class="open" href="welcome-3.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#welcome-4">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-3.html" title="Creativity flows from a well-lived life, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="welcome-3.html" title="Creativity flows from a well-lived life, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="welcome-3.html" title="Creativity flows from a well-lived life, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="welcome-3.html" title="Creativity flows from a well-lived life, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#welcome-2">&lsaquo; Previous</a><a class="step" href="#welcome-4">Next email &rsaquo;</a></div>
 </section>
@@ -192,8 +195,8 @@
     <div class="actions"><a class="open" href="welcome-4.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#bag-1">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-4.html" title="Your free shipping ends Sunday, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="welcome-4.html" title="Your free shipping ends Sunday, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="welcome-4.html" title="Your free shipping ends Sunday, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="welcome-4.html" title="Your free shipping ends Sunday, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#welcome-3">&lsaquo; Previous</a><a class="step" href="#bag-1">Next email &rsaquo;</a></div>
 </section>
@@ -206,8 +209,8 @@
     <div class="actions"><a class="open" href="bag-1.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#bag-2">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="bag-1.html" title="Your Bubblegum Skull Cap is still here, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="bag-1.html" title="Your Bubblegum Skull Cap is still here, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="bag-1.html" title="Your Bubblegum Skull Cap is still here, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="bag-1.html" title="Your Bubblegum Skull Cap is still here, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#welcome-4">&lsaquo; Previous</a><a class="step" href="#bag-2">Next email &rsaquo;</a></div>
 </section>
@@ -220,8 +223,8 @@
     <div class="actions"><a class="open" href="bag-2.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#browse">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="bag-2.html" title="Pair your Bubblegum, ship free, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="bag-2.html" title="Pair your Bubblegum, ship free, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="bag-2.html" title="Pair your Bubblegum, ship free, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="bag-2.html" title="Pair your Bubblegum, ship free, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#bag-1">&lsaquo; Previous</a><a class="step" href="#browse">Next email &rsaquo;</a></div>
 </section>
@@ -234,8 +237,8 @@
     <div class="actions"><a class="open" href="browse.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#back-in-stock">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="browse.html" title="Still thinking about Burnt Olive?, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="browse.html" title="Still thinking about Burnt Olive?, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="browse.html" title="Still thinking about Burnt Olive?, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="browse.html" title="Still thinking about Burnt Olive?, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#bag-2">&lsaquo; Previous</a><a class="step" href="#back-in-stock">Next email &rsaquo;</a></div>
 </section>
@@ -248,8 +251,8 @@
     <div class="actions"><a class="open" href="back-in-stock.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#four-ways">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="back-in-stock.html" title="The Ruak Cap is back, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="back-in-stock.html" title="The Ruak Cap is back, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="back-in-stock.html" title="The Ruak Cap is back, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="back-in-stock.html" title="The Ruak Cap is back, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#browse">&lsaquo; Previous</a><a class="step" href="#four-ways">Next email &rsaquo;</a></div>
 </section>
@@ -262,8 +265,8 @@
     <div class="actions"><a class="open" href="four-ways.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#review">Next email &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="four-ways.html" title="Four ways to wear your new cap, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="four-ways.html" title="Four ways to wear your new cap, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="four-ways.html" title="Four ways to wear your new cap, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="four-ways.html" title="Four ways to wear your new cap, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#back-in-stock">&lsaquo; Previous</a><a class="step" href="#review">Next email &rsaquo;</a></div>
 </section>
@@ -276,8 +279,8 @@
     <div class="actions"><a class="open" href="review.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="texts.html">Next: the texts &rsaquo;</a></div>
   </div>
   <div class="frames">
-    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="review.html" title="How&#x27;s your cap wearing?, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
-    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="review.html" title="How&#x27;s your cap wearing?, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+    <figure class="desk"><figcaption>Desktop <span>Scroll inside the screen</span></figcaption><iframe src="review.html" title="How&#x27;s your cap wearing?, desktop" loading="lazy" data-screen></iframe></figure>
+    <figure class="phone"><figcaption>Phone <span>Scroll inside the screen</span></figcaption><div class="bezel"><iframe src="review.html" title="How&#x27;s your cap wearing?, phone" loading="lazy" data-screen></iframe></div></figure>
   </div>
   <div class="pager"><a class="step" href="#four-ways">&lsaquo; Previous</a><a class="step" href="texts.html">Next: the texts &rsaquo;</a></div>
 </section>

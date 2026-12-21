@@ -1,20 +1,14 @@
-// Sizes each preview to its email's full height so nothing scrolls inside a frame,
-// and highlights the email being viewed in the list.
+// Each preview is a fixed screen that scrolls inside, like a real inbox or phone.
+// The frame's scrollbar is hidden so it never narrows the email, and the list highlights the open email.
 (() => {
-  const fit = (f) => {
-    try {
-      const d = f.contentDocument;
-      if (d && d.documentElement) f.style.height = d.documentElement.scrollHeight + "px";
-    } catch (e) { /* cross-origin: keep the default height */ }
-  };
-  document.querySelectorAll("iframe[data-fit]").forEach((f) => {
+  const HIDE = "html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}";
+  document.querySelectorAll("iframe[data-screen]").forEach((f) => {
     f.addEventListener("load", () => {
-      fit(f);
       try {
-        const RO = f.contentWindow.ResizeObserver;
-        if (RO) new RO(() => fit(f)).observe(f.contentDocument.body);
-      } catch (e) { /* ignore */ }
-      setTimeout(() => fit(f), 600);
+        const d = f.contentDocument, st = d.createElement("style");
+        st.textContent = HIDE;
+        d.head.appendChild(st);
+      } catch (e) { /* cross-origin: leave as is */ }
     });
   });
   const mark = () => {
@@ -25,10 +19,7 @@
       if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       if (on && innerWidth <= 900) a.scrollIntoView({ block: "nearest", inline: "center" });
     });
-    const sec = document.getElementById(id);
-    if (sec) sec.querySelectorAll("iframe[data-fit]").forEach(fit);
   };
   addEventListener("hashchange", mark);
-  addEventListener("resize", () => document.querySelectorAll("iframe[data-fit]").forEach(fit));
   mark();
 })();
