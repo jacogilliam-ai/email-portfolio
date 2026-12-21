@@ -3,6 +3,16 @@
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Phone menu: the nav links fold into a dropdown under 640px. */
+  const nav = document.querySelector(".nav"), menu = nav && nav.querySelector(".menu");
+  if (menu) {
+    const set = (open) => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); };
+    menu.addEventListener("click", () => set(!nav.classList.contains("open")));
+    nav.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => set(false)));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); menu.focus(); } });
+    document.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
+  }
+
   /* Tilt: panels start leaned back and flatten as they rise into view. */
   const tilts = [...document.querySelectorAll("[data-tilt]")];
   const applyTilt = () => {
