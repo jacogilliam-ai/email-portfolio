@@ -49,7 +49,52 @@
     document.querySelectorAll(".arrow").forEach(b => b.addEventListener("click", () => go(current + Number(b.dataset.dir))));
     track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); } });
     addEventListener("resize", update, { passive: true });
-    requestAnimationFrame(() => { go(Math.min(1, cards.length - 1)); update(); });
+    requestAnimationFrame(() => { track.scrollLeft = 0; update(); });
+
+    // The centered email slowly scrolls itself, top to bottom, then starts over.
+    // Touching, wheeling or dragging it hands control to the reader; it resumes after a few idle seconds.
+    if (!reduce) {
+      let last = 0, pausedUntil = 0, holdUntil = 0, mine = false;
+      const SPEED = 38; // px per second
+      const hands = (e) => { if (e.currentTarget.closest(".card.on")) pausedUntil = performance.now() + 4500; };
+      track.querySelectorAll(".screen").forEach(sc => {
+        ["pointerdown", "wheel", "touchstart", "keydown"].forEach(ev => sc.addEventListener(ev, hands, { passive: true }));
+        sc.addEventListener("scroll", (e) => { if (!mine) hands(e); }, { passive: true });
+      });
+      let inView = false;
+      if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.1 }).observe(track);
+      const tick = (t) => {
+        const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+        last = t;
+        const sc = cards[current] && cards[current].querySelector(".screen");
+        if (sc && inView && !document.hidden && t > pausedUntil && t > holdUntil) {
+          const max = sc.scrollHeight - sc.clientHeight;
+          if (max > 0) {
+            mine = true;
+            if (sc.scrollTop >= max - 1) { holdUntil = t + 3000; setTimeout(() => { mine = true; sc._pos = 0; sc.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => { mine = false; }, 900); }, 1800); }
+            else {
+              // Browsers round scrollTop to whole pixels, so keep the exact position separately.
+              if (Math.abs((sc._pos ?? 0) - sc.scrollTop) > 2) sc._pos = sc.scrollTop;
+              sc._pos = Math.min(max, (sc._pos ?? sc.scrollTop) + SPEED * dt);
+              sc.scrollTop = sc._pos;
+            }
+            requestAnimationFrame(() => { mine = false; });
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      // Each newly centered email starts from its top.
+      let lastCurrent = current;
+      track.addEventListener("scroll", () => {
+        if (current !== lastCurrent) {
+          const sc = cards[current].querySelector(".screen");
+          if (sc) { mine = true; sc.scrollTop = 0; sc._pos = 0; requestAnimationFrame(() => { mine = false; }); }
+          holdUntil = performance.now() + 1200;
+          lastCurrent = current;
+        }
+      }, { passive: true });
+    }
   }
 
   /* Silent loops (hero footage, race card) play while on screen and pause off screen.
