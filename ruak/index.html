@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=41">
+<link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
 
@@ -197,18 +197,26 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="dock" id="dock">
-  <button class="dock-toggle" id="dockToggle" aria-expanded="false" aria-controls="dockPanel">Demo</button>
-  <div class="dock-panel" id="dockPanel" hidden>
+  <button class="dock-toggle" id="dockToggle" type="button" aria-expanded="false" aria-controls="dockPanel">Demo controls</button>
+  <p class="dock-hint" id="dockHint" hidden>Try it: change the popup, promo bar and creator links here.</p>
+  <div class="dock-scrim" id="dockScrim" hidden></div>
+  <div class="dock-panel" id="dockPanel" role="dialog" aria-labelledby="dockTitle" hidden>
+    <div class="dock-head">
+      <div><b id="dockTitle">Demo controls</b><span>Change how the site behaves. Shoppers never see this panel.</span></div>
+      <button class="dock-close" id="dockClose" type="button" aria-label="Close demo controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="dock-body" id="dockBody">
     <div id="dockCreators"></div>
     <h4>Promo bar presets</h4>
     <p>Demo control for the pitch. Shows how one bar runs any campaign, and the bag updates to match.</p>
     <div id="dockOptions"></div>
     <hr>
     <p>Concept by Jacob Gilliam. Not affiliated with or published by Ruak.</p>
+    </div>
   </div>
 </div>
 
-<script src="app.js?v=32"></script>
-<script src="popup.js?v=1"></script>
+<script src="app.js?v=34"></script>
+<script src="popup.js?v=3"></script>
 </body>
 </html>

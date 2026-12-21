@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=41">
+<link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
 
@@ -77,7 +77,7 @@
         <span class="price">$40</span>
         <span class="price-note" id="priceNote">Free domestic shipping on 2+ caps</span>
       </div>
-      <p class="hook">100% merino for the cold months. Turn it inside out and it's a whole new cap.</p>
+      <p class="hook" id="capHook">100% merino wool reversible skull cap.</p>
 
       <div class="opt-label">
         <span>Color: <b id="colorName">Bubblegum</b></span>
@@ -102,17 +102,18 @@
         <details open>
           <summary>Details</summary>
           <div class="acc-body">
-            <p>100% merino wool. Reversible knit with the wave on one side and the Ruak wordmark on the other.</p>
+            <p>100% Merino Wool Reversible Skull Cap</p>
+            <p id="capColorway"></p>
             <p>Turn it inside out and the colors swap, so one cap gives you four designs.</p>
           </div>
         </details>
         <details>
           <summary>Fit</summary>
-          <div class="acc-body"><p>One size. A close, skull cap fit.</p></div>
+          <div class="acc-body"><p>One size.</p></div>
         </details>
         <details>
           <summary>Care</summary>
-          <div class="acc-body"><p>Hand wash cold. Lay flat to dry.</p></div>
+          <div class="acc-body"><p>Cold wash and hang dry.</p></div>
         </details>
         <details>
           <summary>Shipping</summary>
@@ -230,18 +231,26 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="dock" id="dock">
-  <button class="dock-toggle" id="dockToggle" aria-expanded="false" aria-controls="dockPanel">Demo</button>
-  <div class="dock-panel" id="dockPanel" hidden>
+  <button class="dock-toggle" id="dockToggle" type="button" aria-expanded="false" aria-controls="dockPanel">Demo controls</button>
+  <p class="dock-hint" id="dockHint" hidden>Try it: change the popup, promo bar and creator links here.</p>
+  <div class="dock-scrim" id="dockScrim" hidden></div>
+  <div class="dock-panel" id="dockPanel" role="dialog" aria-labelledby="dockTitle" hidden>
+    <div class="dock-head">
+      <div><b id="dockTitle">Demo controls</b><span>Change how the site behaves. Shoppers never see this panel.</span></div>
+      <button class="dock-close" id="dockClose" type="button" aria-label="Close demo controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="dock-body" id="dockBody">
     <div id="dockCreators"></div>
     <h4>Promo bar presets</h4>
     <p>Demo control for the pitch. Shows how one bar runs any campaign, and the bag updates to match.</p>
     <div id="dockOptions"></div>
     <hr>
     <p>Concept by Jacob Gilliam. Not affiliated with or published by Ruak.</p>
+    </div>
   </div>
 </div>
 
-<script src="app.js?v=32"></script>
-<script src="popup.js?v=1"></script>
+<script src="app.js?v=34"></script>
+<script src="popup.js?v=3"></script>
 </body>
 </html>

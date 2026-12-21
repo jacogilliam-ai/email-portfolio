@@ -7,7 +7,7 @@
 
   const COLORS = {
     bubblegum: {
-      name: "Bubblegum", hex: "#e98bb8", stock: "low", thumb: "img/bg-f1.webp",
+      inside: "Blush", name: "Bubblegum", hex: "#e98bb8", stock: "low", thumb: "img/bg-f1.webp",
       gallery: [
         { img: "bg-1", alt: "Lucy smiling in the Bubblegum Skull Cap, wave side out" },
         { video: "bg-clip", alt: "Lucy blowing a bubble in the Bubblegum Skull Cap", tag: "Wave side" },
@@ -19,7 +19,7 @@
       flats: ["img/bg-f1.webp", "img/bg-f2.webp", "img/bg-f3.webp", "img/bg-f4.webp"]
     },
     "true-black": {
-      name: "True Black", hex: "#161616", stock: "ok", thumb: "img/tb-f1.webp", badge: "Best seller",
+      inside: "Cappuccino Foam", name: "True Black", hex: "#161616", stock: "ok", thumb: "img/tb-f1.webp", badge: "Best seller",
       gallery: [
         { img: "tb-1", alt: "Jake in his garage wearing the True Black Skull Cap, wordmark side out" },
         { video: "tb-clip", alt: "Jake in the True Black Skull Cap in his garage", tag: "Wordmark side" },
@@ -31,7 +31,7 @@
       flats: ["img/tb-f1.webp", "img/tb-f2.webp", "img/tb-f3.webp", "img/tb-f4.webp"]
     },
     "burnt-olive": {
-      name: "Burnt Olive", hex: "#5a5d2e", stock: "ok", thumb: "img/bo-f1.webp", badge: "New",
+      inside: "True Black", name: "Burnt Olive", hex: "#5a5d2e", stock: "ok", thumb: "img/bo-f1.webp", badge: "New",
       gallery: [
         { img: "bo-1", alt: "Close-up of the Burnt Olive Skull Cap, wordmark side out", tag: "Wordmark side" },
         { video: "bo-clip", alt: "Skater in the Burnt Olive Skull Cap" },
@@ -42,7 +42,7 @@
       flats: ["img/bo-f1.webp", "img/bo-f2.webp", "img/bo-f3.webp", "img/bo-f4.webp"]
     },
     "sky-blue": {
-      name: "Sky Blue", hex: "#86a9d6", stock: "ok", thumb: "img/sb-f1.webp",
+      inside: "Cappuccino Foam", name: "Sky Blue", hex: "#86a9d6", stock: "ok", thumb: "img/sb-f1.webp",
       gallery: [
         { img: "sb-1", alt: "Sky Blue Skull Cap worn wave side out", tag: "Wave side" },
         { img: "sb-2", alt: "Sky Blue Skull Cap worn inside out, cream with a blue wordmark", tag: "Reversed" },
@@ -52,7 +52,7 @@
       flats: ["img/sb-f1.webp", "img/sb-f2.webp", "img/sb-f3.webp", "img/sb-f4.webp"]
     },
     "hot-chocolate": {
-      name: "Hot Chocolate", hex: "#6e4a3a", stock: "ok", thumb: "img/hc-f1.webp",
+      inside: "Cappuccino Foam", name: "Hot Chocolate", hex: "#6e4a3a", stock: "ok", thumb: "img/hc-f1.webp",
       gallery: [
         { img: "hc-1", alt: "Woman playing guitar by a window in the Hot Chocolate Skull Cap" },
         { img: "wall", alt: "Skull Caps hung on a wall showing every color, both sides" }
@@ -65,7 +65,7 @@
     perf: {
       name: "Ruak Performance Cap", short: "Performance Cap", price: 50, img: "img/perf-1-sm.webp", group: "hats",
       title: "Performance Cap", color: "Crew Black", crumb: ["Hats", "hats"], eyebrow: "Crew Blacks Collection",
-      hook: "Lightweight, breathable and tonal black. Built for long shoots, early runs and everything in between.",
+      hook: "Designed for movement and made for everyday wear. Lightweight nylon with a breathable mesh crown.",
       gallery: [
         { img: "perf-1", alt: "Portrait of a man wearing the black Ruak Performance Cap" },
         { img: "perf-2", alt: "The Ruak Performance Cap on a white background, tonal wordmark on the front" },
@@ -78,9 +78,11 @@
       ],
       story: "perf-clip",
       acc: [
-        ["Details", ["Breathable performance fabric in tonal black. Ruak wordmark on the front, the wave on the back, woven label inside."]],
-        ["Fit", ["One size. Adjustable snap strap."]],
-        ["Care", ["Spot clean. Air dry."]],
+        ["Details", [
+          "Designed for movement and made for everyday wear, the Performance Cap balances technical function with understated design. Constructed from lightweight nylon with a breathable mesh crown, it delivers comfort through long runs, creative work, and everything in between. A mid-profile five-panel silhouette and tonal black-on-black branding keep the focus on thoughtful performance rather than unnecessary noise.",
+          "Whether you're training, traveling, or taking a moment to reset, this cap was built to become part of your daily rhythm.",
+          "• Lightweight nylon shell", "• Breathable mesh crown", "• Five-panel construction", "• Adjustable snapback closure", "• Tonal black-on-black Ruak logo"]],
+        ["Fit", ["One size. Mid-profile five-panel with an adjustable snapback closure."]],
         ["Shipping", ["Domestic orders ship USPS Ground Advantage. Rates and any active offers show in your bag before checkout."]]
       ],
       pair: ["tee", "true-black", "burnt-olive"]
@@ -88,7 +90,7 @@
     tee: {
       name: "Heavyweight Tee · Crew Black", short: "Heavyweight Tee", price: 50, img: "img/tee-1-sm.webp", group: "tees", sizes: ["S", "M", "L", "XL", "XXL"],
       title: "Heavyweight Tee", color: "Crew Black", crumb: ["Tees", "tees"], eyebrow: "Crew Blacks Collection",
-      hook: "Heavyweight cotton with a relaxed, boxy fit. Made for long days on set and everything after.",
+      hook: "This shirt is meant to become your own. Heavyweight, garment-dyed cotton that fades in a way that's unique to you.",
       gallery: [
         { img: "tee-1", alt: "A man in the Heavyweight Tee, front, wave on the chest" },
         { img: "tee-2", alt: "The back of the Heavyweight Tee: Ruak, Creative Well-Being" },
@@ -100,25 +102,28 @@
       ],
       story: "tee-clip",
       acc: [
-        ["Details", ["Heavyweight cotton jersey. The wave on the chest, Ruak and Creative Well-Being on the back."]],
-        ["Fit", ["Relaxed and boxy. Take your usual size for a loose fit, or size down for a closer one."]],
-        ["Care", ["Machine wash cold, inside out. Hang dry to keep the print sharp."]],
+        ["Details", [
+          "This shirt is meant to become your own. Built from heavyweight, garment-dyed cotton, it's designed to change with wear, washing, movement, and time. The black will gradually fade in a way that's unique to you, creating a lived-in finish that reflects the life it's been a part of. We encourage you to crop it, shape it, and wear it often, allowing the fit and character of the garment to evolve specifically to your body and routine.",
+          "Even the artwork was designed with this idea in mind. Hidden beneath the back wordmark is a tonal Ruak logo printed in black-on-black. At first, it sits quietly in the background, but as the shirt fades and develops its own patina, the logo slowly reveals itself. Like the garment itself, it's a reminder that some things become more meaningful with time, wear, and the marks left behind from living in them.",
+          "• 7.6 oz./yd² (260 GSM), 100% ring-spun combed cotton", "• Heavyweight pigment-dyed jersey", "• Double-needle top stitch on sleeves and bottom hem", "• Side seams"]],
+        ["Fit", ["Oversized, boxy fit.", "• 5'3\" female model wearing size S", "• 6'0\" male model wearing size L"]],
         ["Shipping", ["Domestic orders ship USPS Ground Advantage. Rates and any active offers show in your bag before checkout."]]
       ],
       pair: ["perf", "true-black", "hot-chocolate"]
     },
     ruakcap: {
       name: "Ruak Cap", short: "Ruak Cap", price: 42, img: "img/rcap-1-sm.webp", group: "hats", soldOut: true,
-      title: "Ruak Cap", color: "Brown", crumb: ["Hats", "hats"], eyebrow: "Ruak Essentials",
-      hook: "Cotton twill with a raised Ruak wordmark up front and the wave at the back. Sold out for now, back with the next restock.",
+      title: "Ruak Cap", color: "Coffee Bean", crumb: ["Hats", "hats"], eyebrow: "The Lifestyle Cap",
+      hook: "Designed to be worn every day. A cotton twill exterior, structured mesh crown, and classic five-panel silhouette.",
       gallery: [
-        { img: "rcap-1", alt: "The brown Ruak Cap with a cream Ruak wordmark" },
-        { img: "rcap-2", alt: "The wave stitched on the back of the brown Ruak Cap" }
+        { img: "rcap-1", alt: "The Ruak Cap in Coffee Bean with a Bone Ruak wordmark" },
+        { img: "rcap-2", alt: "The wave stitched on the back of the Coffee Bean Ruak Cap" }
       ],
       acc: [
-        ["Details", ["Cotton twill. Raised Ruak wordmark on the front, the wave on the back."]],
-        ["Fit", ["One size. Adjustable strap."]],
-        ["Care", ["Spot clean. Air dry."]],
+        ["Details", [
+          "Designed to be worn every day, the Lifestyle Cap pairs timeless materials with thoughtful simplicity. A cotton twill exterior, structured mesh crown, and classic five-panel silhouette create a cap that feels equally at home on morning coffee runs, afternoons in the studio, and evenings spent with friends. Comfortable from the first wear and made to age alongside you, it's a piece built for the rhythms of everyday life.",
+          "Finished in our signature Coffee Bean and Bone colorway with subtle Ruak detailing, the Lifestyle Cap is an everyday reminder to slow down, stay present, and make space for what matters."]],
+        ["Fit", ["One size. Classic five-panel silhouette."]],
         ["Shipping", ["Domestic orders ship USPS Ground Advantage. Rates and any active offers show in your bag before checkout."]]
       ],
       pair: ["perf", "tee", "true-black"]
@@ -315,11 +320,24 @@
       store.set("ruak-promo", preset);
       renderPromo();
     });
-    $("dockToggle").addEventListener("click", () => {
-      const panel = $("dockPanel");
-      panel.hidden = !panel.hidden;
-      $("dockToggle").setAttribute("aria-expanded", String(!panel.hidden));
-    });
+    const panel = $("dockPanel"), toggle = $("dockToggle"), hint = $("dockHint");
+    const setDock = (open) => {
+      panel.hidden = !open;
+      $("dockScrim").hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      hint.hidden = true;
+      if (open) $("dockClose").focus(); else toggle.focus();
+    };
+    toggle.addEventListener("click", () => setDock(panel.hidden));
+    $("dockClose").addEventListener("click", () => setDock(false));
+    $("dockScrim").addEventListener("click", () => setDock(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) setDock(false); });
+    // First visit only: point at the panel so reviewers know it exists.
+    if (!store.get("ruak-dock-hinted", false) && !$("dock").hidden) {
+      setTimeout(() => { if (panel.hidden) hint.hidden = false; }, 2500);
+      setTimeout(() => { hint.hidden = true; }, 9000);
+      store.set("ruak-dock-hinted", true);
+    }
   };
 
   /* ---------- Gallery ---------- */
@@ -425,6 +443,8 @@
     const c = COLORS[k];
     $("colorTitle").textContent = c.name;
     $("colorName").textContent = c.name;
+    $("capHook").textContent = `100% merino wool reversible skull cap. ${c.name} on one side, ${c.inside} on the other.`;
+    $("capColorway").textContent = `${c.name} / ${c.inside}`;
     const isPick = creator && color === creator.color;
     document.title = isPick ? `${pickLabel(creator)}: Skull Cap, ${c.name} | Ruak (concept)` : `Skull Cap, ${c.name} | Ruak (concept)`;
     const chip = $("creatorChip");
@@ -672,7 +692,12 @@
       opts.innerHTML = `<div class="opt-label"><span>Size: <b>One size, adjustable</b></span></div>`;
     }
 
-    $("itemAcc").innerHTML = x.acc.map(([t, ps], i) => `<details${i ? "" : " open"}><summary>${t}</summary><div class="acc-body">${ps.map(p => `<p>${esc(p)}</p>`).join("")}</div></details>`).join("");
+    const accBody = (ps) => {
+      const paras = ps.filter(p => !p.startsWith("• ")).map(p => `<p>${esc(p)}</p>`).join("");
+      const bullets = ps.filter(p => p.startsWith("• ")).map(p => `<li>${esc(p.slice(2))}</li>`).join("");
+      return paras + (bullets ? `<ul class="acc-list">${bullets}</ul>` : "");
+    };
+    $("itemAcc").innerHTML = x.acc.map(([t, ps], i) => `<details${i ? "" : " open"}><summary>${t}</summary><div class="acc-body">${accBody(ps)}</div></details>`).join("");
 
     if (x.story) {
       const v = $("itemStoryVideo");
