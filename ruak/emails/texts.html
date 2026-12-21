@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<title>Ruak texts (concept)</title>
+<meta property="og:title" content="Ruak · Text messages">
+<meta property="og:image" content="https://jacobgilliam.co/ruak/img/og-emails.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; base-uri 'none'">
+<style>
+  :root { --ink: #121211; --paper: #f7f6f2; --muted: #8f8c84; --line: #2c2b28; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: "Barlow", "Helvetica Neue", Arial, sans-serif; }
+  header { padding: 24px clamp(16px, 4vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
+  header img { width: 56px; height: auto; display: block; }
+  header nav { display: flex; gap: 20px; }
+  header a { color: #d9d6ce; font-size: 15px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  header a:hover, header a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+  main { padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 56px) 80px; }
+  h1 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; margin: 0 0 12px; }
+  .lede { color: #c9c6bd; font-size: 17px; line-height: 1.6; max-width: 640px; margin: 0 0 40px; }
+  footer { padding: 0 clamp(16px, 4vw, 56px) 40px; color: #6d6b64; font-size: 13px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px 32px; }
+  .phone-mock { margin: 0; }
+  .phone-mock figcaption { margin-bottom: 14px; }
+  .phone-mock figcaption b { display: block; font-size: 18px; font-weight: 600; }
+  .phone-mock figcaption span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .screen { min-height: 560px; padding: 18px 16px 24px; border: 8px solid #2c2b28; border-radius: 36px; background: #fff; color: #111; display: flex; flex-direction: column; gap: 8px; }
+  .sender { display: grid; justify-items: center; gap: 2px; padding: 6px 0 16px; border-bottom: 1px solid #eee; margin-bottom: 8px; }
+  .sender i { width: 48px; height: 48px; border-radius: 50%; background: #121211 url(img/logo-white.png) center / 30px auto no-repeat; }
+  .sender b { font-size: 14px; }
+  .sender small { font-size: 11px; color: #888; }
+  .bubble { align-self: flex-start; max-width: 85%; margin: 0; padding: 10px 14px; border-radius: 18px; background: #e9e9eb; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.35; }
+  .mms { align-self: flex-start; width: 72%; border-radius: 18px; display: block; }
+  .notes { max-width: 720px; margin: 48px 0 0; padding: 0; list-style: none; color: #a9a69d; font-size: 15px; line-height: 1.55; }
+  .notes li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .notes b { color: var(--paper); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" aria-label="Back to the Ruak concept site"><img src="img/logo-white.png" width="56" height="25" alt=""></a>
+  <nav aria-label="Concept"><a href="index.html">Emails</a><a href="texts.html" aria-current="page">Texts</a><a href="../index.html">Site</a></nav>
+</header>
+<main>
+  <h1>Texts</h1>
+  <p class="lede">What the popup's phone sign-ups receive. Texts get read within minutes, so they carry the moments where timing matters: the early drop link, a bag about to sell out, a restock.</p>
+  <div class="phones">
+<figure class="phone-mock"><figcaption><b>Welcome</b><span>Right after sign-up</span></figcaption>
+  <div class="screen"><div class="sender"><i></i><b>Ruak</b><small>Text message</small></div><p class="bubble">Ruak: You&#x27;re in. Code RUAK gets you free shipping on your first order: ruakco.com/s/first</p><p class="bubble">Reply STOP to opt out, HELP for help. Msg and data rates may apply.</p></div></figure>
+<figure class="phone-mock"><figcaption><b>Early drop link</b><span>1 hour before the public drop</span></figcaption>
+  <div class="screen"><div class="sender"><i></i><b>Ruak</b><small>Text message</small></div><img src="img/drop-bg-1.jpg" alt="" class="mms"><p class="bubble">Ruak: Winter &#x27;26 Skull Caps are live for text subscribers. Everyone else gets the link in an hour. Bubblegum and Burnt Olive go first: ruakco.com/d/w26</p></div></figure>
+<figure class="phone-mock"><figcaption><b>Abandoned bag</b><span>1 hour after leaving</span></figcaption>
+  <div class="screen"><div class="sender"><i></i><b>Ruak</b><small>Text message</small></div><p class="bubble">Ruak: Your Bubblegum Skull Cap is still in your bag, and there are only a few left. Pick up where you left off: ruakco.com/b/bag</p></div></figure>
+<figure class="phone-mock"><figcaption><b>Back in stock</b><span>The moment it restocks</span></figcaption>
+  <div class="screen"><div class="sender"><i></i><b>Ruak</b><small>Text message</small></div><img src="img/bis-hero.jpg" alt="" class="mms"><p class="bubble">Ruak: The Ruak Cap is back in Coffee Bean. You asked, so you&#x27;re first: ruakco.com/r/cap</p></div></figure>
+  </div>
+  <ul class="notes">
+    <li><b>Few and timed.</b> Four triggers, no daily blasts. Every text answers something they asked for.</li>
+    <li><b>Early access is the reason to subscribe.</b> The hour-early drop link is the promise the popup makes, and the first text keeps it.</li>
+    <li><b>Compliant from the first message.</b> Brand name up front, opt-out language in the welcome, and texts only go to people who checked the consent box.</li>
+  </ul>
+</main>
+<footer>Concept by Jacob Gilliam. Not sent by Ruak. Photography by Collin Pruitt.</footer>
+</body>
+</html>
