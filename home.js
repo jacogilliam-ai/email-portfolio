@@ -18,7 +18,8 @@
       el.style.transform = `perspective(1600px) rotateX(${angle.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     }
   };
-  if (!reduce && tilts.length) {
+  const phone = matchMedia("(max-width: 700px)");
+  if (!reduce && tilts.length && !phone.matches) {
     let ticking = false;
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { applyTilt(); ticking = false; }); } }, { passive: true });
     addEventListener("resize", applyTilt, { passive: true });
@@ -49,6 +50,21 @@
     track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); } });
     addEventListener("resize", update, { passive: true });
     requestAnimationFrame(() => { go(Math.min(1, cards.length - 1)); update(); });
+  }
+
+  /* Silent loops (hero footage, race card) play while on screen and pause off screen.
+     Played from script because some phones skip the autoplay attribute. Low Power Mode on iPhone
+     blocks all video autoplay; the poster frame shows instead. */
+  const loops = [...document.querySelectorAll("video.loop")];
+  if (loops.length) {
+    if (reduce) loops.forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
+    else if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+      }), { threshold: 0.15 });
+      loops.forEach(v => { v.muted = true; v.setAttribute("playsinline", ""); io.observe(v); });
+    }
   }
 
   /* Race film: a silent loop plays in the card; tapping swaps in the real video with sound. */
