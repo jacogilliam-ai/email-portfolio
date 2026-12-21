@@ -50,9 +50,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .listen:hover { background: rgba(255,255,255,.13); }
 .listen[hidden] { display: none; }
 .avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #f3efe6, #c9c1b3); color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .02em; }
-.creds { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 32px 0 0; }
-.creds img { width: 72px; height: 72px; }
-.creds span { margin-left: 8px; font-size: 14px; line-height: 1.4; color: var(--mut-d); }
+.creds { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; margin: 36px 0 0; padding-top: 22px; border-top: 1px solid var(--line-d); max-width: 560px; }
+.creds .k { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--sage); }
+.creds ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.creds li { font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: #f6faf6; }
+.creds li + li::before { content: "·"; margin: 0 12px; font-weight: 400; color: var(--mut-d); }
 .showcase { width: min(1200px, 100% - 64px); margin: -40px auto 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-line); box-shadow: 0 40px 120px rgba(0,0,0,.55); transform-origin: 50% 0; will-change: transform; }
 .showcase img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 
@@ -173,9 +175,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .hero-in { padding: 110px 16px 40px; }
   .actions { width: 100%; }
   .actions a { flex: 1 1 100%; }
-  .creds { gap: 8px; }
-  .creds img { width: 60px; height: 60px; }
-  .creds span { margin-left: 4px; font-size: 13px; }
+  .creds { flex-direction: column; gap: 8px; margin-top: 28px; }
+  .creds li { font-size: 17px; }
+  .creds li + li::before { margin: 0 9px; }
   .showcase { width: calc(100% - 24px); margin-top: -16px; border-radius: 16px; }
   .showcase img, .visual img { aspect-ratio: 4 / 3; }
   .visual { border-radius: 16px; }
