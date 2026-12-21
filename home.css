@@ -83,7 +83,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .what dd { margin: 0; font-size: 18px; line-height: 1.55; color: #e3ece6; }
 .facts { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-d); }
 .facts li { padding: 18px 0 16px; border-bottom: 1px solid var(--line-d); }
-.facts b { display: block; font-size: clamp(40px, 4vw, 56px); line-height: 1; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.facts b { display: block; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; color: var(--sage); }
 .facts span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--mut-d); }
 .plinks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
@@ -178,6 +178,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .hero-in { padding: 110px 16px 40px; }
   .actions { width: 100%; }
   .actions a { flex: 1 1 100%; }
+  .facts b { font-size: 36px; }
   .creds { margin-top: 32px; gap: 12px; }
   .creds ul { gap: 10px; }
   .creds img { width: 100px; height: 100px; }
