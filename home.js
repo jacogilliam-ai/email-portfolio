@@ -51,11 +51,31 @@
     addEventListener("resize", update, { passive: true });
     requestAnimationFrame(() => { track.scrollLeft = 0; update(); });
 
+    // Live emails render at phone width, then scale down to the frame. The frame scrolls, not the email.
+    const fit = (f) => {
+      const box = f.parentElement, scale = box.parentElement.clientWidth / 390;
+      let h = 844;
+      try { const d = f.contentDocument; if (d && d.body) h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight); } catch (e) {}
+      f.style.height = h + "px";
+      f.style.transform = `scale(${scale})`;
+      box.style.height = Math.ceil(h * scale) + "px";
+    };
+    const lives = [...track.querySelectorAll(".live iframe")];
+    lives.forEach(f => {
+      f.addEventListener("load", () => {
+        try { const st = f.contentDocument.createElement("style"); st.textContent = "html,body{overflow:hidden!important;scrollbar-width:none}"; f.contentDocument.head.appendChild(st); } catch (e) {}
+        fit(f);
+        try { new f.contentWindow.ResizeObserver(() => fit(f)).observe(f.contentDocument.body); } catch (e) {}
+      });
+      fit(f);
+    });
+    addEventListener("resize", () => lives.forEach(fit), { passive: true });
+
     // The centered email slowly scrolls itself, top to bottom, then starts over.
     // Touching, wheeling or dragging it hands control to the reader; it resumes after a few idle seconds.
     if (!reduce) {
       let last = 0, pausedUntil = 0, holdUntil = 0, mine = false;
-      const SPEED = 38; // px per second
+      const SPEED = 80; // px per second
       const hands = (e) => { if (e.currentTarget.closest(".card.on")) pausedUntil = performance.now() + 4500; };
       track.querySelectorAll(".screen").forEach(sc => {
         ["pointerdown", "wheel", "touchstart", "keydown"].forEach(ev => sc.addEventListener(ev, hands, { passive: true }));
@@ -90,7 +110,7 @@
         if (current !== lastCurrent) {
           const sc = cards[current].querySelector(".screen");
           if (sc) { mine = true; sc.scrollTop = 0; sc._pos = 0; requestAnimationFrame(() => { mine = false; }); }
-          holdUntil = performance.now() + 1200;
+          holdUntil = performance.now() + 250;
           lastCurrent = current;
         }
       }, { passive: true });
