@@ -15,223 +15,274 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://jacobgilliam.co/ruak/emails/index.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; base-uri 'none'">
+<script src="viewer.js" defer></script>
 <style>
   :root { --ink: #121211; --paper: #f7f6f2; --muted: #8f8c84; --line: #2c2b28; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--ink); color: var(--paper); font-family: "Barlow", "Helvetica Neue", Arial, sans-serif; }
-  header { padding: 24px clamp(16px, 4vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
-  header img { width: 56px; height: auto; display: block; }
-  header nav { display: flex; gap: 20px; }
-  header a { color: #d9d6ce; font-size: 15px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-  header a:hover, header a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+  .topbar { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px clamp(16px, 4vw, 40px); background: rgba(18,18,17,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .topbar .back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #3b3a36; color: var(--paper); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .topbar .back span { font-size: 20px; line-height: 1; }
+  .topbar .back:hover { border-color: var(--paper); }
+  .tabs { display: flex; padding: 4px; background: #24231f; }
+  .tabs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 22px; color: #c9c6bd; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .tabs a:hover { color: var(--paper); }
+  .tabs a[aria-current="page"] { background: var(--paper); color: var(--ink); }
+  .brand { justify-self: end; display: inline-flex; min-height: 44px; align-items: center; }
+  .brand img { width: 48px; height: auto; display: block; }
+  @media (max-width: 640px) { .topbar { grid-template-columns: auto 1fr; } .brand { display: none; } .tabs { justify-self: end; } .tabs a { padding: 0 14px; } .topbar .back { padding: 0 12px; font-size: 13px; } }
   a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-  main { padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 56px) 80px; }
+  main { padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px) 80px; }
   h1 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; margin: 0 0 12px; }
   .lede { color: #c9c6bd; font-size: 17px; line-height: 1.6; max-width: 640px; margin: 0 0 40px; }
   footer { padding: 0 clamp(16px, 4vw, 56px) 40px; color: #6d6b64; font-size: 13px; }
-  .email { border-top: 1px solid var(--line); padding: 40px 0 56px; }
-  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 16px 32px; margin-bottom: 28px; }
-  .meta > div { max-width: 720px; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .inbox { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 8px; }
+  .nav-group { margin: 22px 0 6px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .nav-group:first-child { margin-top: 0; }
+  .nav-item { display: block; padding: 10px 12px; border-left: 2px solid transparent; color: #d9d6ce; text-decoration: none; }
+  .nav-item b { display: block; font-size: 15px; font-weight: 600; }
+  .nav-item span { display: block; font-size: 13px; color: var(--muted); }
+  .nav-item:hover { background: #1d1c1a; }
+  .nav-item.on { border-left-color: var(--paper); background: #1d1c1a; color: var(--paper); }
+  .inbox .texts-link { display: block; margin-top: 22px; padding: 14px 12px; border: 1px solid var(--line); color: var(--paper); text-decoration: none; font-weight: 600; }
+  .inbox .texts-link span { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+  .inbox .texts-link:hover { border-color: var(--paper); }
+  .email { display: none; scroll-margin-top: 84px; }
+  .email:target, .emails:not(:has(.email:target)) .email:first-child { display: block; }
+  .meta { max-width: 760px; margin-bottom: 28px; }
   .meta small { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-  .meta h3 { margin: 0 0 8px; font-size: 24px; font-weight: 600; }
+  .meta h2 { margin: 0 0 8px; font-size: 28px; font-weight: 600; }
   .ab { margin: 0 0 12px; color: #d9d6ce; font-size: 16px; }
   .ab span { display: inline-block; margin-right: 8px; padding: 2px 8px; border: 1px solid #6d6b64; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #a9a69d; }
-  .why { margin: 0; color: #a9a69d; font-size: 15px; line-height: 1.55; }
-  .open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1.5px solid var(--paper); color: var(--paper); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-  .open:hover { background: var(--paper); color: var(--ink); }
-  .frames { display: grid; grid-template-columns: 640px 375px; gap: 32px; align-items: start; }
+  .why { margin: 0 0 18px; color: #a9a69d; font-size: 15px; line-height: 1.55; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .open, .step { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--paper); color: var(--paper); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .open:hover, .step:hover { background: var(--paper); color: var(--ink); }
+  .step { border-color: #3b3a36; }
+  .frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
   .frames figure { margin: 0; }
   .frames figcaption { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-  iframe { display: block; width: 100%; border: 1px solid var(--line); background: var(--ink); }
-  .desk iframe { height: 1100px; }
-  .phone iframe { height: 760px; border-radius: 28px; border-width: 8px; border-color: #2c2b28; }
-  .group { margin: 56px 0 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #a9a69d; font-weight: 600; }
-  .group:first-of-type { margin-top: 0; }
-  .texts-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 48px; padding: 24px; border: 1px solid var(--line); }
-  .texts-cta p { margin: 0; color: #c9c6bd; font-size: 16px; }
-  @media (max-width: 1120px) { .frames { grid-template-columns: minmax(0, 1fr); } .desk { display: none; } .phone iframe { max-width: 375px; } }
+  iframe { display: block; border: 0; background: var(--ink); height: 900px; }
+  .desk iframe { width: 632px; border: 1px solid var(--line); }
+  .bezel { width: 406px; padding: 8px; border-radius: 36px; background: #2c2b28; }
+  .bezel iframe { width: 390px; border-radius: 28px; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+  @media (max-width: 1420px) { .desk { display: none; } }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .inbox { position: static; max-height: none; overflow: visible; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+    .nav-group, .inbox .texts-link { display: none; }
+    .nav-item { flex: none; max-width: 220px; border: 1px solid var(--line); border-left-width: 1px; }
+    .nav-item.on { border-color: var(--paper); }
+  }
+  @media (max-width: 900px) { .frames, .phone { width: 100%; } }
+  @media (max-width: 440px) { main { padding-left: 10px; padding-right: 10px; } .bezel { width: 100%; padding: 4px; border-radius: 26px; } .bezel iframe { width: 100%; border-radius: 22px; } }
 </style>
 </head>
 <body>
-<header>
-  <a href="../index.html" aria-label="Back to the Ruak concept site"><img src="img/logo-white.png" width="56" height="25" alt=""></a>
-  <nav aria-label="Concept"><a href="index.html" aria-current="page">Emails</a><a href="texts.html">Texts</a><a href="../index.html">Site</a></nav>
+<header class="topbar">
+  <a class="back" href="../index.html"><span aria-hidden="true">&lsaquo;</span> Back to the site</a>
+  <nav class="tabs" aria-label="Concept pages"><a href="index.html" aria-current="page">Emails</a><a href="texts.html">Texts</a></nav>
+  <a class="brand" href="../index.html" aria-label="Ruak concept site"><img src="img/logo-white.png" width="48" height="22" alt=""></a>
 </header>
 <main>
   <h1>Emails</h1>
-  <p class="lede">11 emails across campaigns, a welcome series, abandoned bag, back in stock and post-purchase. Each shows when it sends, two subject lines to test, and why it works. Every image is from Ruak's own shoots.</p>
-  <div class="texts-cta"><p>The popup also collects phone numbers. See the texts those subscribers get.</p><a class="open" href="texts.html">See the texts</a></div>
-  <h2 class="group">Campaigns</h2>
-  <section class="email" aria-labelledby="e1">
-    <div class="meta">
-      <div>
-        <small>Campaign · Drop day</small>
-        <h3 id="e1">Winter &#x27;26 Skull Caps are live</h3>
-        <p class="ab"><span>A/B test</span> Two new colors just dropped</p>
-        <p class="why">Headline and button inside the first screen, price under the button, honest scarcity on Bubblegum, and a free-shipping line that turns one cap into two.</p>
-      </div>
-      <a class="open" href="winter-drop.html" target="_blank" rel="noopener">Open full size</a>
+  <p class="lede">12 emails across campaigns, a welcome series, browse and bag abandonment, back in stock and post-purchase. Pick one from the list. Each shows when it sends, two subject lines to test, and why it works.</p>
+  <div class="layout">
+    <nav class="inbox" aria-label="All emails">
+<p class="nav-group">Campaigns</p>
+<a href="#winter-drop" class="nav-item"><b>Winter &#x27;26 Skull Caps are live</b><span>Campaign · Drop day</span></a>
+<a href="#crew-blacks" class="nav-item"><b>Made for the crew</b><span>Campaign · Collection launch</span></a>
+<p class="nav-group">Welcome series</p>
+<a href="#welcome-1" class="nav-item"><b>You&#x27;re in. Free shipping&#x27;s on us.</b><span>Welcome 1 · Right after sign-up</span></a>
+<a href="#welcome-2" class="nav-item"><b>A note from Tristan</b><span>Welcome 2 · Day 1, from Tristan</span></a>
+<a href="#welcome-3" class="nav-item"><b>Creativity flows from a well-lived life</b><span>Welcome 3 · Day 3</span></a>
+<a href="#welcome-4" class="nav-item"><b>Your free shipping ends Sunday</b><span>Welcome 4 · Day 5, if they haven&#x27;t bought</span></a>
+<p class="nav-group">Abandoned bag</p>
+<a href="#bag-1" class="nav-item"><b>Your Bubblegum Skull Cap is still here</b><span>Bag 1 · 1 hour after leaving</span></a>
+<a href="#bag-2" class="nav-item"><b>Pair your Bubblegum, ship free</b><span>Bag 2 · 24 hours, if still not bought</span></a>
+<p class="nav-group">Browse abandonment</p>
+<a href="#browse" class="nav-item"><b>Still thinking about Burnt Olive?</b><span>2 hours after viewing a cap without adding it</span></a>
+<p class="nav-group">Back in stock</p>
+<a href="#back-in-stock" class="nav-item"><b>The Ruak Cap is back</b><span>Sends the moment the Ruak Cap restocks</span></a>
+<p class="nav-group">Post-purchase</p>
+<a href="#four-ways" class="nav-item"><b>Four ways to wear your new cap</b><span>Post-purchase 1 · On delivery</span></a>
+<a href="#review" class="nav-item"><b>How&#x27;s your cap wearing?</b><span>Post-purchase 2 · Day 14</span></a>
+      <a class="texts-link" href="texts.html">See the texts &rsaquo;<span>What phone sign-ups receive</span></a>
+    </nav>
+    <div class="emails">
+<section class="email" id="winter-drop" aria-labelledby="t-winter-drop">
+  <div class="meta">
+    <small>Campaigns · Campaign · Drop day</small>
+    <h2 id="t-winter-drop">Winter &#x27;26 Skull Caps are live</h2>
+    <p class="ab"><span>A/B test</span> Two new colors just dropped</p>
+    <p class="why">Headline and button inside the first screen, price under the button, honest scarcity on Bubblegum, and a free-shipping line that turns one cap into two.</p>
+    <div class="actions"><a class="open" href="winter-drop.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#crew-blacks">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="winter-drop.html" title="Winter &#x27;26 Skull Caps are live, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="winter-drop.html" title="Winter &#x27;26 Skull Caps are live, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><span></span><a class="step" href="#crew-blacks">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="crew-blacks" aria-labelledby="t-crew-blacks">
+  <div class="meta">
+    <small>Campaigns · Campaign · Collection launch</small>
+    <h2 id="t-crew-blacks">Made for the crew</h2>
+    <p class="ab"><span>A/B test</span> Coffee shop. Set. Gym.</p>
+    <p class="why">Opens on the product in motion, then shows exactly who it&#x27;s for. Their own caption carries the story, so it reads like Ruak, not an ad.</p>
+    <div class="actions"><a class="open" href="crew-blacks.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#welcome-1">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="crew-blacks.html" title="Made for the crew, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="crew-blacks.html" title="Made for the crew, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#winter-drop">&lsaquo; Previous</a><a class="step" href="#welcome-1">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="welcome-1" aria-labelledby="t-welcome-1">
+  <div class="meta">
+    <small>Welcome series · Welcome 1 · Right after sign-up</small>
+    <h2 id="t-welcome-1">You&#x27;re in. Free shipping&#x27;s on us.</h2>
+    <p class="ab"><span>A/B test</span> Your code is inside: RUAK</p>
+    <p class="why">Delivers the popup&#x27;s promise in the first line (reciprocity), then points to the best seller so there&#x27;s one obvious first pick.</p>
+    <div class="actions"><a class="open" href="welcome-1.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#welcome-2">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-1.html" title="You&#x27;re in. Free shipping&#x27;s on us., desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="welcome-1.html" title="You&#x27;re in. Free shipping&#x27;s on us., phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#crew-blacks">&lsaquo; Previous</a><a class="step" href="#welcome-2">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="welcome-2" aria-labelledby="t-welcome-2">
+  <div class="meta">
+    <small>Welcome series · Welcome 2 · Day 1, from Tristan</small>
+    <h2 id="t-welcome-2">A note from Tristan</h2>
+    <p class="ab"><span>A/B test</span> Thankful you&#x27;re here</p>
+    <p class="why">Plain text from a person gets read like a message, not a campaign. The P.S. carries the only link, and the P.S. is the most-read line in a letter. Draft for Tristan to rewrite in his own words; built from Ruak&#x27;s captions.</p>
+    <div class="actions"><a class="open" href="welcome-2.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#welcome-3">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-2.html" title="A note from Tristan, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="welcome-2.html" title="A note from Tristan, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#welcome-1">&lsaquo; Previous</a><a class="step" href="#welcome-3">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="welcome-3" aria-labelledby="t-welcome-3">
+  <div class="meta">
+    <small>Welcome series · Welcome 3 · Day 3</small>
+    <h2 id="t-welcome-3">Creativity flows from a well-lived life</h2>
+    <p class="ab"><span>A/B test</span> The stories behind Ruak</p>
+    <p class="why">Gives people a reason to care before asking again: the stories and the Fund. Buyers who believe in the brand buy again.</p>
+    <div class="actions"><a class="open" href="welcome-3.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#welcome-4">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-3.html" title="Creativity flows from a well-lived life, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="welcome-3.html" title="Creativity flows from a well-lived life, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#welcome-2">&lsaquo; Previous</a><a class="step" href="#welcome-4">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="welcome-4" aria-labelledby="t-welcome-4">
+  <div class="meta">
+    <small>Welcome series · Welcome 4 · Day 5, if they haven&#x27;t bought</small>
+    <h2 id="t-welcome-4">Your free shipping ends Sunday</h2>
+    <p class="ab"><span>A/B test</span> Worn by the crew</p>
+    <p class="why">Real people in their colors (social proof) plus a real deadline on the code (loss aversion). The two strongest closers, used once.</p>
+    <div class="actions"><a class="open" href="welcome-4.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#bag-1">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-4.html" title="Your free shipping ends Sunday, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="welcome-4.html" title="Your free shipping ends Sunday, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#welcome-3">&lsaquo; Previous</a><a class="step" href="#bag-1">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="bag-1" aria-labelledby="t-bag-1">
+  <div class="meta">
+    <small>Abandoned bag · Bag 1 · 1 hour after leaving</small>
+    <h2 id="t-bag-1">Your Bubblegum Skull Cap is still here</h2>
+    <p class="ab"><span>A/B test</span> Only a few Bubblegum left</p>
+    <p class="why">Fills in from their actual bag: product, colorway, price. The low-stock line only shows when inventory really is low. Lucy&#x27;s caption is the proof that the color looks good on a real person.</p>
+    <div class="actions"><a class="open" href="bag-1.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#bag-2">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="bag-1.html" title="Your Bubblegum Skull Cap is still here, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="bag-1.html" title="Your Bubblegum Skull Cap is still here, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#welcome-4">&lsaquo; Previous</a><a class="step" href="#bag-2">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="bag-2" aria-labelledby="t-bag-2">
+  <div class="meta">
+    <small>Abandoned bag · Bag 2 · 24 hours, if still not bought</small>
+    <h2 id="t-bag-2">Pair your Bubblegum, ship free</h2>
+    <p class="ab"><span>A/B test</span> Your bag + one more = free shipping</p>
+    <p class="why">Reframes the second cap as the way to get free shipping, not an upsell. Leads with the best seller as the safe pair.</p>
+    <div class="actions"><a class="open" href="bag-2.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#browse">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="bag-2.html" title="Pair your Bubblegum, ship free, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="bag-2.html" title="Pair your Bubblegum, ship free, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#bag-1">&lsaquo; Previous</a><a class="step" href="#browse">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="browse" aria-labelledby="t-browse">
+  <div class="meta">
+    <small>Browse abandonment · 2 hours after viewing a cap without adding it</small>
+    <h2 id="t-browse">Still thinking about Burnt Olive?</h2>
+    <p class="ab"><span>A/B test</span> Burnt Olive, inside out</p>
+    <p class="why">Fills in from the product they looked at. Names the exact color back to them, shows both sides so they see the value, then offers the best seller as a safe alternative. Sends to far more people than abandoned bag, so it&#x27;s often the bigger revenue flow.</p>
+    <div class="actions"><a class="open" href="browse.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#back-in-stock">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="browse.html" title="Still thinking about Burnt Olive?, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="browse.html" title="Still thinking about Burnt Olive?, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#bag-2">&lsaquo; Previous</a><a class="step" href="#back-in-stock">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="back-in-stock" aria-labelledby="t-back-in-stock">
+  <div class="meta">
+    <small>Back in stock · Sends the moment the Ruak Cap restocks</small>
+    <h2 id="t-back-in-stock">The Ruak Cap is back</h2>
+    <p class="ab"><span>A/B test</span> You asked first: the Ruak Cap is back</p>
+    <p class="why">Goes only to people who asked, so it&#x27;s the most wanted email they&#x27;ll get. &#x27;You asked first&#x27; makes them feel like insiders, and &#x27;it sold out last time&#x27; is true urgency.</p>
+    <div class="actions"><a class="open" href="back-in-stock.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#four-ways">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="back-in-stock.html" title="The Ruak Cap is back, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="back-in-stock.html" title="The Ruak Cap is back, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#browse">&lsaquo; Previous</a><a class="step" href="#four-ways">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="four-ways" aria-labelledby="t-four-ways">
+  <div class="meta">
+    <small>Post-purchase · Post-purchase 1 · On delivery</small>
+    <h2 id="t-four-ways">Four ways to wear your new cap</h2>
+    <p class="ab"><span>A/B test</span> Your cap has a secret side</p>
+    <p class="why">Teaches the reversible feature right when the cap is in their hands, so it feels like getting four caps (fewer returns, more delight). Thanks them with the Fund, then a soft second-cap nudge.</p>
+    <div class="actions"><a class="open" href="four-ways.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="#review">Next email &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="four-ways.html" title="Four ways to wear your new cap, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="four-ways.html" title="Four ways to wear your new cap, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#back-in-stock">&lsaquo; Previous</a><a class="step" href="#review">Next email &rsaquo;</a></div>
+</section>
+<section class="email" id="review" aria-labelledby="t-review">
+  <div class="meta">
+    <small>Post-purchase · Post-purchase 2 · Day 14</small>
+    <h2 id="t-review">How&#x27;s your cap wearing?</h2>
+    <p class="ab"><span>A/B test</span> 10 seconds, one tap</p>
+    <p class="why">One tap on a star starts the review (a tiny first step people finish). The photo ask builds the customer social proof Ruak doesn&#x27;t have yet.</p>
+    <div class="actions"><a class="open" href="review.html" target="_blank" rel="noopener">Open full size</a><a class="step" href="texts.html">Next: the texts &rsaquo;</a></div>
+  </div>
+  <div class="frames">
+    <figure class="desk"><figcaption>Desktop</figcaption><iframe src="review.html" title="How&#x27;s your cap wearing?, desktop" loading="lazy" scrolling="no" data-fit></iframe></figure>
+    <figure class="phone"><figcaption>Phone</figcaption><div class="bezel"><iframe src="review.html" title="How&#x27;s your cap wearing?, phone" loading="lazy" scrolling="no" data-fit></iframe></div></figure>
+  </div>
+  <div class="pager"><a class="step" href="#four-ways">&lsaquo; Previous</a><a class="step" href="texts.html">Next: the texts &rsaquo;</a></div>
+</section>
     </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="winter-drop.html" title="Winter &#x27;26 Skull Caps are live, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="winter-drop.html" title="Winter &#x27;26 Skull Caps are live, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <section class="email" aria-labelledby="e2">
-    <div class="meta">
-      <div>
-        <small>Campaign · Collection launch</small>
-        <h3 id="e2">Made for the crew</h3>
-        <p class="ab"><span>A/B test</span> Coffee shop. Set. Gym.</p>
-        <p class="why">Opens on the product in motion, then shows exactly who it&#x27;s for. Their own caption carries the story, so it reads like Ruak, not an ad.</p>
-      </div>
-      <a class="open" href="crew-blacks.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="crew-blacks.html" title="Made for the crew, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="crew-blacks.html" title="Made for the crew, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <h2 class="group">Welcome series</h2>
-  <section class="email" aria-labelledby="e3">
-    <div class="meta">
-      <div>
-        <small>Welcome 1 · Right after sign-up</small>
-        <h3 id="e3">You&#x27;re in. Free shipping&#x27;s on us.</h3>
-        <p class="ab"><span>A/B test</span> Your code is inside: RUAK</p>
-        <p class="why">Delivers the popup&#x27;s promise in the first line (reciprocity), then points to the best seller so there&#x27;s one obvious first pick.</p>
-      </div>
-      <a class="open" href="welcome-1.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-1.html" title="You&#x27;re in. Free shipping&#x27;s on us., desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="welcome-1.html" title="You&#x27;re in. Free shipping&#x27;s on us., phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <section class="email" aria-labelledby="e4">
-    <div class="meta">
-      <div>
-        <small>Welcome 2 · Day 1, from Tristan</small>
-        <h3 id="e4">A note from Tristan</h3>
-        <p class="ab"><span>A/B test</span> Thankful you&#x27;re here</p>
-        <p class="why">Plain text from a person gets read like a message, not a campaign. The P.S. carries the only link, and the P.S. is the most-read line in a letter. Draft for Tristan to rewrite in his own words; built from Ruak&#x27;s captions.</p>
-      </div>
-      <a class="open" href="welcome-2.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-2.html" title="A note from Tristan, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="welcome-2.html" title="A note from Tristan, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <section class="email" aria-labelledby="e5">
-    <div class="meta">
-      <div>
-        <small>Welcome 3 · Day 3</small>
-        <h3 id="e5">Creativity flows from a well-lived life</h3>
-        <p class="ab"><span>A/B test</span> The stories behind Ruak</p>
-        <p class="why">Gives people a reason to care before asking again: the stories and the Fund. Buyers who believe in the brand buy again.</p>
-      </div>
-      <a class="open" href="welcome-3.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-3.html" title="Creativity flows from a well-lived life, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="welcome-3.html" title="Creativity flows from a well-lived life, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <section class="email" aria-labelledby="e6">
-    <div class="meta">
-      <div>
-        <small>Welcome 4 · Day 5, if they haven&#x27;t bought</small>
-        <h3 id="e6">Your free shipping ends Sunday</h3>
-        <p class="ab"><span>A/B test</span> Worn by the crew</p>
-        <p class="why">Real people in their colors (social proof) plus a real deadline on the code (loss aversion). The two strongest closers, used once.</p>
-      </div>
-      <a class="open" href="welcome-4.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-4.html" title="Your free shipping ends Sunday, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="welcome-4.html" title="Your free shipping ends Sunday, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <h2 class="group">Abandoned bag</h2>
-  <section class="email" aria-labelledby="e7">
-    <div class="meta">
-      <div>
-        <small>Bag 1 · 1 hour after leaving</small>
-        <h3 id="e7">Your Bubblegum Skull Cap is still here</h3>
-        <p class="ab"><span>A/B test</span> Only a few Bubblegum left</p>
-        <p class="why">Fills in from their actual bag: product, colorway, price. The low-stock line only shows when inventory really is low. Lucy&#x27;s caption is the proof that the color looks good on a real person.</p>
-      </div>
-      <a class="open" href="bag-1.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="bag-1.html" title="Your Bubblegum Skull Cap is still here, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="bag-1.html" title="Your Bubblegum Skull Cap is still here, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <section class="email" aria-labelledby="e8">
-    <div class="meta">
-      <div>
-        <small>Bag 2 · 24 hours, if still not bought</small>
-        <h3 id="e8">Pair your Bubblegum, ship free</h3>
-        <p class="ab"><span>A/B test</span> Your bag + one more = free shipping</p>
-        <p class="why">Reframes the second cap as the way to get free shipping, not an upsell. Leads with the best seller as the safe pair.</p>
-      </div>
-      <a class="open" href="bag-2.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="bag-2.html" title="Pair your Bubblegum, ship free, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="bag-2.html" title="Pair your Bubblegum, ship free, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <h2 class="group">Back in stock</h2>
-  <section class="email" aria-labelledby="e9">
-    <div class="meta">
-      <div>
-        <small>Sends the moment the Ruak Cap restocks</small>
-        <h3 id="e9">The Ruak Cap is back</h3>
-        <p class="ab"><span>A/B test</span> You asked first: the Ruak Cap is back</p>
-        <p class="why">Goes only to people who asked, so it&#x27;s the most wanted email they&#x27;ll get. &#x27;You asked first&#x27; makes them feel like insiders, and &#x27;it sold out last time&#x27; is true urgency.</p>
-      </div>
-      <a class="open" href="back-in-stock.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="back-in-stock.html" title="The Ruak Cap is back, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="back-in-stock.html" title="The Ruak Cap is back, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <h2 class="group">Post-purchase</h2>
-  <section class="email" aria-labelledby="e10">
-    <div class="meta">
-      <div>
-        <small>Post-purchase 1 · On delivery</small>
-        <h3 id="e10">Four ways to wear your new cap</h3>
-        <p class="ab"><span>A/B test</span> Your cap has a secret side</p>
-        <p class="why">Teaches the reversible feature right when the cap is in their hands, so it feels like getting four caps (fewer returns, more delight). Thanks them with the Fund, then a soft second-cap nudge.</p>
-      </div>
-      <a class="open" href="four-ways.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="four-ways.html" title="Four ways to wear your new cap, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="four-ways.html" title="Four ways to wear your new cap, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
-  <section class="email" aria-labelledby="e11">
-    <div class="meta">
-      <div>
-        <small>Post-purchase 2 · Day 14</small>
-        <h3 id="e11">How&#x27;s your cap wearing?</h3>
-        <p class="ab"><span>A/B test</span> 10 seconds, one tap</p>
-        <p class="why">One tap on a star starts the review (a tiny first step people finish). The photo ask builds the customer social proof Ruak doesn&#x27;t have yet.</p>
-      </div>
-      <a class="open" href="review.html" target="_blank" rel="noopener">Open full size</a>
-    </div>
-    <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="review.html" title="How&#x27;s your cap wearing?, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="review.html" title="How&#x27;s your cap wearing?, phone" loading="lazy"></iframe></figure>
-    </div>
-  </section>
+  </div>
 </main>
 <footer>Concept by Jacob Gilliam. Not sent by Ruak. Photography by Collin Pruitt.</footer>
 </body>
