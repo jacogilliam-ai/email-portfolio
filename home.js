@@ -51,6 +51,22 @@
     requestAnimationFrame(() => { go(Math.min(1, cards.length - 1)); update(); });
   }
 
+  /* Race film: a silent loop plays in the card; tapping swaps in the real video with sound. */
+  document.querySelectorAll(".film-play").forEach((btn) => {
+    const loop = btn.querySelector("video");
+    if (loop && reduce) { loop.removeAttribute("autoplay"); loop.pause(); }
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.yt;
+      if (!/^[\w-]{11}$/.test(id)) return;
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+      f.title = "Hyde Park Blast race film";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    });
+  });
+
   /* Voice tour: one clip per section. After one tap, each section's clip plays when the reader
      scrolls into it, so the voice never gets ahead of where they are. */
   const player = document.getElementById("player");

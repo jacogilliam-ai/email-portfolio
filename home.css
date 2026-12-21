@@ -185,3 +185,32 @@ section[id] { scroll-margin-top: 88px; }
 .player .next:hover { background: var(--paper); color: var(--ink); }
 .player .next[hidden] { display: none; }
 @media (max-width: 640px) { .player .pill { gap: 10px; } .player .time { min-width: 32px; } }
+
+/* Also: video */
+.also { padding: clamp(64px, 9vw, 112px) 0; border-top: 1px solid var(--line-d); }
+.also h2 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.06; font-weight: 600; letter-spacing: -.03em; color: #fff; }
+.also .lede { margin: 14px 0 0; max-width: 60ch; color: #cfc9be; }
+.also-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 16px; margin-top: 36px; }
+.film { margin: 0; }
+.film-play, .film iframe { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #000; cursor: pointer; }
+.film-play .loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-cta { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 12px; padding: 7px 18px 7px 7px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; font: 600 15px/1 var(--font); }
+.film-cta em { font-style: normal; font-weight: 400; color: var(--mut-d); font-variant-numeric: tabular-nums; }
+.pbtn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); color: var(--ink); }
+.pbtn svg { width: 16px; height: 16px; margin-left: 2px; }
+.film-play:hover .pbtn { background: #fff; transform: scale(1.06); }
+.side { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
+.tile { position: relative; display: block; overflow: hidden; border-radius: 16px; border: 1px solid var(--line-d); background: var(--ink-2); min-height: 0; text-decoration: none; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.tile:hover img { transform: scale(1.04); }
+.tile span { position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-line); font-size: 13px; font-weight: 600; color: #fff; }
+.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-d); }
+.proof li { padding: 16px 0 0; color: #cfc9be; font-size: 16px; line-height: 1.5; }
+.proof b { color: #fff; font-weight: 600; }
+@media (max-width: 760px) {
+  .also-grid { grid-template-columns: minmax(0, 1fr); }
+  .side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .tile { aspect-ratio: 3 / 4; }
+  .proof { grid-template-columns: minmax(0, 1fr); }
+  .film-cta { left: 10px; bottom: 10px; font-size: 14px; }
+}
