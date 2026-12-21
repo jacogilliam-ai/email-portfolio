@@ -23,7 +23,9 @@
   .email { border-top: 1px solid var(--line); padding: 40px 0 56px; }
   .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; }
   .meta small { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-  .meta h2 { margin: 0 0 6px; font-size: 24px; font-weight: 600; }
+  .meta h3 { margin: 0 0 6px; font-size: 24px; font-weight: 600; }
+  .group { margin: 56px 0 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #a9a69d; font-weight: 600; }
+  .group:first-of-type { margin-top: 0; }
   .meta p { margin: 0; color: #a9a69d; font-size: 15px; }
   .open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1.5px solid var(--paper); color: var(--paper); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
   .open:hover { background: var(--paper); color: var(--ink); }
@@ -44,27 +46,79 @@
 </header>
 <main>
   <h1>Emails</h1>
-  <p class="lede">Two campaign emails built from the same system as the site. Every image and loop is from Ruak's own shoots. Scroll inside each preview, or open one full size.</p>
+  <p class="lede">Campaigns, a welcome series and abandoned bag emails, built from the same system as the site. Every image and loop is from Ruak's own shoots. Scroll inside each preview, or open one full size.</p>
 
+  <h2 class="group">Campaigns</h2>
   <section class="email" aria-labelledby="e1">
     <div class="meta">
-      <div><small>Campaign · Product drop</small><h2 id="e1">Winter '26 Skull Caps are live</h2><p>Bubblegum and Burnt Olive, plus a small restock of the OGs.</p></div>
+      <div><small>Campaign · Product drop</small><h3 id="e1">Winter '26 Skull Caps are live</h3><p>Bubblegum and Burnt Olive, plus a small restock of the OGs.</p></div>
       <a class="open" href="winter-drop.html" target="_blank" rel="noopener">Open full size</a>
     </div>
     <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="winter-drop.html" title="Winter drop email, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="winter-drop.html" title="Winter drop email, phone" loading="lazy"></iframe></figure>
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="winter-drop.html" title="Winter '26 Skull Caps are live, desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="winter-drop.html" title="Winter '26 Skull Caps are live, phone" loading="lazy"></iframe></figure>
     </div>
   </section>
-
   <section class="email" aria-labelledby="e2">
     <div class="meta">
-      <div><small>Campaign · Collection</small><h2 id="e2">Made for the crew</h2><p>The Crew Blacks Collection: Heavyweight Tee and Performance Cap.</p></div>
+      <div><small>Campaign · Collection</small><h3 id="e2">Made for the crew</h3><p>The Crew Blacks Collection: Heavyweight Tee and Performance Cap.</p></div>
       <a class="open" href="crew-blacks.html" target="_blank" rel="noopener">Open full size</a>
     </div>
     <div class="frames">
-      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="crew-blacks.html" title="Crew Blacks email, desktop" loading="lazy"></iframe></figure>
-      <figure class="phone"><figcaption>Phone</figcaption><iframe src="crew-blacks.html" title="Crew Blacks email, phone" loading="lazy"></iframe></figure>
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="crew-blacks.html" title="Made for the crew, desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="crew-blacks.html" title="Made for the crew, phone" loading="lazy"></iframe></figure>
+    </div>
+  </section>
+  <h2 class="group">Welcome series</h2>
+  <section class="email" aria-labelledby="e3">
+    <div class="meta">
+      <div><small>Welcome 1 · Sends right after sign-up</small><h3 id="e3">You're in. Free shipping's on us.</h3><p>Delivers the popup code, then the best seller.</p></div>
+      <a class="open" href="welcome-1.html" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <div class="frames">
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-1.html" title="You're in. Free shipping's on us., desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="welcome-1.html" title="You're in. Free shipping's on us., phone" loading="lazy"></iframe></figure>
+    </div>
+  </section>
+  <section class="email" aria-labelledby="e4">
+    <div class="meta">
+      <div><small>Welcome 2 · Day 2</small><h3 id="e4">Why we make Ruak</h3><p>The brand, Storytelling and the Ruak Fund.</p></div>
+      <a class="open" href="welcome-2.html" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <div class="frames">
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-2.html" title="Why we make Ruak, desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="welcome-2.html" title="Why we make Ruak, phone" loading="lazy"></iframe></figure>
+    </div>
+  </section>
+  <section class="email" aria-labelledby="e5">
+    <div class="meta">
+      <div><small>Welcome 3 · Day 4, if they haven't bought</small><h3 id="e5">Worn by the crew</h3><p>Real customers in their colors, and the code's deadline.</p></div>
+      <a class="open" href="welcome-3.html" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <div class="frames">
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="welcome-3.html" title="Worn by the crew, desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="welcome-3.html" title="Worn by the crew, phone" loading="lazy"></iframe></figure>
+    </div>
+  </section>
+  <h2 class="group">Abandoned bag</h2>
+  <section class="email" aria-labelledby="e6">
+    <div class="meta">
+      <div><small>Bag 1 · 1 hour after leaving</small><h3 id="e6">You left something in your bag</h3><p>Their exact bag, one button back. Fills in from the bag automatically.</p></div>
+      <a class="open" href="bag-1.html" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <div class="frames">
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="bag-1.html" title="You left something in your bag, desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="bag-1.html" title="You left something in your bag, phone" loading="lazy"></iframe></figure>
+    </div>
+  </section>
+  <section class="email" aria-labelledby="e7">
+    <div class="meta">
+      <div><small>Bag 2 · 24 hours, if still not bought</small><h3 id="e7">Two ship free</h3><p>Turns the free shipping threshold into a reason to come back.</p></div>
+      <a class="open" href="bag-2.html" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <div class="frames">
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="bag-2.html" title="Two ship free, desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="bag-2.html" title="Two ship free, phone" loading="lazy"></iframe></figure>
     </div>
   </section>
 </main>
