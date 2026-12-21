@@ -96,8 +96,8 @@
     });
     playBtn.addEventListener("click", toggle);
     // The hero already has a "Tap to listen" button, so the floating player waits until the hero is behind you.
-    const hero = document.querySelector(".hero-in");
-    const showPlayer = () => player.classList.toggle("show", !audio.paused || (hero && hero.getBoundingClientRect().bottom < innerHeight * 0.4));
+    const anchor = listen || document.querySelector(".hero-in");
+    const showPlayer = () => player.classList.toggle("show", !audio.paused || (anchor && anchor.getBoundingClientRect().bottom < 0));
     addEventListener("scroll", showPlayer, { passive: true });
     audio.addEventListener("play", showPlayer);
     audio.addEventListener("pause", showPlayer);
