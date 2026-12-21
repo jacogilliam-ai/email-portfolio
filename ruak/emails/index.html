@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ruak emails (concept)</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; base-uri 'none'">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+  :root { --ink: #121211; --paper: #f7f6f2; --muted: #8f8c84; --line: #2c2b28; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: "Barlow", "Helvetica Neue", Arial, sans-serif; }
+  header { padding: 28px clamp(16px, 4vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
+  header img { width: 56px; height: auto; display: block; }
+  header a { color: #d9d6ce; font-size: 15px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  header a:focus-visible, .open:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+  main { padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 56px) 80px; }
+  h1 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; margin: 0 0 12px; }
+  .lede { color: #c9c6bd; font-size: 17px; line-height: 1.6; max-width: 620px; margin: 0 0 48px; }
+  .email { border-top: 1px solid var(--line); padding: 40px 0 56px; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; }
+  .meta small { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .meta h2 { margin: 0 0 6px; font-size: 24px; font-weight: 600; }
+  .meta p { margin: 0; color: #a9a69d; font-size: 15px; }
+  .open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1.5px solid var(--paper); color: var(--paper); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .open:hover { background: var(--paper); color: var(--ink); }
+  .frames { display: grid; grid-template-columns: 640px 375px; gap: 32px; align-items: start; }
+  .frames figure { margin: 0; }
+  .frames figcaption { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  iframe { display: block; width: 100%; border: 1px solid var(--line); background: var(--ink); }
+  .desk iframe { height: 1100px; }
+  .phone iframe { height: 760px; border-radius: 28px; border-width: 8px; border-color: #2c2b28; }
+  footer { padding: 0 clamp(16px, 4vw, 56px) 40px; color: #6d6b64; font-size: 13px; }
+  @media (max-width: 1120px) { .frames { grid-template-columns: minmax(0, 1fr); } .desk { display: none; } .phone iframe { max-width: 375px; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" aria-label="Back to the Ruak concept site"><img src="../emails/img/logo-white.png" width="56" height="25" alt=""></a>
+  <a href="../index.html">Back to the site</a>
+</header>
+<main>
+  <h1>Emails</h1>
+  <p class="lede">Two campaign emails built from the same system as the site. Every image and loop is from Ruak's own shoots. Scroll inside each preview, or open one full size.</p>
+
+  <section class="email" aria-labelledby="e1">
+    <div class="meta">
+      <div><small>Campaign · Product drop</small><h2 id="e1">Winter '26 Skull Caps are live</h2><p>Bubblegum and Burnt Olive, plus a small restock of the OGs.</p></div>
+      <a class="open" href="winter-drop.html" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <div class="frames">
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="winter-drop.html" title="Winter drop email, desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="winter-drop.html" title="Winter drop email, phone" loading="lazy"></iframe></figure>
+    </div>
+  </section>
+
+  <section class="email" aria-labelledby="e2">
+    <div class="meta">
+      <div><small>Campaign · Collection</small><h2 id="e2">Made for the crew</h2><p>The Crew Blacks Collection: Heavyweight Tee and Performance Cap.</p></div>
+      <a class="open" href="crew-blacks.html" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <div class="frames">
+      <figure class="desk"><figcaption>Desktop</figcaption><iframe src="crew-blacks.html" title="Crew Blacks email, desktop" loading="lazy"></iframe></figure>
+      <figure class="phone"><figcaption>Phone</figcaption><iframe src="crew-blacks.html" title="Crew Blacks email, phone" loading="lazy"></iframe></figure>
+    </div>
+  </section>
+</main>
+<footer>Concept by Jacob Gilliam. Not sent by Ruak. Photography by Collin Pruitt.</footer>
+</body>
+</html>
