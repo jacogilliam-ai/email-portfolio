@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ruak (concept)</title>
+<meta name="description" content="Concept product page for Ruak. Not the live store.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=39">
+</head>
+<body>
+
+<div class="promo" id="promo" role="region" aria-label="Announcement"></div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <div class="nav-group">
+          <a class="nav-main" href="shop.html">Shop</a>
+          <ul class="nav-sub">
+            <li><a href="shop.html#skull-caps">Skull Caps</a></li>
+            <li><a href="shop.html#hats">Hats</a></li>
+            <li><a href="shop.html#tees">Tees</a></li>
+          </ul>
+        </div>
+        <a class="nav-main" href="stories.html">Storytelling</a>
+        <a class="nav-main" href="index.html#events">Events</a>
+        <a class="nav-main" href="index.html#fund">Ruak Fund</a>
+        <a class="nav-promo" href="product.html?color=true-black">
+          <img src="img/tb-1-sm.webp" width="700" height="933" loading="lazy" alt="">
+          <span><small>Best seller</small>True Black Skull Cap</span>
+        </a>
+        <div class="nav-social">
+          <a href="https://www.instagram.com/ruakco/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/@ruakco" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </nav>
+    </div>
+    <a href="index.html" class="logo" aria-label="Ruak home">
+      <img src="img/logo.png" width="60" height="27" alt="">
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn bag-btn" id="bagBtn" aria-label="Open bag, 0 items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="bag-count" id="bagCount" data-n="0">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="item-page">
+  <section class="pdp" aria-label="Product">
+    <div class="gallery-wrap">
+      <div class="gallery" id="gallery" aria-label="Product images" tabindex="0"></div>
+      <button class="g-nav g-prev" id="gPrev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button class="g-nav g-next" id="gNext" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+      <span class="g-progress" aria-hidden="true"><i id="gBar"></i></span>
+    </div>
+    <div class="g-spacer" id="gSpacer" aria-hidden="true"></div>
+
+    <div class="buy" id="buy">
+      <p class="crumbs"><a href="shop.html">Shop all</a> / <a id="itemCrumb" href="shop.html"></a></p>
+      <p class="eyebrow" id="itemEyebrow"></p>
+      <h1 class="title"><span id="itemName"></span> <span class="title-color" id="itemColor"></span></h1>
+      <div class="price-row">
+        <span class="price" id="itemPrice"></span>
+        <span class="price-note" id="itemStock"></span>
+      </div>
+      <p class="hook" id="itemHook"></p>
+
+      <div id="itemOptions"></div>
+
+      <div id="itemBuy">
+        <button class="btn" id="addBtn" type="button">Add to bag<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>
+        <button class="btn shop" id="shopPayBtn" type="button" aria-label="Buy now with Shop Pay"><em>Buy with</em><b>shop</b><span>Pay</span></button>
+        <p class="pay-note">Or pay in 2 interest-free installments at checkout.</p>
+      </div>
+
+      <ul class="assure">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span>Ships USPS Ground Advantage.</span></li>
+      </ul>
+
+      <div class="fund reveal">
+        <b>$1 goes to the Ruak Fund</b>
+        Every item helps creatives access the resources they need to care for their well-being and keep creating.
+      </div>
+
+      <div class="acc reveal" id="itemAcc"></div>
+    </div>
+  </section>
+
+  <section class="reveal section" id="itemStory" aria-labelledby="itemStoryTitle" hidden>
+    <div class="story">
+      <div class="story-media">
+        <video id="itemStoryVideo" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow" id="itemStoryTitle">Crew Blacks Collection</p>
+        <blockquote>Inspired by the standard uniform worn by production crews worldwide.</blockquote>
+        <p>Made to work as hard as you do. Wear it to your favorite coffee shop, on set or at the gym. Intentionally designed by creatives for creatives.</p>
+        <a class="btn ghost" href="stories.html">Watch the Crew Blacks films</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal section" aria-labelledby="pairTitle">
+    <div class="section-head">
+      <h2 id="pairTitle">Complete the uniform</h2>
+    </div>
+    <div class="pair" id="pair"></div>
+  </section>
+
+  <section class="reveal waitlist" aria-labelledby="wlTitle">
+    <div>
+      <h2 id="wlTitle">First word on the next drop.</h2>
+      <p>New colors, restocks and events. We'll email you when something's coming.</p>
+    </div>
+    <form id="wlForm" novalidate>
+      <label class="sr-only" for="wlEmail">Email address</label>
+      <div class="field-row">
+        <input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254" required aria-describedby="wlMsg">
+        <button class="btn" type="submit">Get first access</button>
+      </div>
+      <p class="form-msg" id="wlMsg" role="status" aria-live="polite"></p>
+      <p class="fine">Unsubscribe anytime.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Ruak · Nashville, Tennessee</span>
+  <nav aria-label="Footer">
+    <a href="help.html#shipping">Shipping</a><a href="help.html#returns">Returns</a><a href="help.html#fund">Ruak Fund</a><a href="help.html#contact">Contact</a><a href="https://www.instagram.com/ruakco/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@ruakco" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+  <span>Concept by Jacob Gilliam. Not the live Ruak store. Photography by Collin Pruitt.</span>
+</footer>
+
+<div class="sticky-buy" id="stickyBuy" role="region" aria-label="Quick buy">
+  <div class="sb-row">
+    <div class="meta"><b id="stickyName"></b><span id="stickyPrice"></span></div>
+  </div>
+  <button class="btn" id="stickyAdd" type="button">Add to bag
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+  </button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your bag <span id="drawerCount"></span></h2>
+    <button class="icon-btn" id="closeDrawer" aria-label="Close bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ship-meter" id="shipMeter" aria-live="polite">
+    <span id="shipText"></span>
+    <div class="meter" aria-hidden="true"><i id="shipBar"></i></div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dock" id="dock">
+  <button class="dock-toggle" id="dockToggle" aria-expanded="false" aria-controls="dockPanel">Demo</button>
+  <div class="dock-panel" id="dockPanel" hidden>
+    <div id="dockCreators"></div>
+    <h4>Promo bar presets</h4>
+    <p>Demo control for the pitch. Shows how one bar runs any campaign, and the bag updates to match.</p>
+    <div id="dockOptions"></div>
+    <hr>
+    <p>Concept by Jacob Gilliam. Not affiliated with or published by Ruak.</p>
+  </div>
+</div>
+
+<script src="app.js?v=32"></script>
+</body>
+</html>

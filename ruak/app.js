@@ -62,9 +62,67 @@
   };
   const ORDER = ["true-black", "bubblegum", "burnt-olive", "sky-blue", "hot-chocolate"]; // best seller leads
   const EXTRAS = {
-    perf: { name: "Ruak Performance Cap", short: "Performance Cap", price: 50, img: "img/perfcap-sm.webp", group: "hats" },
-    tee: { name: "Heavyweight Tee · Crew Black", short: "Heavyweight Tee", price: 50, img: "img/tee-sm.webp", group: "tees", sizes: ["S", "M", "L", "XL", "XXL"] },
-    ruakcap: { name: "Ruak Cap", short: "Ruak Cap", price: 42, img: "img/ruakcap-sm.webp", group: "hats", soldOut: true }
+    perf: {
+      name: "Ruak Performance Cap", short: "Performance Cap", price: 50, img: "img/perf-1-sm.webp", group: "hats",
+      title: "Performance Cap", color: "Crew Black", crumb: ["Hats", "hats"], eyebrow: "Crew Blacks Collection",
+      hook: "Lightweight, breathable and tonal black. Built for long shoots, early runs and everything in between.",
+      gallery: [
+        { img: "perf-1", alt: "Portrait of a man wearing the black Ruak Performance Cap" },
+        { img: "perf-2", alt: "The Ruak Performance Cap on a white background, tonal wordmark on the front" },
+        { img: "perf-3", alt: "A camera operator on set wearing the Performance Cap" },
+        { video: "perf-clip", alt: "A camera operator adjusting his rig in the Performance Cap" },
+        { img: "perf-4", alt: "Close up of the wave on the back of the Performance Cap" },
+        { img: "perf-5", alt: "The woven Ruak label inside the Performance Cap" },
+        { img: "perf-6", alt: "Side profile of the Performance Cap behind a cinema camera" },
+        { img: "perf-7", alt: "The snap strap and wave on the back of the cap" }
+      ],
+      story: "perf-clip",
+      acc: [
+        ["Details", ["Breathable performance fabric in tonal black. Ruak wordmark on the front, the wave on the back, woven label inside."]],
+        ["Fit", ["One size. Adjustable snap strap."]],
+        ["Care", ["Spot clean. Air dry."]],
+        ["Shipping", ["Domestic orders ship USPS Ground Advantage. Rates and any active offers show in your bag before checkout."]]
+      ],
+      pair: ["tee", "true-black", "burnt-olive"]
+    },
+    tee: {
+      name: "Heavyweight Tee · Crew Black", short: "Heavyweight Tee", price: 50, img: "img/tee-1-sm.webp", group: "tees", sizes: ["S", "M", "L", "XL", "XXL"],
+      title: "Heavyweight Tee", color: "Crew Black", crumb: ["Tees", "tees"], eyebrow: "Crew Blacks Collection",
+      hook: "Heavyweight cotton with a relaxed, boxy fit. Made for long days on set and everything after.",
+      gallery: [
+        { img: "tee-1", alt: "A man in the Heavyweight Tee, front, wave on the chest" },
+        { img: "tee-2", alt: "The back of the Heavyweight Tee: Ruak, Creative Well-Being" },
+        { img: "tee-3", alt: "Two crew members, one showing the Ruak print on the back of the tee" },
+        { video: "tee-clip", alt: "A woman on a call in the Heavyweight Tee" },
+        { img: "tee-4", alt: "Close up of the wave on the tee while working on a laptop" },
+        { img: "tee-5", alt: "Two friends laughing in Crew Black tees" },
+        { img: "tee-6", alt: "Black and white shot of the crew between takes" }
+      ],
+      story: "tee-clip",
+      acc: [
+        ["Details", ["Heavyweight cotton jersey. The wave on the chest, Ruak and Creative Well-Being on the back."]],
+        ["Fit", ["Relaxed and boxy. Take your usual size for a loose fit, or size down for a closer one."]],
+        ["Care", ["Machine wash cold, inside out. Hang dry to keep the print sharp."]],
+        ["Shipping", ["Domestic orders ship USPS Ground Advantage. Rates and any active offers show in your bag before checkout."]]
+      ],
+      pair: ["perf", "true-black", "hot-chocolate"]
+    },
+    ruakcap: {
+      name: "Ruak Cap", short: "Ruak Cap", price: 42, img: "img/rcap-1-sm.webp", group: "hats", soldOut: true,
+      title: "Ruak Cap", color: "Brown", crumb: ["Hats", "hats"], eyebrow: "Ruak Essentials",
+      hook: "Cotton twill with a raised Ruak wordmark up front and the wave at the back. Sold out for now, back with the next restock.",
+      gallery: [
+        { img: "rcap-1", alt: "The brown Ruak Cap with a cream Ruak wordmark" },
+        { img: "rcap-2", alt: "The wave stitched on the back of the brown Ruak Cap" }
+      ],
+      acc: [
+        ["Details", ["Cotton twill. Raised Ruak wordmark on the front, the wave on the back."]],
+        ["Fit", ["One size. Adjustable strap."]],
+        ["Care", ["Spot clean. Air dry."]],
+        ["Shipping", ["Domestic orders ship USPS Ground Advantage. Rates and any active offers show in your bag before checkout."]]
+      ],
+      pair: ["perf", "tee", "true-black"]
+    }
   };
 
   /* ---------- Creators ----------
@@ -194,7 +252,9 @@
 
   const $ = (id) => document.getElementById(id);
   const validEmail = (v) => /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i.test(v);
-  const IS_PDP = !!document.getElementById("gallery");
+  const IS_PDP = !!document.getElementById("swatches");
+  const HAS_GALLERY = !!document.getElementById("gallery");
+  const ITEM_KEY = document.getElementById("itemBuy") ? (EXTRAS[params.get("p")] ? params.get("p") : "tee") : null;
   const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const pickLabel = (cr) => cr.pick || (cr.tier === 1 ? `${cr.name}'s pick` : `Picked by ${cr.handle}`);
   const avatarHtml = (cr, cls = "av") => cr.avatar
@@ -264,10 +324,9 @@
 
   /* ---------- Gallery ---------- */
   let videoObserver;
-  const renderGallery = () => {
-    const c = COLORS[color];
+  const renderGallery = (list) => {
     const g = $("gallery");
-    const slides = (creator && creator.gallery && color === creator.color) ? creator.gallery : c.gallery;
+    const slides = list || ((creator && creator.gallery && color === creator.color) ? creator.gallery : COLORS[color].gallery);
     g.innerHTML = slides.map((s, i) => {
       const tag = s.tag ? `<span class="slide-tag">${s.tag}</span>` : "";
       if (s.video) {
@@ -479,7 +538,7 @@
     $("pair").innerHTML = others.map(k => {
       const c = COLORS[k];
       return `<div class="pair-card"><img src="img/${c.gallery[0].img}-sm.webp" loading="lazy" width="700" height="875" alt="${c.name} Skull Cap"><div class="pair-body"><h3>Skull Cap · ${c.name}</h3><p>${money(CAP_PRICE)}</p><button class="btn ghost" type="button" data-add="${k}">Add</button></div></div>`;
-    }).join("") + `<div class="pair-card"><img src="${EXTRAS.perf.img}" loading="lazy" width="700" height="933" alt="Ruak Performance Cap"><div class="pair-body"><h3>${EXTRAS.perf.name}</h3><p>${money(EXTRAS.perf.price)}</p><button class="btn ghost" type="button" data-add="perf">Add</button></div></div>`;
+    }).join("") + `<div class="pair-card"><a href="item.html?p=perf"><img src="${EXTRAS.perf.img}" loading="lazy" width="700" height="933" alt="Ruak Performance Cap"></a><div class="pair-body"><h3>${EXTRAS.perf.name}</h3><p>${money(EXTRAS.perf.price)}</p><button class="btn ghost" type="button" data-add="perf">Add</button></div></div>`;
   };
 
   /* ---------- Swipe dots under phone scroll rows ---------- */
@@ -546,6 +605,113 @@
     });
   };
 
+  const bindNotify = (root) => {
+    root.querySelectorAll(".notify").forEach(f => {
+      const row = f.querySelector(".notify-row"), input = f.querySelector("input"), msg = f.querySelector(".form-msg");
+      const opener = f.querySelector(".notify-open");
+      if (opener) opener.addEventListener("click", (e) => { e.currentTarget.hidden = true; row.hidden = false; input.focus(); });
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!validEmail(v)) { input.setAttribute("aria-invalid", "true"); msg.className = "form-msg err"; msg.textContent = "Check the email for a typo, like a missing dot or @."; input.focus(); return; }
+        row.hidden = true;
+        msg.className = "form-msg ok";
+        msg.textContent = "Done. You'll get one email when it's back.";
+      });
+    });
+  };
+
+  /* ---------- Item pages (tee, hats) ---------- */
+  let itemSize = "";
+  const renderItem = () => {
+    const k = ITEM_KEY, x = EXTRAS[k];
+    document.title = `${x.title}, ${x.color} | Ruak (concept)`;
+    $("itemCrumb").textContent = x.crumb[0];
+    $("itemCrumb").href = `shop.html#${x.crumb[1]}`;
+    $("itemEyebrow").textContent = x.eyebrow;
+    $("itemName").textContent = x.title;
+    $("itemColor").textContent = x.color;
+    $("itemPrice").textContent = money(x.price);
+    $("itemStock").textContent = x.soldOut ? "Sold out" : "In stock";
+    $("itemStock").classList.toggle("sold", !!x.soldOut);
+    $("itemHook").textContent = x.hook;
+    $("stickyName").textContent = `${x.title} · ${x.color}`;
+    $("stickyPrice").textContent = money(x.price);
+
+    const opts = $("itemOptions");
+    if (x.soldOut) {
+      opts.innerHTML = `<form class="notify open" novalidate><p class="notify-lede">Get one email when it's back. Nothing else.</p><div class="notify-row"><label class="sr-only" for="n-item">Email for restock alert</label><input id="n-item" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254"><button class="btn" type="submit">Notify me</button></div><p class="form-msg" role="status" aria-live="polite"></p></form>`;
+      $("itemBuy").hidden = true;
+      bindNotify(opts);
+    } else if (x.sizes) {
+      opts.innerHTML = `<div class="opt-label"><span>Size: <b id="sizeName">Choose a size</b></span></div>
+        <div class="sizes" id="sizes" role="radiogroup" aria-label="Size">${x.sizes.map((z, i) => `<button class="size" type="button" role="radio" aria-checked="false" tabindex="${i ? -1 : 0}" data-size="${z}">${z}</button>`).join("")}</div>
+        <p class="form-msg err size-msg" id="sizeMsg" role="status" aria-live="polite"></p>`;
+      const box = $("sizes");
+      const pick = (z, focus) => {
+        itemSize = z;
+        box.querySelectorAll(".size").forEach(b => {
+          const on = b.dataset.size === z;
+          b.setAttribute("aria-checked", String(on));
+          b.tabIndex = on ? 0 : -1;
+          if (on && focus) b.focus();
+        });
+        $("sizeName").textContent = z;
+        $("sizeMsg").textContent = "";
+        $("stickyName").textContent = `${x.title} · ${z}`;
+      };
+      box.addEventListener("click", (e) => { const b = e.target.closest(".size"); if (b) pick(b.dataset.size); });
+      box.addEventListener("keydown", (e) => {
+        const i = Math.max(0, x.sizes.indexOf(itemSize));
+        let n = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") n = x.sizes[(i + 1) % x.sizes.length];
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = x.sizes[(i - 1 + x.sizes.length) % x.sizes.length];
+        if (n) { e.preventDefault(); pick(n, true); }
+      });
+    } else {
+      opts.innerHTML = `<div class="opt-label"><span>Size: <b>One size, adjustable</b></span></div>`;
+    }
+
+    $("itemAcc").innerHTML = x.acc.map(([t, ps], i) => `<details${i ? "" : " open"}><summary>${t}</summary><div class="acc-body">${ps.map(p => `<p>${esc(p)}</p>`).join("")}</div></details>`).join("");
+
+    if (x.story) {
+      const v = $("itemStoryVideo");
+      v.poster = `video/${x.story}.webp`;
+      v.setAttribute("aria-label", x.gallery.find(s => s.video).alt);
+      v.innerHTML = `<source src="video/${x.story}.mp4" type="video/mp4">`;
+      $("itemStory").hidden = false;
+    }
+
+    $("pair").innerHTML = x.pair.map(id => {
+      const ex = EXTRAS[id];
+      const href = ex ? `item.html?p=${id}` : `product.html?color=${id}`;
+      const name = ex ? ex.name : `Skull Cap · ${COLORS[id].name}`;
+      const img = ex ? ex.img : `img/${COLORS[id].gallery[0].img}-sm.webp`;
+      const action = ex && ex.soldOut ? `<a class="btn ghost" href="${href}">Sold out</a>`
+        : ex && ex.sizes ? `<a class="btn ghost" href="${href}">Choose size</a>`
+        : `<button class="btn ghost" type="button" data-add="${id}">Add</button>`;
+      return `<div class="pair-card"><a href="${href}"><img src="${img}" loading="lazy" width="700" height="933" alt="${esc(name)}"></a><div class="pair-body"><h3>${esc(name)}</h3><p>${money(ex ? ex.price : CAP_PRICE)}</p>${action}</div></div>`;
+    }).join("");
+
+    const addItem = (btn) => {
+      if (x.sizes && !itemSize) {
+        $("sizeMsg").textContent = "Pick a size first.";
+        const first = $("sizes").querySelector(".size");
+        const top = $("sizes").getBoundingClientRect().top;
+        if (top < 80 || top > innerHeight - 120) $("sizes").scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        first.focus({ preventScroll: true });
+        return;
+      }
+      add(x.sizes ? `${k}:${itemSize}` : k, btn);
+    };
+    $("addBtn").addEventListener("click", (e) => addItem(e.currentTarget));
+    $("stickyAdd").addEventListener("click", (e) => addItem(e.currentTarget));
+    $("shopPayBtn").addEventListener("click", () => toast("Concept: Shop Pay opens Shopify's express checkout in this same tab."));
+
+    renderGallery(x.gallery);
+    requestAnimationFrame(() => { pinnedW = 0; pinGallery(); });
+  };
+
   /* ---------- Homepage shop grid ---------- */
   const renderShopGrid = () => {
     const grid = $("shopGrid");
@@ -567,12 +733,12 @@
       </article>`;
     });
     const extraCards = grid.dataset.scope === "all" ? Object.entries(EXTRAS).map(([id, x]) => `<article class="shop-card" data-group="${x.group}">
-        <div class="shop-media">
+        <a class="shop-media" href="item.html?p=${id}">
           <img class="on-model" src="${x.img}" width="700" height="933" loading="lazy" alt="${esc(x.name)}">
           ${x.soldOut ? `<span class="shop-tag">Sold out</span>` : ""}
-        </div>
+        </a>
         <div class="shop-body">
-          <h3>${esc(x.name)}</h3>
+          <a href="item.html?p=${id}"><h3>${esc(x.name)}</h3></a>
           <p>${money(x.price)}</p>
           ${x.soldOut
             ? `<form class="notify" novalidate><button class="btn ghost notify-open" type="button">Notify me</button><div class="notify-row" hidden><label class="sr-only" for="n-${id}">Email for restock alert</label><input id="n-${id}" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="254"><button class="btn" type="submit">Notify me</button></div><p class="form-msg" role="status" aria-live="polite"></p></form>`
@@ -584,18 +750,7 @@
     grid.innerHTML = capCards.concat(extraCards).join("");
     grid.querySelectorAll("i[data-hex]").forEach(el => { el.style.background = el.dataset.hex; });
 
-    grid.querySelectorAll(".notify").forEach(f => {
-      const row = f.querySelector(".notify-row"), input = f.querySelector("input"), msg = f.querySelector(".form-msg");
-      f.querySelector(".notify-open").addEventListener("click", (e) => { e.currentTarget.hidden = true; row.hidden = false; input.focus(); });
-      f.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const v = input.value.trim();
-        if (!validEmail(v)) { input.setAttribute("aria-invalid", "true"); msg.className = "form-msg err"; msg.textContent = "Check the email for a typo, like a missing dot or @."; input.focus(); return; }
-        row.hidden = true;
-        msg.className = "form-msg ok";
-        msg.textContent = "Done. You'll get one email when it's back.";
-      });
-    });
+    bindNotify(grid);
 
     const chips = document.querySelectorAll(".chip");
     const applyFilter = (f) => {
@@ -803,7 +958,7 @@
     addEventListener("scroll", () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => { if (IS_PDP) driveGallery(); ticking = false; });
+      requestAnimationFrame(() => { if (HAS_GALLERY) driveGallery(); ticking = false; });
     }, { passive: true });
     onScroll();
 
@@ -827,7 +982,7 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
     matchMedia("(min-width: 861px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
 
-    if (IS_PDP) {
+    if (HAS_GALLERY) {
     $("gallery").addEventListener("scroll", () => requestAnimationFrame(updateCount), { passive: true });
     $("gPrev").addEventListener("click", () => stepGallery(-1));
     $("gNext").addEventListener("click", () => stepGallery(1));
@@ -840,7 +995,7 @@
 
     if ("IntersectionObserver" in window) {
       // Bar slides up once the main Add to bag button leaves the screen, and hides while it is visible.
-      if (IS_PDP) {
+      if (HAS_GALLERY && !(ITEM_KEY && EXTRAS[ITEM_KEY].soldOut)) {
         const sticky = $("stickyBuy");
         new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting)).observe($("addBtn"));
       }
@@ -872,6 +1027,7 @@
     add(`${sel.dataset.sizeAdd}:${sel.value}`, null);
     sel.value = "";
   });
+  if (ITEM_KEY) renderItem();
   if (IS_PDP) {
     renderCreatorCard();
     bindSwatches();

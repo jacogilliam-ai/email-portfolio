@@ -769,3 +769,21 @@ p, .lede { text-wrap: pretty; }
 .help-list h2 { margin: 0 0 10px; font-size: clamp(20px, 2vw, 26px); }
 .help-list p { margin: 0 0 16px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 .help-list .btn { width: auto; display: inline-flex; padding: 0 26px; }
+
+/* Item pages: size buttons + sold-out notify */
+.sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.size { min-height: 48px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.size:hover { border-color: var(--ink); }
+.size:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.size[aria-checked="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.size-msg { margin: 0 0 14px; font-size: 14px; color: var(--warn); }
+.size-msg:empty { display: none; }
+#itemOptions { margin-bottom: 18px; }
+#itemStock.sold { color: var(--warn); }
+.notify.open { margin: 0 0 8px; }
+.notify-lede { margin: 0 0 10px; font-size: 15px; color: var(--ink-2); }
+.notify.open .notify-row { grid-template-columns: minmax(0, 1fr) auto; }
+.notify.open .notify-row .btn { width: auto; min-height: 54px; padding: 0 26px; }
+.notify.open input { min-height: 54px; }
+@media (max-width: 420px) { .notify.open .notify-row { grid-template-columns: minmax(0, 1fr); } .notify.open .notify-row .btn { width: 100%; } }
+.pair-card > a { display: block; }
