@@ -3,24 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jacob Gilliam · Stores, email and SMS</title>
+<title>Jacob Gilliam · Websites and email marketing</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="I build ecommerce stores and the email and SMS programs that sell from them. Klaviyo certified, based in Cincinnati.">
+<meta name="description" content="I build websites for online brands, plus the signup forms and automatic emails and texts that bring customers back. Klaviyo certified, based in Cincinnati.">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jacob Gilliam · Stores, email and SMS">
-<meta property="og:description" content="I build the store, and the emails that sell from it.">
+<meta property="og:title" content="Jacob Gilliam · Websites and email marketing">
+<meta property="og:description" content="I help online brands turn visitors into repeat customers.">
 <meta property="og:image" content="https://jacobgilliam.co/share.jpg">
 <meta property="og:url" content="https://jacobgilliam.co/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
 <style>
   :root { --ink: #121211; --ink-2: #1d1c1a; --paper: #f6f4ef; --mut: #6f6a62; --mut-d: #a9a49a; --line: #dfdbd2; --line-d: #2e2d2a;
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color-scheme: light; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -37,7 +34,7 @@
   .dark { background: var(--ink); color: var(--paper); }
   .top { position: sticky; top: 0; z-index: 20; background: rgba(18,18,17,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-d); }
   .top .w { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
-  .name { font: 500 20px/1 var(--serif); text-decoration: none; letter-spacing: -.01em; }
+  .name { font: 700 18px/1 var(--serif); text-decoration: none; letter-spacing: -.01em; }
   .top nav { display: flex; gap: 4px; }
   .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 14px; color: #d6d2c9; text-decoration: none; }
   .top nav a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 5px; }
@@ -45,7 +42,7 @@
   .top nav .cta:hover { background: var(--paper); color: var(--ink); text-decoration: none; }
   .hero { padding: clamp(64px, 10vw, 128px) 0 clamp(56px, 8vw, 96px); }
   .eyebrow { margin: 0 0 22px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--mut-d); }
-  h1 { margin: 0; max-width: 15ch; font: 400 clamp(44px, 7.4vw, 96px)/1.02 var(--serif); letter-spacing: -.035em; }
+  h1 { margin: 0; max-width: 15ch; font: 700 clamp(40px, 6.2vw, 80px)/1.04 var(--serif); letter-spacing: -.035em; }
   h1 em { font-style: normal; color: var(--mut-d); }
   .sub { margin: 28px 0 0; max-width: 52ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: #cfcac0; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
@@ -66,14 +63,16 @@
   .info { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 72px); margin-top: 32px; }
   .head { display: flex; gap: 18px; align-items: baseline; }
   .head .no { font-size: 13px; letter-spacing: .16em; color: var(--mut-d); }
-  .head h3 { margin: 0; font: 400 clamp(36px, 4.6vw, 60px)/1 var(--serif); letter-spacing: -.03em; }
+  .head h3 { margin: 0; font: 700 clamp(32px, 4vw, 52px)/1.02 var(--serif); letter-spacing: -.03em; }
   .head h3 a { text-decoration: none; }
   .head h3 a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .role { margin: 12px 0 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut-d); }
-  .what { margin: 0; max-width: 58ch; color: #e4e0d7; font-size: 18px; line-height: 1.6; }
+  .what { margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px 20px; max-width: 64ch; }
+  .what dt { padding-top: 3px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--mut-d); }
+  .what dd { margin: 0; color: #e4e0d7; font-size: 18px; line-height: 1.55; }
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-d); }
   .facts li { padding: 18px 18px 0 0; }
-  .facts b { display: block; font: 400 clamp(26px, 3vw, 36px)/1.1 var(--serif); letter-spacing: -.02em; }
+  .facts b { display: block; font: 700 clamp(24px, 2.6vw, 32px)/1.1 var(--serif); letter-spacing: -.02em; }
   .facts span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--mut-d); }
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 30px; }
   .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 6px; }
@@ -81,15 +80,15 @@
   /* services, light */
   .light { background: var(--paper); color: var(--ink); }
   .sect { padding: clamp(72px, 10vw, 128px) 0; }
-  .sect h2 { margin: 0 0 12px; font: 400 clamp(34px, 4.6vw, 56px)/1.05 var(--serif); letter-spacing: -.03em; max-width: 18ch; }
+  .sect h2 { margin: 0 0 12px; font: 700 clamp(32px, 4.2vw, 52px)/1.05 var(--serif); letter-spacing: -.03em; max-width: 18ch; }
   .sect .lede { margin: 0; max-width: 54ch; color: var(--mut); font-size: 18px; }
   .services { margin: 48px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .services li { display: grid; grid-template-columns: 64px minmax(0, 4fr) minmax(0, 7fr); gap: 8px 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--line); }
   .services .no { font-size: 13px; letter-spacing: .16em; color: var(--mut); }
-  .services h3 { margin: 0; font: 400 clamp(24px, 2.6vw, 32px)/1.15 var(--serif); letter-spacing: -.02em; }
+  .services h3 { margin: 0; font: 600 clamp(20px, 2.2vw, 26px)/1.2 var(--serif); letter-spacing: -.02em; }
   .services p { margin: 0; max-width: 56ch; color: #3d3a35; }
   .hiring { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-top: 56px; padding: 32px; background: #ebe8e1; }
-  .hiring h3 { margin: 0 0 6px; font: 400 26px/1.2 var(--serif); }
+  .hiring h3 { margin: 0 0 6px; font: 600 22px/1.25 var(--serif); }
   .hiring p { margin: 0; color: var(--mut); max-width: 52ch; }
   .hiring .row { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn-ink { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: var(--ink); color: var(--paper); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; border: 1.5px solid var(--ink); }
@@ -99,8 +98,8 @@
 
   /* contact */
   .contact { padding: clamp(80px, 11vw, 140px) 0 clamp(56px, 8vw, 96px); }
-  .contact h2 { margin: 0; font: 400 clamp(40px, 6.4vw, 84px)/1.02 var(--serif); letter-spacing: -.035em; max-width: 14ch; }
-  .mail { display: inline-block; margin-top: 32px; font: 400 clamp(22px, 3.4vw, 40px)/1.2 var(--serif); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+  .contact h2 { margin: 0; font: 700 clamp(36px, 5.6vw, 72px)/1.04 var(--serif); letter-spacing: -.035em; max-width: 14ch; }
+  .mail { display: inline-block; margin-top: 32px; font: 500 clamp(20px, 3vw, 34px)/1.2 var(--serif); text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
   .mail:hover { text-decoration-thickness: 2px; }
   .contact .note { margin: 18px 0 0; color: var(--mut-d); }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 28px 0 40px; border-top: 1px solid var(--line-d); font-size: 14px; color: var(--mut-d); }
@@ -119,6 +118,8 @@
     .visual { margin: 0 -16px; }
     .visual img { aspect-ratio: 4 / 3; }
     .facts { grid-template-columns: minmax(0, 1fr); }
+    .what { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .what dd { margin-bottom: 12px; }
     .facts li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line-d); }
     .facts span { margin-top: 0; }
     .actions .btn, .actions .ghost, .links .btn { width: 100%; }
@@ -142,10 +143,10 @@
 <main>
 <section class="dark hero">
   <div class="w">
-    <p class="eyebrow">Stores, email and SMS · Cincinnati</p>
-    <h1>I build the store, <em>and the emails that sell from it.</em></h1>
-    <p class="sub">Product pages, signup popups, and the email and text flows behind them, for DTC brands that want every visit to count.</p>
-    <div class="actions"><a class="btn" href="#work">See the work</a><a class="ghost" href="mailto:jacogilliam@gmail.com">Email me</a></div>
+    <p class="eyebrow">Websites and email marketing · Cincinnati, OH</p>
+    <h1>I help online brands turn visitors into <em>repeat customers.</em></h1>
+    <p class="sub">I build the website people shop on, the signup forms that collect their email and phone number, and the automatic emails and texts that bring them back to buy again.</p>
+    <div class="actions"><a class="btn" href="#work">See my work</a><a class="ghost" href="mailto:jacogilliam@gmail.com">Email me</a></div>
     <ul class="creds" aria-label="Certifications"><li>Klaviyo Practitioner</li><li>Klaviyo Strategist</li><li>Klaviyo Deliverability</li></ul>
   </div>
 </section>
@@ -160,8 +161,8 @@
         <div><h3><a href="../ruak/">Ruak</a></h3><p class="role">Concept · Nashville streetwear · 2026</p></div>
       </div>
       <div class="body">
-        <p class="what">A concept store for a Nashville streetwear brand, built on their photographer&#x27;s shoots. Real product pages in place of pop-up product windows, a storytelling page for their films, gamified signup popups, and the email and text program behind it.</p>
-        <ul class="facts"><li><b>12</b><span>emails, from welcome to abandoned bag to post-purchase</span></li><li><b>3</b><span>signup popups that ask for email first, then phone</span></li><li><b>5</b><span>colors on one product page, each with its own photos</span></li></ul>
+        <dl class="what"><dt>The brand</dt><dd>A Nashville clothing brand known for reversible merino beanies.</dd><dt>What I built</dt><dd>A full concept website using their photographer&#x27;s photos: real product pages, a page for their short films, signup popups, and the 12 emails and 4 text messages that would go out to customers.</dd></dl>
+        <ul class="facts"><li><b>12</b><span>automatic emails, from welcome to abandoned cart</span></li><li><b>3</b><span>signup popup styles, including a scratch card</span></li><li><b>5</b><span>colors on one product page, each with its own photos</span></li></ul>
         <div class="links"><a class="btn" href="../ruak/">Open the store</a><a class="more" href="../ruak/emails/">See the emails</a></div>
       </div>
     </div>
@@ -174,8 +175,8 @@
         <div><h3><a href="../aurean/">Aurean</a></h3><p class="role">Founder · DTC jewelry · 2026</p></div>
       </div>
       <div class="body">
-        <p class="what">A sterling silver cover for the Oura Ring that I designed, launched and marketed myself, from the product to the Shopify store to every email.</p>
-        <ul class="facts"><li><b>375</b><span>subscribers at peak, with no ad spend</span></li><li><b>45.4%</b><span>average open rate across 17 campaigns</span></li><li><b>10</b><span>Klaviyo flows architected</span></li></ul>
+        <dl class="what"><dt>The brand</dt><dd>My own jewelry brand: a sterling silver cover that makes an Oura Ring look like jewelry.</dd><dt>What I built</dt><dd>The product, the online store, and every email, from the first signup to launch day.</dd></dl>
+        <ul class="facts"><li><b>375</b><span>email subscribers, with no money spent on ads</span></li><li><b>45.4%</b><span>of people opened each email on average, across 17 sends</span></li><li><b>10</b><span>automatic email sequences planned and built</span></li></ul>
         <div class="links"><a class="btn" href="../aurean/">Read the case study</a></div>
       </div>
     </div>
@@ -188,8 +189,8 @@
         <div><h3><a href="https://myreturners.com" target="_blank" rel="noopener">myReturners</a></h3><p class="role">Co-founder · Loyalty for coffee shops · Live</p></div>
       </div>
       <div class="body">
-        <p class="what">Loyalty and retention for independent coffee shops. Customers carry a stamp card on their phone, and every shop gets emails and texts sent in its own name, all run from one system.</p>
-        <ul class="facts"><li><b>Own domain</b><span>every shop sends from its own authenticated domain</span></li><li><b>1 a month</b><span>campaign the owner approves; the rest runs itself</span></li><li><b>Live</b><span>in production since August 2026</span></li></ul>
+        <dl class="what"><dt>The brand</dt><dd>A company I co-founded that runs loyalty programs for local coffee shops.</dd><dt>What I built</dt><dd>The digital stamp card customers keep on their phone, the system that sends each shop&#x27;s emails and texts in its own name, and the website.</dd></dl>
+        <ul class="facts"><li><b>Live</b><span>in use since August 2026</span></li><li><b>1 email</b><span>a month for the shop owner to approve; the rest runs itself</span></li><li><b>Own name</b><span>every shop&#x27;s emails come from its own address</span></li></ul>
         <div class="links"><a class="btn" href="https://myreturners.com" target="_blank" rel="noopener">Visit myReturners</a></div>
       </div>
     </div>
@@ -198,9 +199,9 @@
 </section>
 <section class="light sect" id="services">
   <div class="w">
-    <h2>What I build for brands</h2>
-    <p class="lede">One person for the store and everything that brings people back to it, so nothing falls between a web designer and an email agency.</p>
-    <ul class="services"><li><span class="no">01</span><h3>Stores</h3><p>Shopify or custom. Product pages that show the product, a bag that nudges the second item, and every link going somewhere.</p></li><li><span class="no">02</span><h3>Email and SMS</h3><p>Welcome, abandoned bag, back in stock, post-purchase and campaigns. Designed, written and coded to land in the inbox.</p></li><li><span class="no">03</span><h3>Signup and capture</h3><p>Popups and forms that ask for email first, then phone, with consent handled and offers that protect your price.</p></li><li><span class="no">04</span><h3>Deliverability</h3><p>Sending domains, SPF, DKIM and DMARC set up so the emails you pay for actually arrive.</p></li></ul>
+    <h2>What I do</h2>
+    <p class="lede">One person for the website and the marketing that brings people back to it, so you're not juggling a web designer and an email agency.</p>
+    <ul class="services"><li><span class="no">01</span><h3>Websites</h3><p>Online stores on Shopify or built from scratch, with product pages that make it easy to buy.</p></li><li><span class="no">02</span><h3>Email and text marketing</h3><p>Welcome emails, abandoned cart reminders, back-in-stock alerts and sales announcements. Written, designed and set up for you.</p></li><li><span class="no">03</span><h3>Signup forms and popups</h3><p>The forms that turn a visitor into a subscriber, collecting their email first and then their phone number.</p></li><li><span class="no">04</span><h3>Email setup</h3><p>The technical setup that keeps your emails out of spam folders and in the inbox.</p></li></ul>
     <div class="hiring">
       <div><h3>Hiring for email or lifecycle?</h3><p>I'm also open to full-time lifecycle, retention and CRM roles. Remote or Cincinnati.</p></div>
       <div class="row"><a class="btn-ink" href="../jacob-gilliam-resume.pdf">Résumé</a><a class="ghost-ink" href="https://linkedin.com/in/jacogilliam" target="_blank" rel="noopener">LinkedIn</a></div>
@@ -210,7 +211,7 @@
 <section class="dark contact" id="contact">
   <div class="w">
     <p class="eyebrow">Contact</p>
-    <h2>Have a store that should be selling more?</h2>
+    <h2>Let's talk about your brand.</h2>
     <a class="mail" href="mailto:jacogilliam@gmail.com">jacogilliam@gmail.com</a>
     <p class="note">Or find me on <a href="https://linkedin.com/in/jacogilliam" target="_blank" rel="noopener">LinkedIn</a>.</p>
   </div>
