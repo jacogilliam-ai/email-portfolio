@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<title>Down to Earth Studios</title>
+<meta name="description" content="UNIFORM 2: clasp polos and pleated raw denim jorts, made in Los Angeles.">
+<meta property="og:title" content="Down to Earth Studios · concept">
+<meta property="og:description" content="UNIFORM 2, made in Los Angeles. A store concept by Jacob Gilliam.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/brand/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css?v=16">
+<link rel="preload" as="image" href="media/hero-poster.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" href="media/hero-m-poster.webp" media="(max-width: 700px)">
+<script src="app.js?v=16" defer></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd" id="hd"></header>
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-h">
+    <picture class="hero-poster">
+      <source media="(max-width: 700px)" srcset="media/hero-m-poster.webp">
+      <img src="media/hero-poster.webp" alt="" width="1600" height="960" fetchpriority="high">
+    </picture>
+    <video autoplay muted playsinline loop preload="auto" aria-hidden="true"><source src="media/hero-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="media/hero.mp4" type="video/mp4"></video>
+    <div class="hero-in">
+      <p class="kicker">New collection · Made in Los Angeles</p>
+      <h1 id="hero-h">UNIFORM 2</h1>
+      <p class="hero-s">Clasp polos and pleated raw denim jorts.</p>
+      <div class="hero-cta">
+        <a class="btn light" href="collection.html?c=uniform-2">Shop the collection</a>
+      </div>
+    </div>
+    <button class="hero-pause" type="button">Pause</button>
+  </section>
+
+  <section class="shop" aria-labelledby="u-h">
+    <div class="sec-top"><h2 id="u-h">New in</h2><a class="btn ghost sm" href="collection.html?c=uniform-2">Shop UNIFORM 2</a></div>
+    <ul class="grid" data-grid="uniform-2"></ul>
+  </section>
+
+  <section class="ban" id="distorted" aria-labelledby="d-h">
+    <img src="img/ig/distorted.webp" alt="Model on a subway platform in the wavy pleated raw denim jacket and pants" width="1400" height="1809" loading="lazy" decoding="async">
+    <img src="img/ig/distorted-c.webp" alt="Model on a city street in the full ‘Distorted’ denim set" width="1400" height="1809" loading="lazy" decoding="async">
+    <div class="ban-t">
+      <p class="kicker">As worn by Khalid</p>
+      <h2 id="d-h">‘Distorted’</h2>
+      <p>Wavy pleated raw denim, cut and sewn in Los Angeles.</p>
+      <a class="btn light" href="collection.html?c=distorted">Shop the denim</a>
+    </div>
+  </section>
+
+  <section class="shop" aria-labelledby="r-h">
+    <div class="sec-top"><h2 id="r-h">The denim</h2><a class="btn ghost sm" href="shop.html">Shop all</a></div>
+    <ul class="grid three" data-grid="wavy-pleated-raw-denim-jacket,wavy-pleated-raw-denim-pants,spirit-denim"></ul>
+  </section>
+
+  <a class="kh" href="khalid.html">
+    <img src="img/ig/k2.webp" alt="" width="1080" height="1440" loading="lazy" decoding="async">
+    <img src="img/ig/k1.webp" alt="" width="1400" height="1867" loading="lazy" decoding="async">
+    <img src="img/ig/k3.webp" alt="" width="1400" height="1867" loading="lazy" decoding="async">
+    <span class="kh-t"><span class="kicker">Worn by Khalid</span><b>Get the ‘Distorted’ look</b><span class="btn light">Shop the look</span></span>
+  </a>
+
+</main>
+<footer class="ft" id="ft"></footer>
+
+
+</body>
+</html>
