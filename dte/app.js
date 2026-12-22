@@ -385,7 +385,7 @@
     pop.className = 'pop'; pop.hidden = true;
     pop.innerHTML = `<div class="pop-scrim" data-pclose></div>
       <div class="pop-in" role="dialog" aria-modal="true" aria-labelledby="pop-h" tabindex="-1">
-        <img class="pop-img" src="img/ig/u2-wall2.webp" alt="" width="1400" height="1811" loading="lazy">
+        <img class="pop-img" src="img/ig/u2-car.webp" alt="Two models in the clasp polos and pleated jorts beside a red convertible" width="1400" height="1811" loading="lazy">
         <div class="pop-body">
           <button type="button" class="x" data-pclose aria-label="Close">${ICON_X}</button>
           <div class="pg" data-step="pick">
