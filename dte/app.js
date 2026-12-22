@@ -593,7 +593,7 @@
     const look = $('#col-look');
     if (c.look.length) {
       look.innerHTML = `<div class="sec-top"><h2>The lookbook</h2></div>${galleryHTML(`${c.name} lookbook`, [...c.look, ...c.panels.filter(x => !x.v && x.startsWith('img/ig/')).map(x => x.slice(7, -5))].map(x => `<li class="gal-s"><img src="img/ig/${x}.webp" alt="" width="1400" height="1750" loading="lazy" decoding="async"></li>`), '').replace('class="gal"', 'class="gal strip"')}
-        ${c.worn ? `<a class="kh" href="khalid.html"><img src="img/ig/k2.webp" alt="" width="1080" height="1440" loading="lazy"><img src="img/ig/k1.webp" alt="" width="1400" height="1867" loading="lazy"><img src="img/ig/k3.webp" alt="" width="1400" height="1867" loading="lazy"><span class="kh-t"><span class="kicker">Worn by Khalid</span><b>Get the ‘Distorted’ look</b><span class="btn light">Shop the look</span></span></a>` : ''}`;
+        ${c.worn ? `<a class="kh" href="khalid.html"><img src="img/ig/k1.webp" alt="" width="1400" height="1867" loading="lazy"><img src="img/ig/k2.webp" alt="" width="1080" height="1440" loading="lazy"><img src="img/ig/k3.webp" alt="" width="1400" height="1867" loading="lazy"><span class="kh-t"><span class="kicker">Worn by Khalid</span><b>Get the ‘Distorted’ look</b><span class="btn light">Shop the look</span></span></a>` : ''}`;
       gallery($('.gal', look), $$('.gal-s', look).length);
     } else look.remove();
     $$('.cnav a').forEach(a => { if (a.getAttribute('href') === (k === 'all' ? 'shop.html' : curl(k))) a.setAttribute('aria-current', 'page'); });
