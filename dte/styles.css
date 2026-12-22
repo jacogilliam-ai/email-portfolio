@@ -286,7 +286,7 @@ body.has-sticky .concept { padding-bottom: 96px; }
 .pop.on .pop-scrim { opacity: 1; }
 .pop.on .pop-in { transform: none; opacity: 1; }
 .pop-img { width: 100%; height: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 30% 50%; }
-.pop-body { align-self: center; padding: 48px 36px 32px; }
+.pop-body { align-self: stretch; padding: 56px 36px 32px; }
 .pop-body > .pg { position: relative; z-index: 1; }
 .pop-body .x { position: absolute; z-index: 2; top: 8px; right: 8px; }
 .pop-body h2 { margin-top: 10px; font-size: clamp(28px, 3vw, 40px); line-height: 1; }
