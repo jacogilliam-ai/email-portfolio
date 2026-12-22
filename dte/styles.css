@@ -519,13 +519,14 @@ body.has-sticky .concept { padding-bottom: 96px; }
   .qa-p .chips button { min-height: 40px; font-size: 12px; }
   .pop-in { display: flex; flex-direction: column; justify-content: flex-end; height: min(600px, 94vh); height: min(600px, 94svh); max-height: none; overflow: hidden; background: #1b1a18; }
   .pop-img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 32% 12%; }
-  .pop-in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 0, rgba(0,0,0,.2) 28%, rgba(0,0,0,.82) 52%, rgba(0,0,0,.9) 100%); pointer-events: none; }
-  .pop-body { position: relative; z-index: 1; align-self: stretch; padding: 24px var(--pad) calc(20px + env(safe-area-inset-bottom)); color: var(--white); }
+  .pop-in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 0, rgba(0,0,0,.15) 18%, rgba(0,0,0,.78) 40%, rgba(0,0,0,.9) 100%); pointer-events: none; }
+  .pop-body { position: relative; z-index: 1; flex: 0 0 auto; align-self: stretch; height: 410px; padding: 24px var(--pad) calc(20px + env(safe-area-inset-bottom)); color: var(--white); }
   .pop-body .x { top: -40px; color: var(--white); background: rgba(0,0,0,.35); border-radius: 50%; }
   .pop-s { color: rgba(255,255,255,.85); }
   .pop-no { color: rgba(255,255,255,.75); }
   .pg-fine { color: rgba(255,255,255,.6); }
-  .pf input { border-color: var(--white); }
+  .pf input { border-color: var(--white); color: var(--ink); }
+  .pf input::placeholder { color: var(--muted); }
   .pf button, .pg-go { background: var(--white); color: var(--ink); border-color: var(--white); }
   .pf button:hover, .pg-go:hover { background: var(--paper); color: var(--ink); }
   .pf-msg { color: #ff9c8f; }
@@ -572,6 +573,8 @@ body.has-sticky .concept { padding-bottom: 96px; }
 }
 @media (max-width: 360px), (max-height: 600px) and (max-width: 760px) {
   .pay { display: none; }
+  .pop-body { height: 440px; padding-top: 18px; }
+  .pg-fine { font-size: 10px; }
   .pop-body h2 { font-size: 24px; }
   .gal { height: 40vh; height: 40svh; }
 }
