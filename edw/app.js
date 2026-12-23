@@ -345,8 +345,28 @@
       pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on'));
       document.documentElement.classList.add('lock'); $('.pop-in', pop).focus(); popClose = close;
     };
-    const check = () => { if (scrollY > (document.documentElement.scrollHeight - innerHeight) * 0.3) show(); };
-    if (!seen) { addEventListener('scroll', check, { passive: true }); setTimeout(show, 7000); }
+    /* Timing follows the page. Warm visitors head straight for the buy button, so nothing interrupts the
+       hero or the buy section, and anyone with the cup in their bag never sees it. Live: it opens once
+       someone has read past the buy section without adding the cup (the reels), when they move to leave
+       (desktop), or after 45 seconds of reading past the hero. Before the drop the list is the goal, so it
+       opens when they reach the buy section, or after 25 seconds past the hero. Never in the first 8 seconds. */
+    const check = () => {};
+    if (!seen) {
+      const t0 = Date.now();
+      const pastHero = () => { const h = $('.hero'); return !h || h.getBoundingClientRect().bottom < innerHeight * 0.4; };
+      const fire = () => { if (!shown && !qty && Date.now() - t0 > 8000) show(); };
+      const spot = $(live ? '.feed' : '#buy');
+      if (spot) new IntersectionObserver(([en]) => { if (en.isIntersecting) fire(); }, { threshold: 0.25 }).observe(spot);
+      const dwell = live ? 45000 : 25000;
+      const inView = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.75 && r.bottom > 0; };
+      const tick = setInterval(() => {
+        if (shown) return clearInterval(tick);
+        if ((spot && inView(spot)) || (Date.now() - t0 > dwell && (pastHero() || !spot))) fire();
+      }, 2000);
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0 && pastHero()) fire(); });
+      }
+    }
     showPop = () => { preEmail = ''; show(true); };
     startGame = em => {
       if (getReward()) { syncList(); return; }
