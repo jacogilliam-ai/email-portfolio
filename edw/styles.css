@@ -581,3 +581,23 @@ body.has-sticky .demo { bottom: 88px; }
   .info .lede { display: none; }
   .info-h { margin-top: 6px; }
 }
+
+/* intro: a ball pitched in, seams stitched on, then the curtain lifts */
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background-color: var(--cream); background-image: repeating-linear-gradient(90deg, transparent 0 31px, rgba(29,36,66,.08) 31px 32px); animation: intro-lift .65s cubic-bezier(.7, 0, .25, 1) 1.55s forwards; cursor: pointer; }
+html[data-intro="skip"] .intro { display: none; }
+.intro.out { animation: intro-lift .4s cubic-bezier(.7, 0, .25, 1) forwards; }
+.intro-in { display: grid; justify-items: center; gap: 22px; }
+.intro-ball { width: min(38vw, 200px); height: auto; overflow: visible; animation: intro-pitch .75s cubic-bezier(.2, .8, .2, 1) both; }
+.ib-ball { fill: #fbf8f1; stroke: var(--navy); stroke-width: 4; }
+.ib-seam { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 100; stroke-dashoffset: 100; animation: intro-draw .5s ease-out .55s forwards; }
+.ib-stitch { fill: none; stroke: var(--red); stroke-width: 9; stroke-dasharray: 2 9; opacity: 0; animation: intro-in .25s ease-out 1s forwards; }
+.intro-script { width: min(56vw, 260px); height: auto; opacity: 0; transform: translateY(10px); animation: intro-rise .45s ease-out .9s forwards; }
+@keyframes intro-pitch { from { opacity: 0; transform: translateX(-38vw) scale(.45) rotate(-300deg); } to { opacity: 1; transform: none; } }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-in { to { opacity: 1; } }
+@keyframes intro-rise { to { opacity: 1; transform: none; } }
+@keyframes intro-lift { to { transform: translateY(-100%); visibility: hidden; } }
+html:not([data-intro="skip"]) .hero-cup { animation: hero-settle .8s cubic-bezier(.2, .8, .2, 1) 1.75s both; }
+html:not([data-intro="skip"]) .hero-t { animation: hero-settle .7s ease-out 1.85s both; }
+@keyframes hero-settle { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }

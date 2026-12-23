@@ -423,6 +423,13 @@
     $$('[data-notify]').forEach(b => b.addEventListener('click', () => showPop()));
   }
 
+  const intro = $('.intro');
+  if (intro) {
+    const end = () => intro.remove();
+    intro.addEventListener('animationend', e => { if (e.target === intro) end(); });
+    intro.addEventListener('click', () => intro.classList.add('out'));
+  }
+
   /* ---------- product page ---------- */
   const gallery = (root, n) => {
     const track = $('.gal-track', root), num = $('.gal-cap span', root), prev = $('.gal-arr.prev', root), next = $('.gal-arr.next', root);
