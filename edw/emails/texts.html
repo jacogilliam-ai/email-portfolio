@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/brand/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<title>Eight Day Week texts (concept)</title>
+<meta property="og:title" content="Eight Day Week · Text messages">
+<meta property="og:image" content="https://jacobgilliam.co/edw/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; base-uri 'none'">
+<style>
+  :root { --ink: #151a2e; --paper: #f4efe4; --muted: #9aa0b8; --line: #2e3656; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; }
+  .topbar { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px clamp(16px, 4vw, 40px); background: rgba(21,26,46,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .topbar .back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #2a2f45; color: var(--paper); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .topbar .back span { font-size: 20px; line-height: 1; }
+  .topbar .back:hover { border-color: var(--paper); }
+  .tabs { display: flex; padding: 4px; background: #232a47; }
+  .tabs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 22px; color: #e2ddcf; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .tabs a:hover { color: var(--paper); }
+  .tabs a[aria-current="page"] { background: var(--paper); color: var(--ink); }
+  .brand { justify-self: end; display: inline-flex; min-height: 44px; align-items: center; }
+  .brand img { width: 110px; height: auto; display: block; }
+  @media (max-width: 640px) { .topbar { grid-template-columns: auto 1fr; } .brand { display: none; } .tabs { justify-self: end; } .tabs a { padding: 0 14px; } .topbar .back { padding: 0 12px; font-size: 13px; } }
+  a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+  main { padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px) 80px; }
+  h1 { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-variation-settings: "wdth" 78; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; margin: 0 0 12px; }
+  .lede { color: #e2ddcf; font-size: 17px; line-height: 1.6; max-width: 640px; margin: 0 0 40px; }
+  footer { padding: 0 clamp(16px, 4vw, 56px) 40px; color: #6b6658; font-size: 13px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px 32px; }
+  .phone-mock { margin: 0; }
+  .phone-mock figcaption { margin-bottom: 14px; }
+  .phone-mock figcaption b { display: block; font-size: 18px; font-weight: 600; }
+  .phone-mock figcaption span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .screen { min-height: 560px; padding: 18px 16px 24px; border: 8px solid #2c2b28; border-radius: 36px; background: #fff; color: #111; display: flex; flex-direction: column; gap: 8px; }
+  .sender { display: grid; justify-items: center; gap: 2px; padding: 6px 0 16px; border-bottom: 1px solid #eee; margin-bottom: 8px; }
+  .sender i { width: 48px; height: 48px; border-radius: 50%; background: #1d2442 url(img/edw.png) center / 34px auto no-repeat; }
+  .sender b { font-size: 14px; }
+  .sender small { font-size: 11px; color: #888; }
+  .bubble { align-self: flex-start; max-width: 85%; margin: 0; padding: 10px 14px; border-radius: 18px; background: #e9e9eb; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.35; }
+  .mms { align-self: flex-start; width: 72%; border-radius: 18px; display: block; }
+  .notes { max-width: 720px; margin: 48px 0 0; padding: 0; list-style: none; color: #aab0c8; font-size: 15px; line-height: 1.55; }
+  .notes li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .notes b { color: var(--paper); font-weight: 600; }
+  .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .step { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--paper); color: var(--paper); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .step:hover { background: var(--paper); color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../index.html"><span aria-hidden="true">&lsaquo;</span> Back to the site</a>
+  <nav class="tabs" aria-label="Concept pages"><a href="index.html">Emails</a><a href="texts.html" aria-current="page">Texts</a></nav>
+  <a class="brand" href="../index.html" aria-label="Eight Day Week concept site"><img src="img/script-w.png" width="110" height="26" alt=""></a>
+</header>
+<main>
+  <h1>Texts</h1>
+  <p class="lede">What the popup's phone sign-ups receive. Texts get read within minutes, so they carry the moments where timing matters: the drop going live and a bag left behind.</p>
+  <div class="phones">
+<figure class="phone-mock"><figcaption><b>Welcome</b><span>Right after sign-up</span></figcaption>
+  <div class="screen"><div class="sender"><i></i><b>Eight Day Week</b><small>Text message</small></div><p class="bubble">Eight Day Week: You&#x27;re on the list for Drop 01. We&#x27;ll text you before it opens to everyone. Reply STOP to opt out.</p></div></figure>
+<figure class="phone-mock"><figcaption><b>Drop 01 is live</b><span>Before the public drop</span></figcaption>
+  <div class="screen"><div class="sender"><i></i><b>Eight Day Week</b><small>Text message</small></div><img src="img/drop-flip.jpg" alt="" class="mms"><p class="bubble">Eight Day Week: Drop 01 is open for text subscribers first. The Cap Cup, $99 AUD, your code applied: eightdayw.com/d/01</p></div></figure>
+<figure class="phone-mock"><figcaption><b>Abandoned bag</b><span>1 hour after leaving</span></figcaption>
+  <div class="screen"><div class="sender"><i></i><b>Eight Day Week</b><small>Text message</small></div><p class="bubble">Eight Day Week: Your Cap Cup is still in your bag. Pick up where you left off: eightdayw.com/b/bag  Reply STOP to opt out.</p></div></figure>
+  </div>
+  <ul class="notes">
+    <li><b>Few and timed.</b> Three triggers, no daily blasts. Every text answers something they asked for.</li>
+    <li><b>Early access is the reason to subscribe.</b> The popup promises a text before the drop opens to everyone, and the drop text keeps that promise.</li>
+    <li><b>Compliant from the first message.</b> Brand name up front, opt-out in every text, and texts only go to people who gave their number for drop alerts (Australia's Spam Act needs consent and an opt-out).</li>
+  </ul>
+  <div class="pager"><a class="step" href="index.html">&lsaquo; Back to the emails</a><a class="step" href="../index.html">Back to the site &rsaquo;</a></div>
+</main>
+<footer>Concept by Jacob Gilliam. Not sent by Eight Day Week. Photos and video from @eight_dayweek and @thebaldbarista_.</footer>
+</body>
+</html>
