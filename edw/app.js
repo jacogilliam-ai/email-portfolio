@@ -429,7 +429,7 @@
       const now = Date.now();
       if (now >= CLOSES) { box.innerHTML = '<p class="tk-open">Closed. Next up: the official launch</p>'; return; }
       const open = now >= OPENS, left = (open ? CLOSES : OPENS) - now;
-      $('[data-lab]', box).textContent = open ? 'Closes in' : 'Opens in';
+      $('[data-lab]', box).textContent = open ? 'Early access closes in' : 'Early access opens in';
       const two = n => String(n).padStart(2, '0');
       $('[data-d]', box).textContent = Math.floor(left / 864e5);
       $('[data-h]', box).textContent = two(Math.floor(left / 36e5) % 24);

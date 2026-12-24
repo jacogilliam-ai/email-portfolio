@@ -640,3 +640,12 @@ html:not([data-intro="skip"]) .hero-t { animation: hero-settle .7s ease-out 1.85
 .sbar { position: relative; height: 3px; margin: 16px auto 0; max-width: 220px; background: rgba(29,36,66,.14); overflow: hidden; }
 .sbar[hidden] { display: none; }
 .sbar i { position: absolute; inset: 0 auto 0 0; background: var(--navy); transition: transform .1s linear; }
+
+/* hero, pre-launch: clock and button as one block */
+.hero-t .clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 380px; margin-top: 30px; }
+.hero-t .clock .clock-lab { grid-column: 1 / -1; justify-self: start; padding: 0 0 4px; }
+.hero-t .clock p:not(.clock-lab) { min-width: 0; padding: 10px 4px 8px; }
+.hero-t .clock b { font-size: 28px; }
+.hero-buy.pre-only { margin-top: 10px; max-width: 380px; }
+.hero-buy.pre-only .btn { width: 100%; }
+@media (max-width: 900px) { .hero-t .clock, .hero-buy.pre-only { max-width: none; } .hero-t .clock { margin-top: 20px; } .hero-t .clock b { font-size: 22px; } }
