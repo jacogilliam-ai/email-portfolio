@@ -28,7 +28,7 @@
   const put = (s, k, v) => { try { s.setItem(k, v); } catch (e) { /* private mode */ } };
   const drop = (s, k) => { try { s.removeItem(k); } catch (e) { /* ignore */ } };
   const getReward = () => { const k = get(localStorage, K.reward); return PRIZES[k] ? k : null; };
-  const mode = get(localStorage, K.mode) === 'pre' ? 'pre' : 'live';
+  const mode = get(localStorage, K.mode) === 'live' ? 'live' : 'pre';
   document.documentElement.dataset.mode = mode;
   const live = mode === 'live';
 
@@ -178,7 +178,7 @@
       </li>` : `<li class="empty"><p>Your bag is empty. Start with Drop 01.</p>
         <div class="line rec"><a href="index.html"><img src="${img(1, 1)}" alt="" width="640" height="853"></a>
           <div><a class="line-n" href="index.html">${CUP.name}</a><span class="line-s">Handmade, hand-painted · 190ml</span><b class="rec-p">${money(CUP.price)} AUD</b></div></div>
-        ${live ? '<button type="button" class="btn rec-add" data-rec>Add to bag</button>' : '<button type="button" class="btn rec-add" data-notify-bag>Notify me for Drop 01</button>'}</li>`;
+        ${live ? '<button type="button" class="btn rec-add" data-rec>Add to bag</button>' : '<button type="button" class="btn rec-add" data-notify-bag>Get early access</button>'}</li>`;
     $('.bag-sub b', bag).textContent = money(t);
     $('.bag-foot', bag).hidden = !qty;
     $('.bag-made', bag).textContent = `Handmade and hand-painted. Dispatched from Queensland by ${dispatchBy()}.`;
@@ -297,7 +297,7 @@
           </div>
           <div class="pg" data-step="email" hidden>
             <h2 class="pg-won"></h2>
-            <p class="pop-s">${live ? 'Where should we send your code? You’ll also get first word on the next drop.' : 'Where should we send your code? You’ll hear the moment Drop 01 opens.'}</p>
+            <p class="pop-s">${live ? 'Where should we send your code? You’ll also get first word on the next drop.' : 'Where should we send your code? You’ll hear the moment the Boxing Day pre-launch opens, 26 Dec at 6pm AEST.'}</p>
             <div class="pg-prize" aria-hidden="true"><img src="img/p/cut-1-s.webp" alt="" width="640" height="629"><b class="pg-prize-l"></b></div>
             <form class="pf" data-f="email" novalidate><label class="sr" for="pg-email">Email</label>
               <input id="pg-email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required maxlength="254"><button type="submit">Claim it</button>
@@ -430,6 +430,20 @@
     intro.addEventListener('click', () => intro.classList.add('out'));
   }
 
+  /* Boxing Day pre-launch: 26 Dec, 6pm AEST (Queensland, UTC+10). A real date, so a real countdown. */
+  const OPENS = Date.parse('2026-12-26T18:00:00+10:00');
+  $$('[data-count]').forEach(box => {
+    const tick = () => {
+      const left = OPENS - Date.now();
+      if (left <= 0) { box.innerHTML = '<p class="tk-open">Open now</p>'; return; }
+      $('[data-d]', box).textContent = Math.floor(left / 864e5);
+      $('[data-h]', box).textContent = Math.floor(left / 36e5) % 24;
+      $('[data-m]', box).textContent = Math.floor(left / 6e4) % 60;
+      setTimeout(tick, 30000);
+    };
+    tick();
+  });
+
   /* ---------- product page ---------- */
   const gallery = (root, n) => {
     const track = $('.gal-track', root), num = $('.gal-cap span', root), prev = $('.gal-arr.prev', root), next = $('.gal-arr.next', root);
@@ -447,8 +461,9 @@
   };
   if (page === 'pdp') {
     const SHOTS = [['cut-1', 'Front, the cup upside down as a cap with raised EDW lettering', 1300, 1277], ['cut-2', 'The cup upright, red peak over the rim', 1300, 1079], ['cut-7', 'Side view with the sculpted peak', 1300, 977],
-      ['cut-4', 'From above, red peak and the Eight Day Week script inside the rim', 1100, 1164], ['cut-8', 'Back view', 1200, 1160]];
-    const slides = SHOTS.map(([k, a, w, h], i) => `<li class="gal-s"><img src="img/p/${k}.webp" alt="${a}" width="${w}" height="${h}" ${i ? 'loading="lazy"' : ''} decoding="async"></li>`);
+      ['cut-4', 'From above, red peak and the Eight Day Week script inside the rim', 1100, 1164], ['cut-8', 'Back view', 1200, 1160],
+      ['life-pour', 'Milk poured into the cup for a flat white', 1000, 1250, 1], ['life-shelf', 'The cup on a coffee table book as decor', 1000, 1250, 1]];
+    const slides = SHOTS.map(([k, a, w, h, life], i) => `<li class="gal-s${life ? ' life' : ''}"><img src="img/p/${k}.webp" alt="${a}" width="${w}" height="${h}" ${i ? 'loading="lazy"' : ''} decoding="async"></li>`);
     const thumbs = SHOTS.map(([k], i) => `<li><button type="button" class="gal-t" data-t="${i}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}><img src="img/p/${k}-s.webp" alt="" width="640" height="600" loading="lazy"></button></li>`);
     $('#gal').innerHTML = `<div class="gal" role="region" aria-roledescription="carousel" aria-label="EDW Cap Cup photos">
       <ul class="gal-track" tabindex="0">${slides.join('')}</ul>

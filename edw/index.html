@@ -14,13 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Graduate&family=Libre+Caslon+Text:wght@400;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=40">
+<link rel="stylesheet" href="styles.css?v=42">
 <script src="intro.js?v=1"></script>
-<script src="app.js?v=40" defer></script>
+<script src="app.js?v=42" defer></script>
 </head>
 <body data-page="pdp">
 <div class="intro" aria-hidden="true">
   <div class="intro-in">
+    <i class="intro-trail"></i>
     <svg class="intro-ball" viewBox="0 0 240 240" width="240" height="240">
       <circle cx="120" cy="120" r="100" class="ib-ball"/>
       <path class="ib-seam" pathLength="100" d="M62 38 C102 86 102 154 62 202"/>
@@ -37,11 +38,15 @@
   <section class="hero pin" aria-labelledby="hero-h">
     <div class="hero-in">
       <div class="hero-t">
-        <p class="kicker live-only">Drop 01 · Out now</p><p class="kicker pre-only">Drop 01 · Coming soon</p>
+        <p class="kicker live-only">Drop 01 · Out now</p><p class="kicker pre-only">Boxing Day pre-launch</p>
         <h1 id="hero-h">The Cap Cup.</h1>
         <p class="hero-l">A coffee cup built like a classic ball cap. Turn it over and it's a cap for the shelf.</p>
         <div class="hero-buy live-only"><a class="btn" href="#buy">Shop the Cap Cup</a><span class="hero-pr">$99 AUD</span></div>
-        <div class="hero-buy pre-only"><button class="btn" type="button" data-notify>Get first access</button><span class="hero-pr">$99 AUD</span></div>
+        <div class="hero-buy pre-only"><button class="btn" type="button" data-notify>Get early access</button><span class="hero-pr">$99 AUD</span></div>
+        <div class="ticket pre-only">
+          <div class="tk-l"><span>Admit one</span><b>Boxing Day pre-launch</b><span>26 Dec · 6pm AEST · Extremely limited</span></div>
+          <div class="tk-r" data-count aria-live="polite"><p><b data-d>0</b><span>Days</span></p><p><b data-h>0</b><span>Hrs</span></p><p><b data-m>0</b><span>Min</span></p></div>
+        </div>
       </div>
       <div class="hero-art">
         <img class="hero-cup" src="img/p/cut-1.webp" srcset="img/p/cut-1-s.webp 640w, img/p/cut-1.webp 1300w" sizes="(max-width: 900px) 80vw, 46vw" alt="The EDW Cap Cup turned over as a cap: navy crown, red peak, raised cream EDW lettering" width="1300" height="1277" fetchpriority="high">
@@ -58,21 +63,6 @@
     <div class="ha-row">
       <figure><img src="img/p/cut-2-s.webp" alt="The cup upright, red peak curving over the rim" width="640" height="531" loading="lazy" decoding="async"><figcaption><b>Home</b>Upright, it's your morning flat white.</figcaption></figure>
       <figure><img src="img/p/cut-1-s.webp" alt="The cup turned over, sitting like a cap" width="640" height="629" loading="lazy" decoding="async"><figcaption><b>Away</b>Turn it over, it's a cap for the shelf.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="box" aria-labelledby="box-h">
-    <div class="box-art"><img src="img/p/cut-4-s.webp" alt="From above: the red peak and the Eight Day Week script inside the rim" width="605" height="640" loading="lazy" decoding="async"></div>
-    <div class="box-t">
-      <p class="kicker">The details</p>
-      <h2 id="box-h">The box score.</h2>
-      <dl class="spec">
-        <div><dt>Holds</dt><dd>190ml</dd></div>
-        <div><dt>Body</dt><dd>Ceramic</dd></div>
-        <div><dt>Painted</dt><dd>By hand</dd></div>
-        <div><dt>Finish</dt><dd>Gloss</dd></div>
-      </dl>
-      <p class="spec-l">Raised EDW lettering, a stitched peak and the Eight Day Week script inside the rim.</p>
     </div>
   </section>
 
@@ -99,8 +89,9 @@
         <p class="pay live-only"></p>
         <p class="lede">Handmade and hand-painted, one at a time. Small differences in shape and glaze are part of each cup's character.</p>
         <div class="add live-only"><button class="btn" type="button">Add to bag · $99</button></div>
-        <button class="btn notify pre-only" type="button" data-notify>Notify me for Drop 01</button>
-        <p class="pre-note pre-only">The list hears about Drop 01 first.</p>
+        <button class="btn notify pre-only" type="button" data-notify>Get early access · 26 Dec, 6pm AEST</button>
+        <p class="pre-note pre-only">Extremely limited. Once they're gone, the next chance is the official launch.</p>
+        <ul class="buy-stats"><li><b>190ml</b><span>Holds</span></li><li><b>Ceramic</b><span>Body</span></li><li><b>By hand</b><span>Painted</span></li><li><b>Gloss</b><span>Finish</span></li></ul>
         <p class="ship-l live-only">Dispatched from Queensland by <b class="dispatch"></b>. Free shipping in Australia over $150.</p>
         <div class="acc">
           <details><summary>Description</summary><div>
