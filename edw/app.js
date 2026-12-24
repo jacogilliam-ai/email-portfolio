@@ -292,6 +292,7 @@
           <div class="pg" data-step="email" hidden>
             <h2 id="pop-h">${live ? 'First word on the next drop' : 'Don’t miss 6pm.'}</h2>
             <p class="pop-s">${live ? 'Drops are small and they go fast. The list hears first.' : 'Early access is 12 hours only, from 26 Dec at 6pm AEST. Get the email the moment it opens.'}</p>
+            ${live ? '' : '<div class="clock pop-clock" data-count aria-live="off"><p class="clock-lab" data-lab>Opens in</p><p><b data-d>0</b><span>Days</span></p><p><b data-h>00</b><span>Hrs</span></p><p><b data-m>00</b><span>Min</span></p><p><b data-s>00</b><span>Sec</span></p></div>'}
             <form class="pf" data-f="email" novalidate><label class="sr" for="pg-email">Email</label>
               <input id="pg-email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required maxlength="254"><button type="submit">Count me in</button>
               <p class="pf-msg" role="alert"></p></form>
@@ -332,7 +333,8 @@
     };
     const show = force => {
       if (!force && (shown || seen || !bag.hidden || !menu.hidden)) return;
-      if (force) { if (!bag.hidden) closeBag(); if (!menu.hidden) setMenu(false); reset(); }
+      if (force) { if (!bag.hidden) closeBag(); if (!menu.hidden) setMenu(false); }
+      reset();
       shown = true; back = document.activeElement; removeEventListener('scroll', check);
       pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on'));
       document.documentElement.classList.add('lock'); $('.pop-in', pop).focus(); popClose = close;
@@ -346,7 +348,7 @@
     if (!seen) {
       const t0 = Date.now();
       const pastHero = () => { const h = $('.hero'); return !h || h.getBoundingClientRect().bottom < innerHeight * 0.4; };
-      const fire = () => { if (!shown && !qty && Date.now() - t0 > 8000) show(); };
+      const fire = () => { if (!shown && !qty && Date.now() - t0 > 8000 && (live || Date.now() < Date.parse('2026-12-26T18:00:00+10:00'))) show(); };
       const spot = $(live ? '.feed' : '#buy');
       if (spot) new IntersectionObserver(([en]) => { if (en.isIntersecting) fire(); }, { threshold: 0.25 }).observe(spot);
       const dwell = live ? 45000 : 25000;
@@ -559,8 +561,9 @@
     const near = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { load(en.target); near.unobserve(en.target); } }), { rootMargin: '900px 900px' });
     const io = new IntersectionObserver(es => es.forEach(en => {
       const v = en.target;
+      v.dataset.on = en.isIntersecting ? '1' : '';
       if (en.isIntersecting && !reduced) { load(v); v.play().catch(() => {}); } else v.pause();
     }), { rootMargin: '50px' });
-    vids.forEach(v => { v.muted = true; near.observe(v); io.observe(v); });
+    vids.forEach(v => { v.muted = true; v.setAttribute('muted', ''); v.addEventListener('canplay', () => { if (v.dataset.on && !reduced) v.play().catch(() => {}); }); near.observe(v); io.observe(v); });
   }
 })();
