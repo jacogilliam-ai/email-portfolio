@@ -649,3 +649,12 @@ html:not([data-intro="skip"]) .hero-t { animation: hero-settle .7s ease-out 1.85
 .hero-buy.pre-only { margin-top: 10px; max-width: 380px; }
 .hero-buy.pre-only .btn { width: 100%; }
 @media (max-width: 900px) { .hero-t .clock, .hero-buy.pre-only { max-width: none; } .hero-t .clock { margin-top: 20px; } .hero-t .clock b { font-size: 22px; } }
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-art { height: 28svh; }
+  .hero-cup { max-height: 24svh; }
+  .hero-t .clock { margin-top: 12px; gap: 4px; }
+  .hero-t .clock p:not(.clock-lab) { padding: 5px 4px 4px; }
+  .hero-t .clock b { font-size: 17px; }
+  .hero-t .clock span { font-size: 8px; }
+  .hero-buy.pre-only { margin-top: 6px; }
+}
