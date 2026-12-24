@@ -613,6 +613,7 @@ html:not([data-intro="skip"]) .hero-t { animation: hero-settle .7s ease-out 1.85
 .tk-l b { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.15; color: var(--navy); }
 .tk-r { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: var(--navy); color: var(--cream); }
 .tk-r p { display: grid; justify-items: center; }
+.tk-r .tk-lab { display: block; align-self: center; max-width: 52px; font-family: var(--varsity); font-size: 10px; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase; color: rgba(243,234,214,.75); }
 .tk-r b { font-family: var(--varsity); font-weight: 400; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
 .tk-r span { margin-top: 4px; font-family: var(--varsity); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(243,234,214,.75); }
 .tk-open { font-family: var(--varsity); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }

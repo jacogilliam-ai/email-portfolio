@@ -431,11 +431,13 @@
   }
 
   /* Boxing Day pre-launch: 26 Dec, 6pm AEST (Queensland, UTC+10). A real date, so a real countdown. */
-  const OPENS = Date.parse('2026-12-26T18:00:00+10:00');
+  const OPENS = Date.parse('2026-12-26T18:00:00+10:00'), CLOSES = Date.parse('2026-12-27T06:00:00+10:00');
   $$('[data-count]').forEach(box => {
     const tick = () => {
-      const left = OPENS - Date.now();
-      if (left <= 0) { box.innerHTML = '<p class="tk-open">Open now</p>'; return; }
+      const now = Date.now();
+      if (now >= CLOSES) { box.innerHTML = '<p class="tk-open">Closed. Next up: the official launch</p>'; return; }
+      const open = now >= OPENS, left = (open ? CLOSES : OPENS) - now;
+      $('[data-lab]', box).textContent = open ? 'Closes in' : 'Opens in';
       $('[data-d]', box).textContent = Math.floor(left / 864e5);
       $('[data-h]', box).textContent = Math.floor(left / 36e5) % 24;
       $('[data-m]', box).textContent = Math.floor(left / 6e4) % 60;
@@ -462,7 +464,7 @@
   if (page === 'pdp') {
     const SHOTS = [['cut-1', 'Front, the cup upside down as a cap with raised EDW lettering', 1300, 1277], ['cut-2', 'The cup upright, red peak over the rim', 1300, 1079], ['cut-7', 'Side view with the sculpted peak', 1300, 977],
       ['cut-4', 'From above, red peak and the Eight Day Week script inside the rim', 1100, 1164], ['cut-8', 'Back view', 1200, 1160],
-      ['life-pour', 'Milk poured into the cup for a flat white', 1000, 1250, 1], ['life-shelf', 'The cup on a coffee table book as decor', 1000, 1250, 1]];
+      ['life-pour', 'Milk poured into the cup for a flat white', 1000, 1250, 1]];
     const slides = SHOTS.map(([k, a, w, h, life], i) => `<li class="gal-s${life ? ' life' : ''}"><img src="img/p/${k}.webp" alt="${a}" width="${w}" height="${h}" ${i ? 'loading="lazy"' : ''} decoding="async"></li>`);
     const thumbs = SHOTS.map(([k], i) => `<li><button type="button" class="gal-t" data-t="${i}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}><img src="img/p/${k}-s.webp" alt="" width="640" height="600" loading="lazy"></button></li>`);
     $('#gal').innerHTML = `<div class="gal" role="region" aria-roledescription="carousel" aria-label="EDW Cap Cup photos">
