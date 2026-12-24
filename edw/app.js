@@ -89,7 +89,7 @@
     <section class="list" id="list" aria-labelledby="list-h">
       <div>
         <h2 id="list-h">${live ? 'First word on the next drop' : 'Be first when Drop 01 opens'}</h2>
-        <p class="list-s">Join the list and pick a card for a welcome reward on your first order: free shipping, 10% or 15% off.</p>
+        <p class="list-s">${live ? 'Join the list for first word on the next drop.' : 'Early access is 12 hours only. Get the email the moment it opens.'}</p>
       </div>
       <form class="sub" novalidate>
         <label class="sr" for="sub-email">Email</label>
@@ -289,29 +289,22 @@
         <button type="button" class="x" data-pclose aria-label="Close">${ICON_X}</button>
         <img class="pop-logo" src="img/brand/script.png" alt="Eight Day Week" width="640" height="150">
         <div class="pop-body">
-          <div class="pg" data-step="pick">
-            <h2 id="pop-h">Pick a cup</h2>
-            <p class="pop-s">Every cup hides a reward for your first order.</p>
-            <div class="pg-cards" role="group" aria-label="Cups">${[0, 1, 2, 3, 4, 5].map(i => `<button type="button" class="pg-c" data-c="${i}" aria-label="Cup ${i + 1}"><span class="pg-back"><img src="img/p/cut-1-s.webp" alt="" width="640" height="629"></span><span class="pg-face"></span></button>`).join('')}</div>
-            <button type="button" class="pop-no" data-pclose>No thanks</button>
-          </div>
           <div class="pg" data-step="email" hidden>
-            <h2 class="pg-won"></h2>
-            <p class="pop-s">${live ? 'Where should we send your code? You’ll also get first word on the next drop.' : 'Where should we send your code? You’ll hear the moment the Boxing Day pre-launch opens, 26 Dec at 6pm AEST.'}</p>
-            <div class="pg-prize" aria-hidden="true"><img src="img/p/cut-1-s.webp" alt="" width="640" height="629"><b class="pg-prize-l"></b></div>
+            <h2 id="pop-h">${live ? 'First word on the next drop' : 'Don’t miss 6pm.'}</h2>
+            <p class="pop-s">${live ? 'Drops are small and they go fast. The list hears first.' : 'Early access is 12 hours only, from 26 Dec at 6pm AEST. Get the email the moment it opens.'}</p>
             <form class="pf" data-f="email" novalidate><label class="sr" for="pg-email">Email</label>
-              <input id="pg-email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required maxlength="254"><button type="submit">Claim it</button>
+              <input id="pg-email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required maxlength="254"><button type="submit">Count me in</button>
               <p class="pf-msg" role="alert"></p></form>
             <p class="pg-fine">Unsubscribe anytime.</p>
           </div>
           <div class="pg" data-step="sms" hidden>
-            <h2>Get a text when the drop goes live</h2>
-            <p class="pop-s">Texts go out before the drop opens to everyone.</p>
+            <h2>${live ? 'Get a text when the next drop opens' : 'Get a text at 6pm'}</h2>
+            <p class="pop-s">${live ? 'One text when it opens. Nothing else.' : 'One text when early access opens. Nothing else.'}</p>
             <form class="pf" data-f="sms" novalidate><label class="sr" for="pg-tel">Mobile number</label>
               <input id="pg-tel" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="0412 345 678" required maxlength="18"><button type="submit">Text me</button>
               <p class="pf-msg" role="alert"></p></form>
             <p class="pg-hint">Australian mobile, or international starting with +</p>
-            <button type="button" class="pop-no" data-skip>No thanks, just the code</button>
+            <button type="button" class="pop-no" data-skip>No thanks, just the email</button>
             <p class="pg-fine">By signing up you agree to receive marketing texts from Eight Day Week at this number. Consent isn’t a condition of purchase. Message frequency varies. Reply STOP to opt out.</p>
           </div>
           <div class="pg" data-step="done" hidden>
@@ -335,8 +328,7 @@
       prize = null;
       $$('.pg-c', pop).forEach(c => { c.classList.remove('flip', 'pick', 'turn'); c.disabled = false; $('.pg-face', c).textContent = ''; });
       $$('.pf', pop).forEach(f => { f.reset(); $('.pf-msg', f).textContent = ''; $('input', f).removeAttribute('aria-invalid'); });
-      $('.pg[data-step="pick"] .pop-s', pop).textContent = 'Every cup hides a reward for your first order.';
-      step('pick');
+      step('email');
     };
     const show = force => {
       if (!force && (shown || seen || !bag.hidden || !menu.hidden)) return;
@@ -369,15 +361,13 @@
     }
     showPop = () => { preEmail = ''; show(true); };
     startGame = em => {
-      if (getReward()) { syncList(); return; }
-      show(true); preEmail = em;
-      $('.pg[data-step="pick"] .pop-s', pop).textContent = "You're on the list. Every cup hides a reward for your first order.";
+      show(true); preEmail = em; step('sms');
     };
     const finish = () => {
-      $('.pg-code', pop).textContent = `Your code: ${PRIZES[prize].code}`;
-      $('.pg-line', pop).textContent = `${PRIZES[prize].line} It's already applied to your bag, so there's nothing to copy.`;
-      put(localStorage, K.reward, prize);
-      renderBag(); syncList(); step('done');
+      $('.pg-code', pop).textContent = "You're on the list.";
+      $('.pg-line', pop).textContent = live ? "You'll hear first when the next drop opens." : "We'll email you the moment early access opens: 26 Dec, 6pm AEST.";
+      const ls = $('.list-s'); if (ls) ls.textContent = "You're on the list. We'll email you when it opens.";
+      step('done');
     };
     pop.addEventListener('click', e => {
       if (e.target.closest('[data-pclose]')) { const go = e.target.closest('.pg-go'); close(); if (go && !live && page !== 'pdp') location.href = 'index.html'; return; }
@@ -438,10 +428,12 @@
       if (now >= CLOSES) { box.innerHTML = '<p class="tk-open">Closed. Next up: the official launch</p>'; return; }
       const open = now >= OPENS, left = (open ? CLOSES : OPENS) - now;
       $('[data-lab]', box).textContent = open ? 'Closes in' : 'Opens in';
+      const two = n => String(n).padStart(2, '0');
       $('[data-d]', box).textContent = Math.floor(left / 864e5);
-      $('[data-h]', box).textContent = Math.floor(left / 36e5) % 24;
-      $('[data-m]', box).textContent = Math.floor(left / 6e4) % 60;
-      setTimeout(tick, 30000);
+      $('[data-h]', box).textContent = two(Math.floor(left / 36e5) % 24);
+      $('[data-m]', box).textContent = two(Math.floor(left / 6e4) % 60);
+      $('[data-s]', box).textContent = two(Math.floor(left / 1e3) % 60);
+      setTimeout(tick, 1000 - (now % 1000));
     };
     tick();
   });
@@ -563,10 +555,12 @@
   /* ---------- looping videos: load and play only on screen ---------- */
   const vids = $$('video[data-src]');
   if (vids.length) {
+    const load = v => { if (v.src) return; const m = matchMedia('(max-width: 760px)').matches; if (m && v.dataset.posterM) v.poster = v.dataset.posterM; v.preload = 'auto'; v.src = (m && v.dataset.srcM) || v.dataset.src; };
+    const near = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { load(en.target); near.unobserve(en.target); } }), { rootMargin: '900px 900px' });
     const io = new IntersectionObserver(es => es.forEach(en => {
       const v = en.target;
-      if (en.isIntersecting && !reduced) { if (!v.src) { const m = matchMedia('(max-width: 760px)').matches; if (m && v.dataset.posterM) v.poster = v.dataset.posterM; v.src = (m && v.dataset.srcM) || v.dataset.src; } v.play().catch(() => {}); } else v.pause();
-    }), { rootMargin: '100px' });
-    vids.forEach(v => { v.muted = true; io.observe(v); });
+      if (en.isIntersecting && !reduced) { load(v); v.play().catch(() => {}); } else v.pause();
+    }), { rootMargin: '50px' });
+    vids.forEach(v => { v.muted = true; near.observe(v); io.observe(v); });
   }
 })();

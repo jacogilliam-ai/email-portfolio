@@ -484,7 +484,7 @@ body.has-sticky .demo { bottom: 88px; }
 .pop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; }
 .pop[hidden] { display: none; }
 .pop-scrim { position: absolute; inset: 0; background: rgba(12,14,26,.6); opacity: 0; transition: opacity .25s; }
-.pop-in { --pb: 410px; position: relative; display: flex; flex-direction: column; align-items: center; width: min(480px, 100%); height: min(700px, calc(100vh - 32px)); overflow: hidden; color: var(--navy); text-align: center; transform: translateY(16px); opacity: 0; transition: transform .25s, opacity .25s; outline: none; }
+.pop-in { --pb: 300px; position: relative; display: flex; flex-direction: column; align-items: center; width: min(480px, 100%); height: min(600px, calc(100vh - 32px)); overflow: hidden; color: var(--navy); text-align: center; transform: translateY(16px); opacity: 0; transition: transform .25s, opacity .25s; outline: none; }
 .pop-in.pin, .pop-in { background-color: var(--cream); background-image: repeating-linear-gradient(90deg, transparent 0 31px, rgba(29,36,66,.07) 31px 32px); }
 .pop.on .pop-scrim { opacity: 1; }
 .pop.on .pop-in { transform: none; opacity: 1; }
@@ -528,14 +528,14 @@ body.has-sticky .demo { bottom: 88px; }
 .pop-cups { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 260px; height: auto; margin: 0 auto 28px; object-fit: contain; object-position: 50% 20%; }
 @media (max-width: 760px) {
   .pop { padding: 0; }
-  .pop-in { --pb: 420px; width: 100%; height: 100%; }
+  .pop-in { --pb: 310px; width: 100%; height: 100%; }
   .pop-logo { width: 150px; margin-top: 40px; }
   .pop-body { padding: 16px var(--pad) 0; }
   .pop-body h2 { font-size: 36px; }
   .pg[data-step="sms"] h2 { font-size: 27px; }
 }
 @media (max-width: 360px), (max-height: 600px) and (max-width: 760px) {
-  .pop-in { --pb: 380px; }
+  .pop-in { --pb: 300px; }
   .pop-logo { width: 130px; margin-top: 26px; }
   .pop-body { padding-top: 10px; }
   .pop-body h2 { font-size: 30px; }
@@ -606,18 +606,23 @@ html:not([data-intro="skip"]) .hero-t { animation: hero-settle .7s ease-out 1.85
 @keyframes hero-settle { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
 
-/* pre-launch ticket stub with a real countdown */
-.ticket { display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 460px; margin-top: 22px; background: #fbf8f1; border: 2px solid var(--navy); }
-.tk-l { display: grid; gap: 2px; padding: 12px 16px; border-right: 2px dashed var(--navy); }
-.tk-l span { font-family: var(--varsity); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
-.tk-l b { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.15; color: var(--navy); }
-.tk-r { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: var(--navy); color: var(--cream); }
-.tk-r p { display: grid; justify-items: center; }
-.tk-r .tk-lab { display: block; align-self: center; max-width: 52px; font-family: var(--varsity); font-size: 10px; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase; color: rgba(243,234,214,.75); }
-.tk-r b { font-family: var(--varsity); font-weight: 400; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
-.tk-r span { margin-top: 4px; font-family: var(--varsity); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(243,234,214,.75); }
-.tk-open { font-family: var(--varsity); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
-@media (max-width: 900px) { .ticket { max-width: none; margin-top: 16px; } .tk-l b { font-size: 17px; } .tk-r { gap: 10px; padding: 8px 12px; } .tk-r b { font-size: 22px; } }
+/* pre-launch ticket (notched like a real stub) and a scoreboard clock */
+.ticket { --notch: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  display: grid; grid-template-columns: minmax(0, 1fr) 84px; max-width: 420px; margin-top: 22px; -webkit-mask: var(--notch); mask: var(--notch); filter: drop-shadow(0 6px 14px rgba(29,36,66,.14)); }
+.tk-main { display: grid; gap: 3px; padding: 14px 18px 14px 24px; background: #fbf8f1; border: 2px solid var(--navy); border-right: 0; }
+.tk-main span { font-family: var(--varsity); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.tk-main span + b + span { color: var(--navy); }
+.tk-main b { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1.1; color: var(--navy); }
+.tk-stub { display: grid; place-content: center; justify-items: center; background: var(--red); color: var(--cream); border-left: 2px dashed rgba(243,234,214,.8); }
+.tk-stub span { font-family: var(--varsity); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+.tk-stub b { font-family: var(--varsity); font-weight: 400; font-size: 28px; line-height: 1; }
+.clock { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.clock p { display: grid; justify-items: center; min-width: 52px; padding: 7px 6px 6px; background: var(--navy); color: var(--cream); }
+.clock b { font-family: var(--varsity); font-weight: 400; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.clock span { margin-top: 3px; font-family: var(--varsity); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: rgba(243,234,214,.7); }
+.clock .clock-lab { min-width: 0; padding: 0 6px 0 0; background: none; color: var(--navy); font-family: var(--varsity); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.tk-open { font-family: var(--varsity); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+@media (max-width: 900px) { .ticket { max-width: none; margin-top: 16px; } .tk-main b { font-size: 20px; } .clock p { min-width: 46px; } .clock b { font-size: 20px; } }
 
 /* buy section: the four facts in one line */
 .buy-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
