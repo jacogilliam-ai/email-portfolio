@@ -29,9 +29,9 @@
   const drop = (s, k) => { try { s.removeItem(k); } catch (e) { /* ignore */ } };
   const getReward = () => { const k = get(localStorage, K.reward); return PRIZES[k] ? k : null; };
   const saved = get(localStorage, K.mode);
-  /* No Demo choice saved: follow the real clock. Drop mode for the 12-hour window, the timer page otherwise. */
-  const inWindow = Date.now() >= Date.parse('2026-12-26T18:00:00+10:00') && Date.now() < Date.parse('2026-12-27T06:00:00+10:00');
-  const mode = saved === 'live' || saved === 'pre' ? saved : (inWindow ? 'live' : 'pre');
+  /* No Demo choice saved: follow the real clock. Timer page until early access opens, drop mode from then on. */
+  const opened = Date.now() >= Date.parse('2026-12-26T18:00:00+10:00');
+  const mode = saved === 'live' || saved === 'pre' ? saved : (opened ? 'live' : 'pre');
   document.documentElement.dataset.mode = mode;
   const live = mode === 'live';
 
