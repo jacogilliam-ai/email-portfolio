@@ -291,7 +291,8 @@
         <div class="pop-body">
           <div class="pg" data-step="email" hidden>
             <h2 id="pop-h">${live ? 'First word on the next drop' : 'Don’t miss 6pm.'}</h2>
-            <p class="pop-s">${live ? 'Drops are small and they go fast. The list hears first.' : 'Early access is 12 hours only, from 26 Dec at 6pm AEST. Get the email the moment it opens.'}</p>
+            ${live ? '' : '<div class="clock pop-clock" data-count aria-live="off"><p class="clock-lab" data-lab>Opens in</p><p><b data-d>0</b><span>Days</span></p><p><b data-h>00</b><span>Hrs</span></p><p><b data-m>00</b><span>Min</span></p><p><b data-s>00</b><span>Sec</span></p></div>'}
+            <p class="pop-s">${live ? 'Drops are small and they go fast. The list hears first.' : '12 hours only, from 26 Dec at 6pm AEST. Get the email the moment it opens.'}</p>
             <form class="pf" data-f="email" novalidate><label class="sr" for="pg-email">Email</label>
               <input id="pg-email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required maxlength="254"><button type="submit">Count me in</button>
               <p class="pf-msg" role="alert"></p></form>
@@ -314,7 +315,6 @@
           </div>
         </div>
         <img class="pop-cups" src="img/p/cut-1-s.webp" alt="" width="640" height="629">
-        ${live ? '' : '<div class="clock pop-clock" data-count aria-live="off"><p class="clock-lab" data-lab>Opens in</p><p><b data-d>0</b><span>Days</span></p><p><b data-h>00</b><span>Hrs</span></p><p><b data-m>00</b><span>Min</span></p><p><b data-s>00</b><span>Sec</span></p></div>'}
       </div>`;
     document.body.append(pop);
     let shown = false, back = null, prize = null, preEmail = '';

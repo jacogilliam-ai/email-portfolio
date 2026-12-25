@@ -484,7 +484,7 @@ body.has-sticky .demo { bottom: 88px; }
 .pop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; }
 .pop[hidden] { display: none; }
 .pop-scrim { position: absolute; inset: 0; background: rgba(12,14,26,.6); opacity: 0; transition: opacity .25s; }
-.pop-in { --pb: 300px; position: relative; display: flex; flex-direction: column; align-items: center; width: min(480px, 100%); height: min(600px, calc(100vh - 32px)); overflow: hidden; color: var(--navy); text-align: center; transform: translateY(16px); opacity: 0; transition: transform .25s, opacity .25s; outline: none; }
+.pop-in { --pb: 370px; position: relative; display: flex; flex-direction: column; align-items: center; width: min(480px, 100%); height: min(660px, calc(100vh - 32px)); overflow: hidden; color: var(--navy); text-align: center; transform: translateY(16px); opacity: 0; transition: transform .25s, opacity .25s; outline: none; }
 .pop-in.pin, .pop-in { background-color: var(--cream); background-image: repeating-linear-gradient(90deg, transparent 0 31px, rgba(29,36,66,.07) 31px 32px); }
 .pop.on .pop-scrim { opacity: 1; }
 .pop.on .pop-in { transform: none; opacity: 1; }
@@ -525,17 +525,17 @@ body.has-sticky .demo { bottom: 88px; }
 .pg-prize b { font-family: var(--varsity); font-size: 18px; font-weight: 400; text-transform: uppercase; color: var(--red); line-height: 1; }
 .pop-no { display: inline-block; min-height: 44px; margin-top: 6px; padding: 0 8px; border: 0; background: none; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .pop-no:hover { color: var(--ink); }
-.pop-cups { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 240px; height: auto; margin: 0 auto 14px; object-fit: contain; object-position: 50% 60%; }
+.pop-cups { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 240px; height: auto; margin: 0 auto 20px; object-fit: contain; object-position: 50% 40%; }
 @media (max-width: 760px) {
   .pop { padding: 0; }
-  .pop-in { --pb: 310px; width: 100%; height: 100%; }
+  .pop-in { --pb: 380px; width: 100%; height: 100%; }
   .pop-logo { width: 150px; margin-top: 40px; }
   .pop-body { padding: 16px var(--pad) 0; }
   .pop-body h2 { font-size: 36px; }
   .pg[data-step="sms"] h2 { font-size: 27px; }
 }
 @media (max-width: 360px), (max-height: 600px) and (max-width: 760px) {
-  .pop-in { --pb: 300px; }
+  .pop-in { --pb: 370px; }
   .pop-logo { width: 130px; margin-top: 26px; }
   .pop-body { padding-top: 10px; }
   .pop-body h2 { font-size: 30px; }
@@ -634,7 +634,9 @@ html:not([data-intro="skip"]) .hero-t { animation: hero-settle .7s ease-out 1.85
 /* lifestyle shots in the gallery, framed like the trading cards */
 .gal-s.life img { width: auto; height: 100%; max-width: 100%; aspect-ratio: 4/5; object-fit: cover; border: 3px solid var(--navy); outline: 1.5px solid var(--red); outline-offset: -8px; background: var(--paper-2); }
 
-.pop-clock { flex: 0 0 auto; justify-content: center; margin: 0 0 24px; }
+.pop-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 300px; margin: 16px auto 4px; }
+.pop-clock .clock-lab { grid-column: 1 / -1; justify-self: center; padding: 0 0 2px; }
+.pop-clock p:not(.clock-lab) { min-width: 0; }
 .pop-clock p { min-width: 46px; }
 
 .sbar { position: relative; height: 3px; margin: 16px auto 0; max-width: 220px; background: rgba(29,36,66,.14); overflow: hidden; }
