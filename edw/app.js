@@ -28,7 +28,10 @@
   const put = (s, k, v) => { try { s.setItem(k, v); } catch (e) { /* private mode */ } };
   const drop = (s, k) => { try { s.removeItem(k); } catch (e) { /* ignore */ } };
   const getReward = () => { const k = get(localStorage, K.reward); return PRIZES[k] ? k : null; };
-  const mode = get(localStorage, K.mode) === 'live' ? 'live' : 'pre';
+  const saved = get(localStorage, K.mode);
+  /* No Demo choice saved: follow the real clock. Drop mode for the 12-hour window, the timer page otherwise. */
+  const inWindow = Date.now() >= Date.parse('2026-12-26T18:00:00+10:00') && Date.now() < Date.parse('2026-12-27T06:00:00+10:00');
+  const mode = saved === 'live' || saved === 'pre' ? saved : (inWindow ? 'live' : 'pre');
   document.documentElement.dataset.mode = mode;
   const live = mode === 'live';
 
