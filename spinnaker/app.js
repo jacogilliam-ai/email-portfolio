@@ -353,7 +353,7 @@ const group = k => k === 'club' ? MFAQ : (k === 'choc' ? FAQ.slice(0, cutQ) : FA
 const answers = k => (k === 'ship' ? `<div class="fast">${icons([['truck', 'About a week to your door', '2 to 3 days to pack, 2 to 3 on the way'], ['tag', 'Free shipping over $75', 'Members always ship free'], ['shop', 'Pickup in Seattle', 'Usually ready in 24 hours']])}</div>` : '') + qs(group(k));
 const V = {
 home: () => `
-<section class="hero"><video src="v/hero.mp4" poster="img/s/heroposter.webp" muted loop playsinline aria-hidden="true"></video><div class="wrap"><div class="say"><h1>Better beans, better chocolate.</h1><p>Award-winning chocolate made from the finest cacao in the world.</p><button class="btn white" data-go="pick">Pick your chocolate</button><a class="btn line" href="#shop">Shop all</a></div><div class="cast">${['70-house-blend-drinking-chocolate', '70-belize-with-bourbon', '58-madagascar-dark-milk', 'four-bar-gift-set-staff-picks'].map(id => `<a href="#p-${id}"><img src="img/c/${id}.webp" alt="${by[id].t}" width="520" height="800"></a>`).join('')}</div></div></section>
+<section class="hero"><video src="v/hero.mp4" poster="img/s/heroposter.webp" muted loop playsinline preload="auto" ${calm() ? '' : 'autoplay'} aria-hidden="true"></video><div class="wrap"><div class="say"><h1>Better beans, better chocolate.</h1><p>Award-winning chocolate made from the finest cacao in the world.</p><button class="btn white" data-go="pick">Pick your chocolate</button><a class="btn line" href="#shop">Shop all</a></div><div class="cast">${['70-house-blend-drinking-chocolate', '70-belize-with-bourbon', '58-madagascar-dark-milk', 'four-bar-gift-set-staff-picks'].map(id => `<a href="#p-${id}"><img src="img/c/${id}.webp" alt="${by[id].t}" width="520" height="800"></a>`).join('')}</div></div></section>
 ${builder()}
 ${film()}
 <section class="proof"><div class="wrap"><figure class="kenji"><img src="img/s/kenji.webp" alt="" width="84" height="84"><blockquote>“For my money, it is among the best chocolate you can get in the world.”</blockquote><figcaption>Kenji Lopez-Alt, chef and best-selling author</figcaption></figure><p class="rate"><b>4.9</b> ${STAR} from 193 Google reviews</p></div>${reviews()}</section>
@@ -530,21 +530,28 @@ $('#head').addEventListener('focusout', e => {if (e.relatedTarget && !$('#head')
 $('#foot').innerHTML = `<div class="deep"><div class="wrap foot"><div><h2>Join the adventure</h2><p>New flavors, events, and so much more.</p><form data-form="You’re on the list."><label><span class="sr">Email</span><input type="email" required placeholder="Email" autocomplete="email"></label><button class="btn white">Sign up</button></form></div><nav class="cols" aria-label="Footer">${[['Shop', ['shop', 'Shop all'], ['shop-bars', 'Bars'], ['shop-gifts', 'Gifts'], ['shop-pantry', 'Drinks and pantry'], ['shop-merch', 'Merch'], ['club', 'Club'], ['gifts', 'Gifting']], ['About', ['story', 'Our story'], ['chocolate', 'Our chocolate'], ['mission', 'Our mission'], ['testing', 'Heavy metal testing'], ['blog', 'Blog']], ['Help', ['visit', 'Visit us'], ['stores', 'Find a store'], ['faq', 'Questions'], ['contact', 'Contact'], ['retail', 'Become a retailer'], ['notes', 'About this concept']]].map(([h, ...l]) => `<div><h3>${h}</h3>${l.map(a => `<a href="#${a[0]}">${a[1]}</a>`).join('')}</div>`).join('')}</nav></div><div class="wrap base"><p>3509 Stone Way N, Seattle<br>8am to 8pm, every day</p><a href="#mission"><span>1% of every bar goes to<br>cleaning up the ocean</span><img src="img/s/onepct.webp" alt="1% for the Planet" loading="lazy" width="475" height="200"></a></div></div>`;
 
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'home'; if (h === 'main') return;
-  if (h === 'signup') {if (!$('#main').innerHTML) $('#main').innerHTML = V.home(); return pop()}
+  // #signup opens the pop-up. Landing straight on it still builds the whole home page behind it
+  let h = decodeURIComponent(location.hash.slice(1)) || 'home'; if (h === 'main') return; const game = h === 'signup';
+  if (game) {if ($('#main').innerHTML) return pop(); h = 'home'}
   const i = h.indexOf('-'), [k, a] = i > 0 && /^(p|shop|stores|faq|chocolate)-/.test(h) ? [h.slice(0, i), h.slice(i + 1)] : [h, ''];
   close(); dropMap(); $('#main').innerHTML = (V[k] || V.home)(a); document.body.dataset.page = k; solid(); if (k === 'stores') {look(a); loadMap()} if ($('#tray')) {had = null; drawRail(); drawTray()} $('#film')?.addEventListener('timeupdate', e => filmTick(e.target));
   document.title = ($('#main h1')?.textContent.slice(0, 50) || 'Spinnaker') + ' | Spinnaker concept'; scrollTo(0, 0); $('.tabs [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'}); scrollTo(0, 0);
-  $$('video').forEach(v => {v.muted = true; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) see.observe(v)});
+  $$('video').forEach(v => {v.muted = true; if (!calm()) {early.observe(v); see.observe(v)}});
   const g = $('#gal'); g?.addEventListener('scroll', () => {const n = Math.round(g.scrollLeft / g.clientWidth); $$('.dots button').forEach((b, k) => b.setAttribute('aria-pressed', k === n))}, {passive: true});
   rails(); drift(); after[k]?.(); $$('.origin svg').forEach(v => calm() ? v.classList.add('go') : seen1.observe(v));
   setTimeout(() => {$$('#main img[loading=lazy]').forEach(i => i.loading = 'eager'); if (k === 'home') LINE.forEach(p => new Image().src = `img/c/${p.id}.webp`)}, 900);
   if (h === 'chocolate-farms') $('#farms').scrollIntoView();
   if (k !== 'home') $('#main').focus({preventScroll: true});
+  if (game) pop();
 }
 const solid = () => $('#head').classList.toggle('solid', document.body.dataset.page !== 'home' || scrollY > 60); addEventListener('scroll', solid, {passive: true});
 const seen1 = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('go')), {threshold: .35});
-const see = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? !matchMedia('(prefers-reduced-motion:reduce)').matches && e.target.play()?.catch(() => {}) : e.target.pause()), {threshold: .3});
+// videos: start loading a screen and a half early, play as soon as a corner shows. A phone on low power refuses until the first touch, so ask again then
+const roll = v => {v.muted ||= v.id !== 'film'; v.play()?.catch(() => {})}, onscreen = new Set();
+const early = new IntersectionObserver(es => es.forEach(e => {if (e.isIntersecting && e.target.preload !== 'auto') {e.target.preload = 'auto'; if (e.target.paused && !e.target.readyState) e.target.load()}}), {rootMargin: '150% 100%'});
+const see = new IntersectionObserver(es => es.forEach(e => {if (e.isIntersecting) {onscreen.add(e.target); roll(e.target)} else {onscreen.delete(e.target); e.target.pause()}}), {threshold: .05});
+const again = () => onscreen.forEach(v => v.isConnected ? v.paused && roll(v) : onscreen.delete(v));
+['touchend', 'click'].forEach(n => addEventListener(n, again, {passive: true, once: true})); document.addEventListener('visibilitychange', () => document.hidden || again()); addEventListener('pageshow', again);
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-add],[data-quick],[data-rank],[data-guess],[data-tix],[data-top],[data-cafe],[data-place],[data-label],[data-flip],[data-club],[data-open],[data-close],[data-near],[data-more],[data-kind],[data-farm],[data-put],[data-take],[data-at],[data-sound],[data-watch],[data-sub],[data-tobox],[data-again],[data-again1],[data-go],[data-shop],[data-trio],[data-pic],[data-q],[data-n],[data-out],[data-topic],#buy,#shade,a[href^="#"]'); if (!t) return; const d = t.dataset;
   if (d.add) add(d.add); else if (d.quick) quick(d.quick, t); else if (d.rank) {rank = d.rank; $('#shelf').innerHTML = shelf(); $(`[data-rank=${rank}]`).focus({preventScroll: true})} else if (d.guess) guess(d.guess, t)
