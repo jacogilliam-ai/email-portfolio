@@ -50,7 +50,7 @@ function only(g){gs.forEach(x=>{const on=x===g;x.classList.toggle('open',on);$('
 function closeMenu(){menu.classList.remove('on');mb.setAttribute('aria-expanded',false);document.documentElement.classList.remove('lock');only()}
 mb.onclick=()=>{menu.classList.add('on');mb.setAttribute('aria-expanded',true);document.documentElement.classList.add('lock');only();$('#menux').focus({preventScroll:true})};
 $('#menux').onclick=()=>{closeMenu();mb.focus()};
-gs.forEach(g=>{$('.gb',g).onclick=e=>only(g.classList.contains('open')&&!(wide()&&e.detail)?null:g);
+gs.forEach(g=>{$('.gb',g).onclick=e=>{only(g.classList.contains('open')&&!(wide()&&e.detail)?null:g);if(!wide()&&g.classList.contains('open'))menu.scrollTop+=g.getBoundingClientRect().top-$('.dh').getBoundingClientRect().bottom};
  g.onpointerenter=e=>{if(wide()&&e.pointerType==='mouse')only(g)};g.onpointerleave=e=>{if(wide()&&e.pointerType==='mouse')only()}});
 menu.addEventListener('focusout',e=>{if(wide()&&e.relatedTarget&&!menu.contains(e.relatedTarget))only()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const o=gs.find(g=>g.classList.contains('open')),dr=menu.classList.contains('on');closeMenu();if(dr)mb.focus();else if(o)$('.gb',o).focus()}});
@@ -319,8 +319,8 @@ $$('[data-find]').forEach(f=>{const i=$('input',f),h=document.createElement('div
   h.innerHTML=l.map(([a,n,x,im])=>`<a href="#${a}"${a==='request'?' data-need="fix"':''}>${im?`<img src="img/${im}.webp" alt="">`:'<i aria-hidden="true">&#8594;</i>'}<span>${n}<small>${x}</small></span></a>`).join('');h.hidden=!l.length});
  f.addEventListener('submit',off);h.addEventListener('click',()=>{off();i.value=''});addEventListener('hashchange',off);document.addEventListener('click',e=>{if(!f.contains(e.target))off()});f.addEventListener('keydown',e=>{if(e.key==='Escape')off()});f.addEventListener('focusout',e=>{if(e.relatedTarget&&!f.contains(e.relatedTarget))off()})});
 // Pictures in the menu
-const MI={'mowers':'p-liberty-z','mowers-yard':'p-freedom-z','mowers-work':'p-turf-tiger-ii','golf-carts':'p-vortex',...Object.fromEntries(Object.keys(BR).filter(k=>k!=='big-green-egg').map(k=>['brand-'+k,'b-'+k])),'shop-parts':'parts',...Object.fromEntries(Object.entries(KP).map(([c,i])=>['parts-'+c.toLowerCase(),'s-'+i]))};
-$$('.gp a[href^="#"]:not(.gf)').forEach(a=>{const i=MI[a.hash.slice(1)];if(i)a.insertAdjacentHTML('afterbegin',`<img class="${i[0]==='b'?'bl':i[0]==='p'&&i[1]==='-'?'':'w'}" src="img/${i}.webp" alt="" loading="lazy">`)});
+const MI={'mowers':'p-liberty-z','mowers-yard':'p-freedom-z','mowers-work':'p-turf-tiger-ii','golf-carts':'p-vortex',...Object.fromEntries(Object.keys(BR).map(k=>['brand-'+k,'b-'+k])),'shop-parts':'parts',...Object.fromEntries(Object.entries(KP).map(([c,i])=>['parts-'+c.toLowerCase(),'s-'+i]))};
+$$('.gp a[href^="#"]:not(.gf)').forEach(a=>{const i=MI[a.hash.slice(1)];if(i)a.insertAdjacentHTML('afterbegin',`<img class="${i[0]==='b'?'bl':i[0]==='p'&&i[1]==='-'?'':'w'}" src="img/${i}.${i==='b-big-green-egg'?'svg':'webp'}" alt="" loading="lazy">`)});
 const say=t=>{log=[...log.slice(-5),t];again();$('#say').focus({preventScroll:true});const a=$$('#log .q').pop();a&&a.scrollIntoView({block:'start',behavior:'instant'})};
 page.addEventListener('submit',e=>{if(e.target.id==='eggform'){e.preventDefault();$('#eggmsg').textContent=/^\S+@\S+\.\S+$/.test($('#eggmail').value.trim())?'You are on the list. This is a preview, so nothing was saved.':'Check your email address and try again.'}if(e.target.id==='askform'){e.preventDefault();const t=$('#say').value.trim();if(t)say(t)}});
 page.addEventListener('change',e=>{if(e.target.name==='ex'){const v=e.target.value;ex.has(v)?ex.delete(v):ex.add(v);again();$('#ex-'+v).focus({preventScroll:true})}if(e.target.name==='way'){way=e.target.value;$('#wayx').textContent=WAY[way]}if(e.target.name==='paybal'){$('#paybal').textContent=e.target.value;$('#held').textContent=''}});
